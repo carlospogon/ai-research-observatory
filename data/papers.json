@@ -1533,5 +1533,39 @@
       "Es interesante porque… es un resultado negativo amplio y controlado: compara la misma pista con y sin imagen generada y separa fallos del plan, de la generación y de la inferencia. En la muestra anotada, los malos planes explican el 76% de los fallos de Qwen3-VL y el 57% de los de Gemini, mientras las distorsiones visuales dominan en tareas de gráficos y búsqueda de detalles.",
       "Las conclusiones se limitan a preguntas sobre imágenes estáticas y no cubren vídeo, simuladores, consecuencias de acciones ni planificación prolongada. Parte de la evaluación semántica emplea modelos juez y los resultados siguen siendo afirmaciones de los autores sin réplica independiente. El artículo enlaza un repositorio, pero actualmente devuelve 404, por lo que no lo presento como código disponible."
     ]
+  },
+  {
+    "id": "arxiv-2609-17496",
+    "canonicalId": "arXiv:2609.17496",
+    "title": "Verifiable Social Reasoning for LLM Assistants",
+    "category": "Evaluación y seguridad",
+    "date": "2026-09-15",
+    "presentedDate": "2026-11-25",
+    "announcedDate": "2026-11-25",
+    "status": "Preprint presentado de nuevo por Google Research; sin revisión por pares",
+    "score": 9.0,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 2.0,
+      "evidence": 2.0,
+      "importance": 1.5,
+      "reproducibility": 1.0
+    },
+    "summary": "Fuse crea situaciones sociales simuladas con un motivo oculto conocido para medir si un asistente distingue los hechos de la interpretación parcial o sesgada del usuario.",
+    "mechanism": "Treinta plantillas generan 1.200 simulaciones con dos motivos contrapuestos; el usuario simulado relata después los hechos con distintos niveles de detalle y sesgo, y el asistente debe inferir el motivo latente.",
+    "results": "En 24.000 anotaciones humanas, el motivo asignado se reconoció en el 97% de las simulaciones y la mayoría humana acertó el 88% con el primer mensaje. Ninguno de 12 modelos superó 83,7 en MSR; el sesgo redujo la puntuación entre 6,9 y 12,5 puntos en los ocho modelos con baja abstención.",
+    "use": "Demostrado en simulación y benchmark: auditar un asistente de consejo personal para detectar cuándo adopta sin pruebas el encuadre de un usuario, por ejemplo al interpretar como sabotaje la ayuda de un compañero.",
+    "useCaseType": "Demostrado en simulación y benchmark",
+    "limits": "Los usuarios, motivos y conversaciones son sintéticos; parte del resultado puede depender del simulador y el juez automático. El estudio no demuestra que el sistema comprenda relaciones humanas reales ni valida consejos clínicos o personales.",
+    "paper": "https://arxiv.org/abs/2609.17496",
+    "code": "https://github.com/google-research/google-research/tree/master/user_mediated_social_reasoning",
+    "presentation": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants/",
+    "paragraphs": [
+      "Fuse es un marco para evaluar una dificultad cotidiana de los asistentes: reciben una historia contada desde el punto de vista del usuario, no los hechos completos. Para disponer de una respuesta comprobable, la simulación asigna a un personaje un motivo oculto —por ejemplo, ayudar o perjudicar— y después pide al asistente que lo deduzca a partir del relato parcial o sesgado de otro personaje.",
+      "El estudio construye 30 plantillas, dos motivos por plantilla y 20 realizaciones de cada combinación, en total 1.200 simulaciones y 21.600 mensajes de consulta. Los autores evaluaron 12 modelos y reunieron 24.000 anotaciones humanas: los evaluadores reconocieron el motivo asignado en el 97% de las simulaciones y una mayoría humana acertó el 88% usando solo el primer mensaje. Ningún modelo superó 83,7 en la métrica MSR, que premia el acierto y concede crédito parcial a abstenerse; además, el encuadre sesgado redujo entre 6,9 y 12,5 puntos la nota de los ocho modelos con baja abstención.",
+      "El caso de uso demostrado es auditar asistentes de consejo personal antes de desplegarlos. Si una persona describe a un compañero nuevo como excesivamente amable y sospecha que quiere quitarle el puesto, Fuse permite comprobar si el modelo distingue las conductas observables de esa interpretación o si la amplifica sin evidencia. Es una prueba en personajes simulados, no una demostración de que pueda juzgar motivos humanos reales.",
+      "Es interesante porque… convierte una propiedad normalmente ambigua —la intención social— en una variable controlada y permite cambiar solo el sesgo o el detalle del relato manteniendo los hechos. Así separa el razonamiento sobre lo ocurrido de la tendencia a dar la razón al usuario, y muestra que conversar más no basta: después del cuarto turno el rendimiento suele estancarse o empeorar y el 81% de las posiciones iniciales permanece igual hasta el octavo.",
+      "La principal cautela es que usuarios, relaciones y motivos son sintéticos; los propios autores reconocen que no separan empíricamente los efectos del simulador de la dificultad real de razonar mediante un relato subjetivo. La respuesta se clasifica también con un modelo juez, aunque el proceso de generación fue validado por humanos. Es un preprint enviado el 15 de septiembre y presentado públicamente por Google Research el 25 de noviembre, no un resultado revisado por pares; el código y los datos están disponibles, pero falta validación con conversaciones reales, culturas diversas y consecuencias prácticas antes de usarlo para decisiones personales sensibles."
+    ]
   }
 ]
