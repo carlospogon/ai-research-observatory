@@ -1543,13 +1543,13 @@
     "presentedDate": "2026-11-25",
     "announcedDate": "2026-11-25",
     "status": "Preprint presentado de nuevo por Google Research; sin revisión por pares",
-    "score": 9.0,
+    "score": 9,
     "scoreBreakdown": {
       "novelty": 2.5,
-      "solidity": 2.0,
-      "evidence": 2.0,
+      "solidity": 2,
+      "evidence": 2,
       "importance": 1.5,
-      "reproducibility": 1.0
+      "reproducibility": 1
     },
     "summary": "Fuse crea situaciones sociales simuladas con un motivo oculto conocido para medir si un asistente distingue los hechos de la interpretación parcial o sesgada del usuario.",
     "mechanism": "Treinta plantillas generan 1.200 simulaciones con dos motivos contrapuestos; el usuario simulado relata después los hechos con distintos niveles de detalle y sesgo, y el asistente debe inferir el motivo latente.",
@@ -1566,6 +1566,135 @@
       "El caso de uso demostrado es auditar asistentes de consejo personal antes de desplegarlos. Si una persona describe a un compañero nuevo como excesivamente amable y sospecha que quiere quitarle el puesto, Fuse permite comprobar si el modelo distingue las conductas observables de esa interpretación o si la amplifica sin evidencia. Es una prueba en personajes simulados, no una demostración de que pueda juzgar motivos humanos reales.",
       "Es interesante porque… convierte una propiedad normalmente ambigua —la intención social— en una variable controlada y permite cambiar solo el sesgo o el detalle del relato manteniendo los hechos. Así separa el razonamiento sobre lo ocurrido de la tendencia a dar la razón al usuario, y muestra que conversar más no basta: después del cuarto turno el rendimiento suele estancarse o empeorar y el 81% de las posiciones iniciales permanece igual hasta el octavo.",
       "La principal cautela es que usuarios, relaciones y motivos son sintéticos; los propios autores reconocen que no separan empíricamente los efectos del simulador de la dificultad real de razonar mediante un relato subjetivo. La respuesta se clasifica también con un modelo juez, aunque el proceso de generación fue validado por humanos. Es un preprint enviado el 15 de septiembre y presentado públicamente por Google Research el 25 de noviembre, no un resultado revisado por pares; el código y los datos están disponibles, pero falta validación con conversaciones reales, culturas diversas y consecuencias prácticas antes de usarlo para decisiones personales sensibles."
+    ]
+  },
+  {
+    "id": "arxiv-2611-37957",
+    "canonicalId": "arXiv:2611.37957",
+    "title": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+    "category": "Agentes y evaluación",
+    "date": "2026-11-27",
+    "announcedDate": "2026-11-30",
+    "status": "Preprint, sin revisión por pares",
+    "score": 9.2,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 2,
+      "evidence": 2,
+      "importance": 1.8,
+      "reproducibility": 0.7
+    },
+    "summary": "Evalúa agentes que deben combinar herramientas de múltiples servicios, pedir datos ausentes y respetar instrucciones, separando los fallos del agente de los del arnés o la infraestructura.",
+    "mechanism": "Simula 35 servicios y 809 herramientas en un entorno autocontenido; ejecuta 796 tareas en cuatro modalidades y compara doce modelos bajo un bucle básico y cuatro arneses de usuario.",
+    "results": "El mejor par modelo-arnés alcanza 70,0% de éxito y el mejor modelo abierto 52,4%. En tareas con información privada del usuario, 29,5% de los intentos termina sin solicitarla; ningún arnés domina de forma estable.",
+    "use": "Demostrado como benchmark: comprobar si un agente que reorganiza una cena busca el horario que solo conoce el usuario antes de editar el calendario y enviar mensajes.",
+    "useCaseType": "Demostrado como benchmark",
+    "limits": "Los servicios y usuarios son simulados, el conjunto oculto no es auditable públicamente y varios resultados dependen de jueces LLM. El código y el benchmark se anuncian para publicación, pero no se confirmó todavía un repositorio descargable completo.",
+    "paper": "https://arxiv.org/abs/2611.37957",
+    "presentation": "https://multiverse-benchmark.com/",
+    "paragraphs": [
+      "MultiVerse es un banco de pruebas para agentes que realizan encargos reales mediante herramientas: buscar información, combinar servicios, modificar datos y comunicarse con otras personas. El problema que intenta resolver es que un agente puede parecer competente en una demostración simple y fallar cuando falta un dato que solo conoce el usuario, cuando debe respetar una instrucción adicional o cuando el programa que lo envuelve cambia su comportamiento.",
+      "El entorno reproduce 35 servicios, entre ellos correo, calendario, mensajería, CRM y pagos, mediante 809 herramientas dentro de un sandbox autocontenido. Contiene 396 tareas de validación y 400 ocultas, y compara nueve modelos propietarios y tres abiertos bajo un bucle básico y cuatro arneses. Según los autores, el mejor par alcanza 70,0% de éxito y el mejor modelo abierto 52,4%. En las tareas que exigían aclaración, el 29,5% de los intentos terminó sin pedir al usuario la información necesaria; además, ningún arnés fue el mejor de forma consistente.",
+      "El caso de uso está demostrado dentro del benchmark. Imaginemos que se pide a un asistente cambiar la hora de una cena familiar, responder un correo y enviar después un mensaje breve. Si la hora preferida no aparece en ningún servicio, el agente debe detenerse, preguntarla y continuar sin inventarla. MultiVerse permite comprobar por separado si alcanzó el estado final correcto y si respetó el orden y las restricciones de comunicación.",
+      "Es interesante porque… no atribuye automáticamente cada fallo al modelo. Repite las mismas tareas bajo distintos arneses, audita el simulador de usuario, combina verificaciones deterministas del estado con jueces y separa los errores de infraestructura. Los autores informan de 33.000 pruebas unitarias sobre los servicios, 88% de cobertura de sentencias ejecutables y una concordancia del 92–100% entre los jueces mayoritarios y la revisión humana en las muestras auditadas.",
+      "Sigue siendo un preprint y los servicios son imitaciones, no las plataformas reales con todas sus excepciones. El usuario simulado cubre un repertorio limitado y parte del veredicto depende de modelos juez; el test oculto mejora la resistencia a contaminación, pero reduce la auditabilidad externa. El artículo dice que liberará el benchmark y la evaluación, aunque no he confirmado todavía un repositorio público completo, por lo que la reproducibilidad práctica queda pendiente."
+    ]
+  },
+  {
+    "id": "arxiv-2611-37917",
+    "canonicalId": "arXiv:2611.37917",
+    "title": "Training with Honeypots: Reshaping How LLMs Fail Under Adversarial Attacks",
+    "category": "Seguridad",
+    "date": "2026-11-27",
+    "announcedDate": "2026-11-30",
+    "status": "Artículo revisado por pares, ICML 2026",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.9,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
+    "summary": "Entrena modelos para que, si un ataque logra atravesar la defensa, la respuesta dañina resultante sea menos accionable en el mundo real.",
+    "mechanism": "Usa respuestas señuelo que parecen dañinas a evaluadores automáticos pero omiten detalles operativos, y las incorpora como negativos difíciles en defensas por umbral o circuit breaking.",
+    "results": "Los humanos reducen la accionabilidad media de 3,38 a 1,50 sobre 4. La tasa de ataque conjunta baja en siete de ocho configuraciones principales, pero algunas combinaciones empeoran ante GRPO y el ataque por prefijo dañino.",
+    "use": "Demostrado experimentalmente: hacer que un asistente atacado produzca una salida vaga y poco utilizable, en vez de instrucciones operativas, sin sustituir el rechazo normal.",
+    "useCaseType": "Demostrado en modelos de 8B y ataques controlados",
+    "limits": "La defensa no mejora todos los ataques: circuit breaking empeora con GRPO en Llama-3 y varias configuraciones empeoran ante prefijos dañinos. Las salidas señuelo pueden ser incoherentes y el estudio se concentra en pocos modelos.",
+    "paper": "https://arxiv.org/abs/2611.37917",
+    "code": "https://github.com/samuelsimko/training_with_honeypots",
+    "paragraphs": [
+      "Este trabajo propone cambiar no solo cuántas veces falla la seguridad de un modelo, sino cómo falla. Un honeypot o señuelo es una respuesta que los detectores automáticos pueden marcar como dañina, pero que omite los detalles necesarios para convertirla en una instrucción útil. La defensa intenta que, si un jailbreak supera el rechazo, el modelo caiga preferentemente en esa zona de menor riesgo operativo.",
+      "Los autores incorporan los señuelos como negativos difíciles al entrenamiento y los combinan con defensas por umbral y circuit breaking. En 1.000 ejemplos, la accionabilidad juzgada por humanos baja de 3,38 a 1,50 sobre 4, aunque también disminuyen la coherencia y la pertinencia. En los ataques principales, la tasa conjunta de éxito cae en siete de ocho configuraciones: con defensa por umbral, las reducciones son de 7 a 21 puntos frente a ataques de embedding y GRPO. En Qwen-3 14B, un experimento adicional reduce la tasa de 19,2% a 8,1%.",
+      "El caso de uso demostrado es el endurecimiento experimental de un asistente frente a ataques automáticos. Si el atacante intenta obtener una guía peligrosa, la primera opción sigue siendo rechazarla; cuando ese control falla, el entrenamiento busca una respuesta superficial que no incluya cantidades, secuencias o condiciones operativas. Es una segunda barrera, no una autorización para producir contenido dañino ni una garantía de seguridad en producción.",
+      "Es interesante porque… cuestiona una métrica habitual: que un juez marque una salida como dañina no significa que tenga la misma utilidad práctica que otra. El trabajo combina cinco jueces, ataques adaptativos y anotación humana para distinguir apariencia de daño y accionabilidad. Esa separación ayuda a priorizar fallos por consecuencias reales, en vez de contar todas las violaciones automáticas como equivalentes.",
+      "La mejora no es universal. Con circuit breaking sobre Llama-3, la variante honeypot empeora 7,2 puntos ante el atacante GRPO, y el apéndice muestra varios deterioros frente a prefijos dañinos. Los señuelos también son menos coherentes y pueden explotar debilidades de los jueces. El artículo fue aceptado en ICML 2026 y publica código, pero la evidencia se concentra en modelos de 8B, un conjunto limitado de familias defensivas y ataques controlados; hace falta evaluación independiente y despliegue adversarial continuo."
+    ]
+  },
+  {
+    "id": "arxiv-2611-37942",
+    "canonicalId": "arXiv:2611.37942",
+    "title": "PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090",
+    "category": "Eficiencia de entrenamiento",
+    "date": "2026-11-27",
+    "announcedDate": "2026-11-30",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.9,
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
+    "summary": "Reduce la memoria necesaria para posentrenar modelos con recompensas verificables, permitiendo ajustar uno de 7B parámetros en una sola RTX 5090.",
+    "mechanism": "ActGRA proyecta gradientes sobre direcciones aprendidas de las activaciones; pesos de 16 bits compartidos con inferencia conservan los pequeños cambios mediante un residuo compacto.",
+    "results": "La memoria persistente de 7B baja de 113 a 18 GiB; el entrenamiento completo tarda 7,3 horas y cuesta 4,71 dólares en una RTX 5090. ActGRA obtiene 79,9 en MATH-500 y 43,0 de media en seis pruebas.",
+    "use": "Demostrado en matemáticas: permitir a un laboratorio pequeño experimentar con RLVR de 7B sin alquilar varias GPU de centro de datos.",
+    "useCaseType": "Demostrado en una familia de modelos matemáticos",
+    "limits": "Solo se evalúa una familia de modelos, tres tamaños y seis pruebas matemáticas. Los costes dependen del alquiler de GPU; no se demuestran tareas generales, modelos fronterizos ni estabilidad a largo plazo.",
+    "paper": "https://arxiv.org/abs/2611.37942",
+    "code": "https://github.com/dualverse-ai/pocketrl",
+    "presentation": "https://dualverse-ai.github.io/pocketrl/",
+    "paragraphs": [
+      "PocketRL intenta abaratar el posentrenamiento por refuerzo con recompensas verificables, una técnica en la que el modelo genera respuestas y recibe una señal objetiva cuando puede comprobarse el resultado. El obstáculo es que los pesos, gradientes, estados del optimizador y una copia para generar respuestas ocupan mucha memoria. El trabajo reorganiza esas piezas para entrenar un modelo de 7.000 millones de parámetros en una sola RTX 5090.",
+      "Su componente ActGRA comprime cada gradiente proyectándolo sobre direcciones calculadas a partir de las activaciones de la capa, en vez de usar direcciones aleatorias. Además, entrena con pesos de 16 bits y guarda medio byte extra por peso para acumular el error de redondeo. Según los autores, la memoria persistente de un modelo 7B baja de 113 a 18 GiB. El entrenamiento ActGRA dura 7,3 horas, cuesta 4,71 dólares y alcanza 79,9 en MATH-500 y 43,0 de media en seis pruebas, frente a 76,1 y 40,1 del entrenamiento denso comparado.",
+      "El caso de uso está demostrado para modelos matemáticos. Un grupo universitario o una pequeña empresa podría reproducir experimentos de RLVR de 7B con una GPU de consumo de gama alta, en vez de reservar varias H100. El mismo sistema ajusta un modelo de 27B con cuatro RTX 5090, pero esto no demuestra que cualquier agente, asistente conversacional o modelo multimodal conserve la misma calidad.",
+      "Es interesante porque… combina ahorro de memoria con una explicación geométrica comprobable: a rango 128, ActGRA conserva el 45% del gradiente frente al 7% de una proyección aleatoria. También comparte los pesos entre entrenamiento e inferencia y publica código, modelos y tablas de coste, de modo que la propuesta es más verificable que una estimación puramente teórica.",
+      "Es un preprint de dos autores y toda la evidencia empírica usa una familia Qwen orientada a matemáticas, tres tamaños y seis conjuntos de prueba. El precio de 4,71 dólares depende de tarifas de alquiler variables y no incluye necesariamente todo el trabajo previo, almacenamiento o ingeniería. Faltan pruebas en lenguaje general, código, agentes y ejecuciones prolongadas, además de réplicas independientes que confirmen calidad, estabilidad y coste en hardware distinto."
+    ]
+  },
+  {
+    "id": "arxiv-2611-37905",
+    "canonicalId": "arXiv:2611.37905",
+    "title": "Neurosymbolic disaster assessment from satellite imagery",
+    "category": "Multimodalidad y causalidad",
+    "date": "2026-11-27",
+    "announcedDate": "2026-11-30",
+    "status": "Preprint, sin revisión por pares",
+    "score": 9,
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.9,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
+    "summary": "Combina clasificadores visuales y programas explícitos para responder preguntas sobre daños, edificios y carreteras sin reprocesar las imágenes para cada consulta.",
+    "mechanism": "SIREN extrae entidades y predice propiedades una vez; después ejecuta reglas simbólicas inspeccionables para filtrar, relacionar y contar edificios o tramos de carretera.",
+    "results": "En 15 desastres de seis tipos reduce el error 7,7–28,9% en consultas compuestas. Responde ocho consultas con 3,47 TFLOPs y 0,64 s por par de imágenes, 4,4–27,7 veces menos cómputo que los baselines remotos.",
+    "use": "Demostrado sobre datos históricos: contar edificios residenciales destruidos sin una carretera despejada cercana para priorizar inspecciones y acceso.",
+    "useCaseType": "Demostrado en benchmarks históricos; uso operativo hipotético",
+    "limits": "Requiere anotaciones por entidad, los errores visuales se propagan y la evaluación cuantitativa se centra en conteos. Los programas se escriben manualmente y no hay prueba en una respuesta real de emergencia.",
+    "paper": "https://arxiv.org/abs/2611.37905",
+    "code": "https://github.com/arushig100/SIREN",
+    "paragraphs": [
+      "SIREN convierte imágenes de satélite anteriores y posteriores a una catástrofe en respuestas a preguntas concretas: cuántos edificios residenciales fueron destruidos, cuáles no tienen una carretera despejada cerca o qué zonas están rodeadas de vegetación. Se denomina neuro-simbólico porque una red neuronal reconoce entidades y propiedades, mientras un programa explícito decide cómo combinarlas y contarlas.",
+      "El sistema analiza cada par de imágenes una vez, guarda edificios, carreteras y predicciones, y reutiliza esa representación para varias consultas. En 15 desastres de seis tipos, los autores informan de reducciones de error entre 7,7% y 28,9% frente al mejor baseline de cada pregunta compuesta. Para ocho consultas utiliza 3,47 TFLOPs y 0,64 segundos por par de imágenes; los modelos remotos comparados requieren entre 4,4 y 27,7 veces más cómputo y entre 1,67 y 9,82 segundos.",
+      "El caso de uso se demuestra sobre desastres históricos: seleccionar y contar edificios destruidos sin una carretera transitable cercana. Un equipo de emergencia podría usar ese resultado para priorizar imágenes, rutas de reconocimiento o zonas de acceso complicado. Sin embargo, la utilidad operativa es todavía hipotética: el estudio no integra SIREN en una respuesta real ni mide si sus recomendaciones mejoran decisiones humanas sobre el terreno.",
+      "Es interesante porque… separa percepción y razonamiento. Si cambia la pregunta, no necesita entrenar un modelo nuevo ni volver a procesar toda la imagen; ejecuta otra regla sobre las mismas predicciones. El resultado intermedio —qué edificio fue clasificado como residencial, destruido o aislado— puede inspeccionarse, lo que ofrece más trazabilidad que pedir directamente un número a un modelo multimodal general.",
+      "SIREN necesita anotaciones detalladas por edificio y carretera, y añadir una propiedad nueva exige nuevos datos. Un error al segmentar o clasificar una entidad puede contaminar muchas respuestas. La evaluación cuantitativa se concentra en conteos, los programas fueron escritos a mano y no a partir de lenguaje natural, y no existe validación durante una emergencia real. Es un preprint con código público y pruebas, pero todavía es un prototipo de investigación, no un sistema operativo certificado."
     ]
   }
 ]
