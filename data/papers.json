@@ -1776,5 +1776,84 @@
       "Es interesante porque… divide el problema de manera pragmática: el modelo neuronal aprende la dinámica difícil del robot, mientras la geometría exacta que ya posee el simulador se consulta en lugar de reaprenderse. Una ablación refuerza esa decisión: sin las características del terreno, el éxito del G1 cae de 86,5% a 15,8% en PhysX.",
       "TGI necesita conocer el terreno durante el entrenamiento y su humanoide cae más que PPO, sobre todo en superficies dispersas. El error crece con suelo deformable y 1,4 veces la masa; las fuerzas predichas subestiman impactos raros. Los comparadores usan configuraciones PPO existentes y no incluyen métodos off-policy ni simuladores diferenciables. Es un preprint con código y una demostración física acotada, no una receta validada para despliegue autónomo: https://arxiv.org/abs/2611.41771 · https://github.com/leggedrobotics/terrain-grounded-imagination"
     ]
+  },
+  {
+    "id": "arxiv-2611-41906",
+    "canonicalId": "arXiv:2611.41906",
+    "title": "When and Why Muon Wins: A Complexity-Theoretic Separation from SGD",
+    "category": "Arquitecturas y eficiencia de entrenamiento",
+    "date": "2026-11-30",
+    "announcedDate": "2026-12-01",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.3,
+    "scoreBreakdown": {"novelty": 2.5, "solidity": 2, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.3},
+    "summary": "Explica por qué el optimizador Muon puede entrenar Transformers más deprisa que SGD cuando el ruido de los gradientes se concentra en pocas direcciones matriciales.",
+    "mechanism": "Analiza las capas como matrices con geometría de norma operador y mide la concentración espectral del ruido. Demuestra cotas ajustadas para Muon, SGD y SGD con momento, y contrasta la predicción en CNN y LLM.",
+    "results": "Los autores prueban una separación teórica de orden m a m². En LLaMA-1.34B sobre C4, Muon reduce la pérdida de validación final de 6,22 a 3,22 frente a SGDM; en ResNet-20 ambos terminan cerca de 91,5% de precisión.",
+    "use": "Demostrado en preentrenamientos controlados: diagnosticar si la estructura del ruido de una capa justifica usar Muon en vez de cambiar de optimizador por moda.",
+    "useCaseType": "Demostrado en experimentos controlados; decisión operativa todavía hipotética",
+    "limits": "La ventaja depende de supuestos geométricos específicos y de comparaciones de entrenamiento acotadas. El análisis a 7B mide checkpoints abiertos, pero no reentrena ese modelo con ambos optimizadores. No se publica un repositorio propio del estudio.",
+    "paper": "https://arxiv.org/abs/2611.41906",
+    "paragraphs": [
+      "Este trabajo intenta explicar por qué Muon, un optimizador que normaliza las direcciones principales de las matrices de pesos, puede entrenar modelos de lenguaje más deprisa que el descenso de gradiente estocástico, o SGD. La pregunta importa porque, bajo la teoría clásica, SGD ya es óptimo en el peor caso; para encontrar una diferencia real hay que representar mejor la estructura matricial de las redes.",
+      "Los autores modelan por separado las direcciones en las que fluctúan los gradientes y demuestran que Muon evita penalizaciones ligadas al tamaño de la matriz. La separación teórica va de un factor proporcional a m hasta m² cuando el ruido se concentra en pocas direcciones. En C4, Muon reduce la pérdida de validación final de LLaMA-1.34B de 6,22 a 3,22 frente a SGDM; en ResNet-20, donde el ruido es casi uniforme, ambos terminan alrededor del 91,5% de precisión.",
+      "El caso de uso está demostrado como diagnóstico experimental, no como producto. Un equipo que vaya a preentrenar un Transformer podría medir la concentración espectral del ruido en sus capas de atención: si unas pocas direcciones dominan, Muon tendría una justificación teórica y empírica; si el espectro es uniforme, como en la CNN estudiada, cambiar de optimizador podría aportar poco al resultado final.",
+      "Es interesante porque… sustituye la afirmación genérica «Muon funciona mejor» por una condición comprobable sobre la geometría del problema. Además, el patrón aparece en tres LLM entrenados y en checkpoints de Pythia-6.9B, mientras desaparece en la CNN, una comparación negativa que refuerza la explicación y evita presentar el optimizador como universal.",
+      "Sigue siendo un preprint y la teoría depende de una clase de problemas definida con norma operador, criterio nuclear y un modelo concreto del ruido; no prueba que cada entrenamiento real cumpla esos supuestos. El modelo de 7B se analiza mediante checkpoints, no se reentrena de extremo a extremo con ambos optimizadores, y no hay repositorio propio enlazado. Faltan réplicas independientes, costes de cómputo completos y comparaciones amplias con AdamW y otros optimizadores modernos."
+    ]
+  },
+  {
+    "id": "arxiv-2611-41908",
+    "canonicalId": "arXiv:2611.41908",
+    "title": "RoboPSer: Reliable and Diverse Robotic Pen Spinning via Guided Model-to-Policy Refinement",
+    "category": "Robótica y aprendizaje por refuerzo",
+    "date": "2026-11-30",
+    "announcedDate": "2026-12-01",
+    "lastRevisedDate": "2026-12-01",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.4,
+    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 2, "importance": 1.6, "reproducibility": 0.5},
+    "summary": "Combina correcciones humanas, un simulador híbrido y aprendizaje por refuerzo en el robot para convertir políticas de manipulación diestra con 0% de éxito en ejecuciones repetibles.",
+    "mechanism": "Una corrección inicial produce trayectorias útiles; compensadores neuronales ajustan contactos dentro del simulador analítico; finalmente, RL real aprende secuencias residuales sin reemplazar el controlador base.",
+    "results": "En diez tareas y dos manos robóticas, los autores informan de una subida media de 0% a 98% sobre 50 intentos por tarea; todas alcanzan al menos 90%, seis llegan a 100% y algunas rotaciones duran más de 20 minutos.",
+    "use": "Demostrado en hardware: enseñar a una mano robótica movimientos rápidos y sensibles al contacto que fracasan por completo al transferirlos directamente desde simulación.",
+    "useCaseType": "Demostrado en hardware robótico específico",
+    "limits": "Requiere intervención humana, agarres iniciales apropiados, captura de movimiento durante el entrenamiento y objetos adaptados al tamaño de la mano. No resuelve inicialización autónoma, recuperación arbitraria ni secuencias de habilidades; no hay código de los autores disponible.",
+    "paper": "https://arxiv.org/abs/2611.41908",
+    "presentation": "https://robopser.pages.dev/",
+    "paragraphs": [
+      "RoboPSer aborda el salto entre simulación y realidad en manipulación diestra: una política puede hacer girar un objeto perfectamente en el simulador y fallar siempre en la mano física por pequeñas diferencias de fricción, contacto o tiempo. El sistema utiliza el giro de bolígrafos como banco de pruebas porque exige soltar, capturar y transferir el objeto entre dedos con mucha precisión.",
+      "El proceso tiene tres etapas. Primero, una persona señala correcciones y una búsqueda física encuentra fuerzas y tiempos útiles; después, esos datos entrenan compensadores neuronales dentro de un simulador que conserva su física analítica; finalmente, aprendizaje por refuerzo real ajusta secuencias residuales sin sustituir el controlador base. Según los autores, el éxito medio pasa de 0% a 98% en diez tareas y dos manos, con 50 ensayos por tarea: todas superan el 90%, seis alcanzan el 100% y algunas rotaciones duran más de 20 minutos.",
+      "El caso de uso está demostrado en hardware. Una fábrica podría aplicar una estrategia semejante cuando una mano robótica domina en simulación una operación rápida de reorientación, pero deja caer la pieza real por contactos mal modelados. RoboPSer sugiere corregir primero el fallo, usar esas trayectorias para mejorar el simulador y reservar después el aprendizaje físico para ajustes coordinados de bajo riesgo.",
+      "Es interesante porque… no confía en una única solución al salto simulación-real. La corrección humana consigue los primeros éxitos, el simulador híbrido aprovecha la estructura física conocida y el RL real afina lo que el modelo todavía no captura. Las ablaciones indican que eliminar la etapa intermedia reduce la fiabilidad incluso usando más del doble de datos físicos.",
+      "La madurez sigue limitada al montaje experimental. El método necesita trabajo humano en las tres etapas, captura de movimiento durante el entrenamiento, agarres iniciales adecuados y objetos relativamente gruesos; no resuelve inicialización autónoma, recuperación desde estados arbitrarios ni secuencias de habilidades. La generalización sin ajuste es sensible a geometría, flexibilidad y fricción, y no hay código propio disponible, por lo que la reproducción completa exige hardware y detalles adicionales."
+    ]
+  },
+  {
+    "id": "arxiv-2611-41846",
+    "canonicalId": "arXiv:2611.41846",
+    "title": "Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+    "category": "Agentes y robótica",
+    "date": "2026-11-30",
+    "announcedDate": "2026-12-01",
+    "lastRevisedDate": "2026-12-01",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.4,
+    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.8, "evidence": 1.8, "importance": 1.8, "reproducibility": 0.3},
+    "summary": "Un agente de programación diagnostica qué etapas de una tarea robótica necesitan percepción precisa, control aprendido o un script, y construye esas herramientas en simulación.",
+    "mechanism": "El agente divide la tarea, usa una prueba de toma de control para separar fallos perceptivos y de ejecución, entrena localizadores o habilidades VLA y revisa la primera etapa que no alcanza el umbral.",
+    "results": "En ocho tareas RoboDojo, los autores informan de 69,0% de éxito medio frente a 38,5% del mejor resultado previo por tarea. En tres inserciones llega a 95,2–97,6% y obtiene 23 éxitos de 30 pruebas físicas sin demostraciones reales de entrenamiento.",
+    "use": "Demostrado en simulación y dos tareas físicas: construir automáticamente una herramienta de alineación milimétrica y una habilidad de contacto para insertar una llave o un cargador.",
+    "useCaseType": "Demostrado en benchmark y transferencia física limitada",
+    "limits": "Necesita simulador, modelos CAD, cámaras calibradas y geometría conocida. Solo se valida en una familia de robots y la comparación física no incluye control VLM directo por su baja viabilidad; el código no está publicado.",
+    "paper": "https://arxiv.org/abs/2611.41846",
+    "presentation": "https://galaxygeneralrobotics.github.io/Harness-2/",
+    "paragraphs": [
+      "Harness² pregunta si un agente de programación puede construir las herramientas que otro agente visual necesita para manipular objetos con precisión. Un modelo visión-lenguaje puede decidir que hay que insertar una llave, pero una instrucción textual no le proporciona automáticamente localización milimétrica ni control rápido y estable durante el contacto.",
+      "El agente exterior divide la tarea en etapas y ejecuta una prueba de toma de control: si un experto que ve el estado exacto puede actuar pero el sistema visual no, falta percepción; si la acción es correcta pero la ejecución falla, falta control. Entonces entrena un localizador visual, una habilidad visión-lenguaje-acción o compila un script. Los autores informan de 69,0% de éxito medio en ocho tareas RoboDojo frente al 38,5% del mejor resultado previo por tarea; las tres inserciones alcanzan entre 95,2% y 97,6%, y la transferencia física logra 23 éxitos en 30 intentos.",
+      "El caso de uso está demostrado de forma acotada. Para enchufar un cargador, el agente puede descubrir que el modelo general aproxima la posición pero no alcanza los pocos milímetros necesarios, entrenar un detector de puntos clave y combinarlo con una habilidad de inserción rápida. El arnés resultante se despliega en el robot real sin usar demostraciones reales para entrenar esas tareas.",
+      "Es interesante porque… el agente no se limita a escribir prompts o programas: decide qué capacidad necesita aprendizaje y construye pesos especializados solo en la etapa problemática. En una construcción desde cero alcanza 94,5% al insertar un cargador después de 7,1 horas y una intervención humana; las ablaciones muestran caídas grandes al retirar localizadores o habilidades aprendidas.",
+      "La propuesta depende de un simulador, modelos CAD de los objetos, cámaras calibradas y geometría conocida, y todavía no se ha validado en distintas familias de robots. El control VLM directo no se ejecutó en el robot físico y su tiempo se estimó desde simulación; además, no hay código público para auditar el proceso completo. Es un preprint prometedor, pero no demuestra todavía que un agente pueda construir herramientas seguras para tareas abiertas o entornos no modelados."
+    ]
   }
 ]
