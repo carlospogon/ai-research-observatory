@@ -1962,5 +1962,108 @@
       "Es interesante porque… reemplaza un banco de políticas especializadas por un solo modelo con un dial operativo. El horizonte deja de ser una decisión fija tomada al entrenar y pasa a ser una variable de despliegue que puede responder al estado del sistema sin ejecutar varias muestras del modelo.",
       "AnyH solo interpola dentro del intervalo entrenado y falla si faltan suficientes puntos intermedios; además, otro controlador debe elegir el horizonte correcto. Las pruebas físicas usan una escena estática y retardos constantes: el movimiento real y los picos de latencia dentro del episodio se evalúan solo en simulación. También se ensayan únicamente tres tareas con el VLA más costoso. Es un preprint con código: https://arxiv.org/abs/2612.04360 · https://github.com/Enderfga/AnyH"
     ]
+  },
+  {
+    "id": "arxiv-2612-06322",
+    "canonicalId": "arXiv:2612.06322",
+    "title": "Agentic Geometric Perception",
+    "category": "Agentes y visión geométrica",
+    "date": "2026-12-03",
+    "announcedDate": "2026-12-04",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.8,
+    "scoreBreakdown": {"novelty": 3, "solidity": 1.8, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.5},
+    "summary": "Un agente de programación construye para cada imagen un pequeño programa que combina herramientas geométricas, en vez de aplicar siempre una canalización fija.",
+    "mechanism": "El agente inspecciona la entrada, escribe y ejecuta código en un contenedor aislado, comprueba señales geométricas sin acceder a la respuesta correcta y modifica el programa cuando detecta inconsistencias.",
+    "results": "Supera al método previo más fuerte en 15 de 16 configuraciones de 12 tareas y 13 benchmarks; reduce el error EPE de estéreo de 4,29 a 0,87 y el de flujo óptico de 12,77 a 2,21.",
+    "use": "Demostrado como inferencia geométrica por muestra: resolver casos difíciles de estéreo, flujo, pose o calibración; su uso para generar pseudoetiquetas de datos sin anotar es plausible, no validado en producción.",
+    "useCaseType": "Demostrado en benchmarks; aplicación operativa hipotética",
+    "limits": "Tarda de minutos a decenas de minutos por muestra, depende de agentes frontera propietarios y sus verificadores pueden equivocarse. No es adecuado para percepción rutinaria en tiempo real y no se ha confirmado código público.",
+    "paper": "https://arxiv.org/abs/2612.06322",
+    "presentation": "https://agentic-geometric-perception.github.io/",
+    "paragraphs": [
+      "Agentic Geometric Perception cambia la unidad de trabajo de la visión geométrica. En vez de ejecutar el mismo algoritmo sobre todas las imágenes, un agente de programación analiza cada caso y escribe un pequeño programa que combina herramientas existentes para estimar profundidad, movimiento, pose o calibración. El problema que intenta resolver es que una canalización fija suele romperse justo en las escenas difíciles o ambiguas.",
+      "El agente trabaja en un contenedor sin internet ni acceso a la respuesta correcta: ejecuta código, inspecciona señales geométricas y corrige su estrategia cuando encuentra inconsistencias. Según los autores, supera al método previo más fuerte en 15 de 16 configuraciones, repartidas entre 12 tareas y 13 benchmarks. En estéreo reduce el error EPE —distancia media entre la predicción y el desplazamiento correcto— de 4,29 a 0,87, y en flujo óptico baja de 12,77 a 2,21.",
+      "El caso de uso demostrado es resolver una imagen difícil con una receta adaptada a ella. Por ejemplo, ante dos vistas de una pieza industrial con reflejos, el agente podría probar correspondencias, descartar una calibración incoherente y cambiar de herramienta. Emplearlo para producir pseudoetiquetas de un conjunto sin anotar es plausible, pero el artículo no demuestra todavía esa canalización en producción.",
+      "Es interesante porque… desplaza parte de la mejora desde entrenar otra red especializada hacia organizar herramientas y verificaciones durante la inferencia. También compara contra un programa fijo creado por el mismo agente y contra un oráculo que elige entre programas, lo que aporta evidencia de que la adaptación por muestra —no solo disponer de mejores herramientas— explica una parte importante del resultado.",
+      "La contrapartida es grande: cada muestra puede requerir de minutos a decenas de minutos, frente a los segundos de muchos métodos especializados. El sistema depende de agentes frontera propietarios, las señales de verificación pueden fallar y no se ha confirmado un repositorio público de código. Es por tanto una prueba de concepto prometedora para casos difíciles u offline, no un sustituto de la percepción en tiempo real. Paper y proyecto: https://arxiv.org/abs/2612.06322 · https://agentic-geometric-perception.github.io/"
+    ]
+  },
+  {
+    "id": "arxiv-2612-06308",
+    "canonicalId": "arXiv:2612.06308",
+    "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+    "category": "Robótica y seguridad",
+    "date": "2026-12-03",
+    "announcedDate": "2026-12-04",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.4,
+    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 1.8, "importance": 1.8, "reproducibility": 0.5},
+    "summary": "Predice si una política robótica acabará fallando observando cómo evolucionan sus señales internas, no solo la cámara o la acción inmediata.",
+    "mechanism": "WAIT agrupa sensibilidad al mundo, acuerdo entre atención y atribución, coordinación interna y consistencia temporal; un predictor ligero relaciona esas señales a lo largo del episodio.",
+    "results": "Con un 10% de falsos positivos, la alarma aparece tras aproximadamente el 13% del episodio en tres familias de VLA; diez señales alcanzan un AUROC medio de 0,769 en particiones con tareas no vistas.",
+    "use": "Demostrado como predicción en LIBERO: avisar pronto de un fracaso futuro. Detener el robot, replanificar o pedir ayuda son respuestas plausibles, pero no se evaluaron.",
+    "useCaseType": "Predicción demostrada en simulación; recuperación hipotética",
+    "limits": "Solo se evalúa en entornos LIBERO simulados, necesita etiquetas de éxito por episodio y un predictor específico para cada familia de política. Un 10% de falsas alarmas puede ser costoso y anticipar un fallo no demuestra que pueda recuperarse.",
+    "paper": "https://arxiv.org/abs/2612.06308",
+    "paragraphs": [
+      "Este trabajo pregunta si un robot puede notar que va camino del fracaso antes de que el error sea visible. Para ello propone rasgos introspectivos: medidas extraídas de la atención y de los estados internos de un modelo visión-lenguaje-acción, o VLA, que convierte imágenes e instrucciones en movimientos. El objetivo es superar a los monitores que solo miran la cámara o la acción actual.",
+      "WAIT combina cuatro familias de señales: sensibilidad al mundo observado, acuerdo entre atención y atribución, coordinación de representaciones internas y consistencia temporal. Un predictor ligero aprende cómo evolucionan. En tres políticas —π0.5, π0-FAST y OpenVLA-OFT—, ajustado a un 10% de falsos positivos, avisa después de aproximadamente el 13,1%, 13,0% y 13,6% del episodio. Con diez señales logra un AUROC medio de 0,769 en 40 particiones cuyas tareas de prueba no aparecen al entrenar el monitor.",
+      "El caso demostrado es la predicción temprana dentro del simulador LIBERO. Imaginemos un brazo que debe guardar una taza: aunque todavía no la haya soltado, sus señales internas pueden indicar que perdió la referencia espacial y que la trayectoria terminará mal. Detenerse, replanificar o pedir ayuda humana sería un uso plausible, pero el artículo solo mide la alarma; no ejecuta esas recuperaciones.",
+      "Es interesante porque… trata los estados internos como una serie temporal relacionada, no como una colección de números aislados. Esa diferencia importa: algunos baselines funcionan cuando entrenamiento y prueba comparten tareas, pero se acercan al azar al separar tareas, mientras WAIT conserva capacidad predictiva en las tres familias de política.",
+      "La evidencia procede de LIBERO, no de robots físicos ni de entornos abiertos. El monitor necesita episodios etiquetados como éxito o fallo y se entrena por familia de política; además, parte de sus rasgos depende de que la arquitectura exponga atención y estados internos. Una tasa del 10% de falsas alarmas puede interrumpir tareas correctas, y prever el fallo no garantiza evitarlo. Es un preprint sin código público confirmado: https://arxiv.org/abs/2612.06308"
+    ]
+  },
+  {
+    "id": "arxiv-2612-06312",
+    "canonicalId": "arXiv:2612.06312",
+    "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+    "category": "Modelos del mundo y eficiencia",
+    "date": "2026-12-03",
+    "announcedDate": "2026-12-04",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.5,
+    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.7, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.6},
+    "summary": "WDDQ entrena desde cero un simulador visual de Minecraft condicionado por acciones en menos de 40 horas de una sola GPU GH200.",
+    "mechanism": "Comprime vídeo en latentes pequeños, predice el siguiente latente con enmascarado eficiente y usa difusión para generar el latente y decodificar detalles de píxel de forma causal.",
+    "results": "Obtiene FVD 63,4 frente a 104,9 de MineWorld y 365,1 de Open Oasis a 640×360; reduce el error L1 del ratón de 0,534 a 0,261 y entrena autoencoder y modelo en menos de 40 horas GH200.",
+    "use": "Demostrado como generación controlable en Minecraft. Entrenar simuladores asequibles para probar políticas de agentes es plausible, pero el trabajo no mide planificación ni éxito de tareas.",
+    "useCaseType": "Generación demostrada; uso para planificación hipotético",
+    "limits": "Se prueba en un único juego y usa unas 500 horas seleccionadas de vídeo. FVD e inferencia inversa de acciones son proxies, no éxito de un agente; faltan comparaciones normalizadas de coste y no hay código público confirmado.",
+    "paper": "https://arxiv.org/abs/2612.06312",
+    "presentation": "http://plan-lab.github.io/wddq",
+    "paragraphs": [
+      "WDDQ, abreviatura de World Diffusion Done Quick, intenta abaratar los modelos del mundo: sistemas que generan lo que podría ocurrir después de una acción. Entrena desde cero un simulador visual de Minecraft en una sola GPU GH200, evitando depender de grandes codificadores visuales preentrenados, geometría privilegiada del juego o una escena memorizada.",
+      "La receta comprime cada vídeo en una representación pequeña, usa un predictor causal enmascarado para anticipar el siguiente estado comprimido y aplica difusión —un proceso que transforma ruido en una muestra— para recuperar el estado y los detalles de píxel. Autoencoder y modelo requieren menos de 40 horas GH200. En 500 rollouts de 128 fotogramas obtiene FVD 63,4, frente a 104,9 de MineWorld y 365,1 de Open Oasis; además reduce el error L1 del movimiento de ratón de 0,534 a 0,261.",
+      "El caso demostrado es generar secuencias de Minecraft que siguen acciones de teclado y ratón. Un uso plausible sería que un laboratorio pequeño entrenase un simulador visual para ensayar qué podría pasar si su agente gira, salta o coloca un bloque antes de actuar en el entorno real. El paper no demuestra todavía que planificar con WDDQ mejore el éxito del agente.",
+      "Es interesante porque… integra compresión, predicción temporal y difusión en una receta que reduce de forma radical la barrera de cómputo sin destilar un gran modelo visual. La comparación también conserva la resolución nativa de 640×360 y evalúa tanto calidad visual como seguimiento de acciones, dos requisitos que suelen entrar en conflicto.",
+      "La prueba se limita a Minecraft y a unas 500 horas de las 2.500 del conjunto VPT, seleccionadas por calidad y restricciones de almacenamiento. FVD y las acciones reconstruidas por otro modelo son indicadores indirectos: no equivalen a coherencia física prolongada ni a utilidad para control. Las bases tampoco publican costes totalmente comparables y no se ha confirmado código público de WDDQ. Paper y proyecto: https://arxiv.org/abs/2612.06312 · http://plan-lab.github.io/wddq"
+    ]
+  },
+  {
+    "id": "arxiv-2612-06003",
+    "canonicalId": "arXiv:2612.06003",
+    "title": "Towards Training Your Language Flow Model from Scratch",
+    "category": "LLM y nuevos paradigmas",
+    "date": "2026-12-03",
+    "announcedDate": "2026-12-04",
+    "status": "Preprint, sin revisión por pares",
+    "score": 9,
+    "scoreBreakdown": {"novelty": 2.8, "solidity": 1.8, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.8},
+    "summary": "FLUNG 8B genera lenguaje como un flujo continuo de embeddings y conserva mejor la calidad cuando produce varios tokens en paralelo.",
+    "mechanism": "Ajusta la escala y el reparto de ruido alrededor del punto en que un token deja de poder decodificarse, entrena por bloques semi-autoregresivos y destila trayectorias largas en pocos pasos.",
+    "results": "Con alrededor de 1 billón de tokens abiertos, FLUNG 8B logra 89,1 en GSM8K, 70,5 en HumanEval y 76,1 en IFEval a 32 pasos; la destilación ofrece hasta 13× menos pasadas manteniendo gran parte de la calidad.",
+    "use": "Demostrado como generación paralela de texto, código y respuestas matemáticas. Reducir la latencia de asistentes mediante bloques paralelos es plausible, pero falta una comparación completa de coste extremo a extremo.",
+    "useCaseType": "Generación demostrada; beneficio de servicio aún por validar",
+    "limits": "El entrenamiento por bloques procesa dos copias y aproximadamente duplica el cómputo por token supervisado; el tamaño de bloque es fijo, el modelo vio solo 1T tokens y varias comparaciones usan presupuestos o postentrenamientos distintos.",
+    "paper": "https://arxiv.org/abs/2612.06003",
+    "code": "https://huggingface.co/black-forest-labs/flung-8b",
+    "paragraphs": [
+      "FLUNG 8B explora una alternativa a generar texto palabra por palabra. Representa cada token mediante un vector continuo, lo mezcla con ruido y aprende un flujo que conduce de ese ruido hacia varios tokens limpios en paralelo. El problema es que modelos anteriores de difusión lingüística perdían mucha calidad al intentar acelerar de este modo.",
+      "La receta estudia el punto exacto en que un token deja de reconocerse dentro de su embedding ruidoso y concentra allí el entrenamiento; después genera por bloques y destila una trayectoria de 128 pasos en muchas menos evaluaciones. Entrenado con cerca de un billón de tokens abiertos, FLUNG 8B alcanza 89,1 en GSM8K, 50,3 en MATH, 70,5 en HumanEval y 76,1 en IFEval a 32 pasos por bloque. Los autores informan de aceleraciones de hasta 13 veces tras la destilación.",
+      "El caso demostrado es producir respuestas matemáticas, código e instrucciones con varios tokens procesados en paralelo. En un asistente de programación, por ejemplo, podría completar bloques de una función con menos rondas secuenciales que un modelo autoregresivo. Que eso reduzca la latencia y el coste total de un servicio real sigue siendo plausible, porque el artículo mide principalmente pasadas del modelo y calidad, no toda la infraestructura.",
+      "Es interesante porque… incluye una comparación controlada a 1.000 millones de parámetros con los mismos datos, tokenizador y presupuesto: el flujo conserva mejor la calidad al paralelizar que la difusión discreta. También publica los pesos de 8B y describe reglas de descontaminación para GSM8K, MATH, HumanEval y MBPP, lo que hace el resultado más auditable que una simple demostración cerrada.",
+      "No es una victoria general sobre los modelos autoregresivos. El entrenamiento semi-autoregresivo empaqueta una copia limpia y otra ruidosa y cuesta aproximadamente el doble por token supervisado; el bloque de muestreo es fijo y 1T tokens es poco frente a modelos abiertos modernos. Varias bases comparadas usan más datos o distinto postentrenamiento, y la destilación intercambia calidad por velocidad. Es un preprint con pesos públicos: https://arxiv.org/abs/2612.06003 · https://huggingface.co/black-forest-labs/flung-8b"
+    ]
   }
 ]
