@@ -2196,5 +2196,83 @@
       "Es interesante porque… convierte representaciones que el modelo ya calculó en una capa de predicción y mitigación: no se limita a encender una alarma, sino que ordena alternativas observables. Además, modelar varios tipos de peligro permite que una señal frecuente, como proximidad de colisión, ayude a evitar fallos raros que son difíciles de aprender directamente.",
       "La madurez es limitada. Las etiquetas proceden de comprobaciones físicas fijas sobre simulaciones no reactivas, que no capturan cómo responderían otros agentes; los fallos raros siguen siendo difíciles. El crítico de Alpamayo 2 tiene unos 2.416 millones de parámetros y necesita una H100 en las medidas de latencia, y el código y los datos solo se prometen tras aceptación. No hay prueba en circuito cerrado ni transferencia fuera de conducción. Paper y proyecto: https://arxiv.org/abs/2612.04466 · https://willsharpless.github.io/casc-site/"
     ]
+  },
+  {
+    "id": "arxiv-2612-06276",
+    "canonicalId": "arXiv:2612.06276",
+    "title": "Not Every Token Deserves Softmax",
+    "category": "Arquitecturas y eficiencia",
+    "date": "2026-12-03",
+    "announcedDate": "2026-12-04",
+    "status": "Preprint, sin revisión por pares",
+    "score": 9.0,
+    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.8, "evidence": 1.8, "importance": 1.9, "reproducibility": 0.8},
+    "summary": "Ark decide, para cada token y capa, si conservarlo en la memoria exacta de atención o comprimirlo en un estado recurrente, con el objetivo de mantener recuperación precisa gastando mucha menos memoria.",
+    "mechanism": "Un enrutador aprendido asigna cada token a una caché KV con atención softmax o a una memoria lineal de tamaño fijo. Cada consulta lee ambas ramas y el presupuesto de retención se controla durante el entrenamiento.",
+    "results": "En modelos de 400 millones a 2.000 millones de parámetros, los autores informan de calidad competitiva usando cerca de un 90% menos de memoria que un Transformer y entre un 25% y un 53% menos que híbridos. A 64K, el modelo de 2B decodifica 1,8 veces más rápido que un híbrido GLA y 3,8 veces más rápido que FlashAttention-4.",
+    "use": "Caso plausible, aún no demostrado en un producto: un asistente que analiza historiales o repositorios muy largos podría reservar memoria exacta para nombres, cifras y referencias, y comprimir el texto rutinario.",
+    "useCaseType": "Plausible; evaluado en tareas de contexto largo, no en un despliegue de producto",
+    "limits": "La decisión se toma al escribir el token y no puede revisarse después; el presupuesto es fijo y la caché todavía crece linealmente, aunque más despacio. Algunos híbridos con recurrencia más rica siguen ganando en tareas difíciles de varias claves. Las medidas de velocidad corresponden al entorno de los autores.",
+    "paper": "https://arxiv.org/abs/2612.06276",
+    "code": "https://github.com/goombalab/ark",
+    "paragraphs": [
+      "Ark es una arquitectura que intenta resolver un dilema muy concreto de los modelos de lenguaje: recordar cada token de forma exacta consume mucha memoria, pero comprimir todo en un resumen recurrente puede borrar detalles importantes. Su idea es decidir token por token qué merece quedarse en la memoria exacta de atención softmax —el mecanismo que compara una consulta con todos los elementos guardados— y qué puede plegarse en una memoria compacta.",
+      "Un enrutador aprendido toma esa decisión en cada capa y grupo de claves y valores; después, cada consulta lee tanto la caché exacta como el estado recurrente. Según los autores, en modelos de 400 millones a 2.000 millones de parámetros Ark mantiene una calidad competitiva almacenando cerca de un 90% menos de elementos que un Transformer y entre un 25% y un 53% menos que híbridos comparables. En su prueba controlada a 64.000 tokens, el modelo de 2B decodifica 1,8 veces más rápido que un híbrido GLA y 3,8 veces más rápido que FlashAttention-4.",
+      "El caso de uso es plausible, no una aplicación comercial demostrada. Imaginemos un asistente que revisa un repositorio y meses de incidencias: podría guardar de forma exacta identificadores, cifras y decisiones que luego deben recuperarse literalmente, mientras comprime frases de transición o contenido redundante. Las pruebas publicadas cubren recuperación, pregunta-respuesta documental y modelado de lenguaje, no ese flujo empresarial completo.",
+      "Es interesante porque… sustituye la división rígida entre capas de atención y capas recurrentes por una asignación fina condicionada por el contenido. Si se confirma a mayor escala, permite pensar la memoria como un presupuesto que se reparte según la necesidad de recuperación, en vez de pagar el coste máximo para cada token aunque casi nunca vuelva a consultarse.",
+      "Es un preprint y todavía no demuestra entrenamiento a escala de los mayores modelos ni uso estable en producción. El enrutador decide cuando escribe el token, antes de conocer las consultas futuras, y no puede rescatar después un detalle ya comprimido; además, el presupuesto de retención es fijo y la caché aún crece linealmente, aproximadamente a una décima parte del ritmo completo. Algunos híbridos GDN siguen siendo mejores en tareas difíciles de varias claves. Paper: https://arxiv.org/abs/2612.06276 · Código: https://github.com/goombalab/ark"
+    ]
+  },
+  {
+    "id": "arxiv-2612-06167",
+    "canonicalId": "arXiv:2612.06167",
+    "title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+    "category": "Agentes, evaluación y seguridad",
+    "date": "2026-12-03",
+    "announcedDate": "2026-12-04",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.3,
+    "scoreBreakdown": {"novelty": 2.6, "solidity": 1.8, "evidence": 1.7, "importance": 1.8, "reproducibility": 0.4},
+    "summary": "Propone separar al agente que edita del agente editado para comprobar si una versión automodificada se vuelve realmente mejor produciendo la siguiente mejora, y no solo mejor resolviendo el benchmark.",
+    "mechanism": "El protocolo hace que el editor inicial y uno evolucionado modifiquen los mismos agentes objetivo, con idéntico historial y presupuesto. La diferencia de recompensa posterior a la edición estima la ventaja del editor.",
+    "results": "Cinco modelos se prueban en Polyglot, Terminal-Bench 2.0 y ARC-AGI-3. Todos elevan su rendimiento de validación tras automodificarse, pero los editores evolucionados no producen mejoras consistentemente mejores que los iniciales; sí suelen generar menos tokens. Una frase que señala la ubicación de los registros reduce gran parte de una ventaja previa atribuida a la evolución.",
+    "use": "Caso plausible: auditar un agente que modifica su propio arnés antes de permitirle ciclos autónomos prolongados, comparando su capacidad de mejorar objetivos comunes frente a una versión inicial bien informada.",
+    "useCaseType": "Plausible; protocolo experimental demostrado, no sistema de control desplegado",
+    "limits": "Solo se modifican prompts, herramientas y flujo del arnés; pesos, selección de padres y tareas permanecen fijos. Se comparan tres objetivos con tres ediciones por editor, la aleatoriedad es relevante y no hay repositorio público enlazado desde el trabajo.",
+    "paper": "https://arxiv.org/abs/2612.06167",
+    "presentation": "https://inherentlabs.ai/research/waiting-for-godel",
+    "paragraphs": [
+      "Este trabajo pregunta algo más exigente que si un agente puede mejorarse: ¿una versión modificada se vuelve también mejor creando la siguiente mejora? Para aislarlo, distingue al editor —el agente que cambia código, prompts o herramientas— del objetivo que recibe esos cambios. Así evita confundir una subida de puntuación con evidencia de un bucle de automejora recursiva.",
+      "El protocolo enfrenta al editor inicial y al evolucionado sobre los mismos objetivos, con el mismo historial y presupuesto, y compara la recompensa de los agentes resultantes. Los autores ensayan cinco modelos en Polyglot, Terminal-Bench 2.0 y ARC-AGI-3. Todos generan versiones con mejor rendimiento de validación, pero los editores evolucionados no producen ediciones consistentemente superiores: la ventaja estimada suele ser positiva, aunque varía y no se distingue de cero en todas las configuraciones. Sí suelen usar menos tokens. Además, añadir al prompt una frase que indica dónde están los registros reduce gran parte de una ventaja atribuida antes a la evolución del editor.",
+      "El caso de uso es plausible y el protocolo, no un producto, es lo demostrado. Un laboratorio que deje a un agente retocar su propio arnés durante muchas rondas podría detenerse tras cada generación y pedir que la versión inicial y la nueva mejoren exactamente tres objetivos comunes. Si la nueva solo resuelve mejor las tareas pero no edita mejor esos objetivos, no debería proclamarse todavía un bucle de automejora.",
+      "Es interesante porque… convierte una afirmación grandiosa en una comparación controlada y falsable. También muestra por qué una curva ascendente no basta: puede mejorar el solucionador sin mejorar el proceso que produce mejoras, y una diferencia aparentemente profunda puede depender de que el punto de partida reciba o no una instrucción trivial.",
+      "Es un preprint y el resultado negativo tiene un alcance acotado. Solo evolucionan los arneses; los pesos del modelo, la selección de padres y las tareas de evaluación quedan fijos. La comparación final usa tres objetivos y tres ediciones independientes por editor, por lo que la varianza importa, y un arnés inicial fuerte deja poco margen. No se ofrece un repositorio público enlazado, lo que reduce la reproducibilidad práctica. Paper: https://arxiv.org/abs/2612.06167 · Página del laboratorio: https://inherentlabs.ai/research/waiting-for-godel"
+    ]
+  },
+  {
+    "id": "arxiv-2612-06259",
+    "canonicalId": "arXiv:2612.06259",
+    "title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+    "category": "Robótica y codiseño",
+    "date": "2026-12-03",
+    "announcedDate": "2026-12-04",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.7,
+    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.8, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.6},
+    "summary": "L2D transforma una petición en lenguaje natural y un robot inicial en un diseño físico, un movimiento y piezas imprimibles, dejando al lenguaje decidir qué cambiar y a la simulación física cuánto cambiarlo.",
+    "mechanism": "El modelo delimita el espacio de diseño y propone cambios; un modelo de cantidades físicas y un planificador ajustan dimensiones y control. Los candidatos se filtran y un juez fijado de antemano los puntúa antes de fabricar piezas.",
+    "results": "En 15 tareas y 12 robots de cinco familias, los autores informan mejoras sobre el robot original en todos los casos. En hardware, una pala impresa mueve 96,2 caramelos por ejecución frente a 1,5 del gripper original; una aleta eleva un balón 0,95 m frente a 0,16 m, con seis ensayos por configuración.",
+    "use": "Demostrado en dos prototipos físicos: añadir una pala a un brazo para transferir objetos pequeños y una aleta a un cuadrúpedo para chutar un balón. Generalizar a otras tareas y robots sigue siendo hipotético.",
+    "useCaseType": "Demostrado en dos prototipos físicos; generalización práctica aún limitada",
+    "limits": "Solo cubre cuerpos rígidos, las dos pruebas físicas usan seis ejecuciones por condición y control en lazo abierto. El juez debe revisarse para evitar atajos; las comparaciones de lenguaje igualan llamadas al modelo, no todo el esfuerzo de búsqueda. No hay código público enlazado.",
+    "paper": "https://arxiv.org/abs/2612.06259",
+    "presentation": "https://an-axolotl.github.io/Language-Co-Design/",
+    "paragraphs": [
+      "L2D intenta convertir una frase como «haz que este robot transfiera objetos pequeños» en algo más que un plan de movimiento: busca también cambios en el cuerpo, produce piezas fabricables y calcula un controlador. La clave es separar responsabilidades: el modelo de lenguaje propone qué parte conviene cambiar y la simulación física decide cuánto modificarla.",
+      "El sistema traduce el encargo en restricciones, recompensa y espacio de diseño; después combina propuestas lingüísticas con magnitudes medidas en simulación, filtra candidatos y usa un planificador sin entrenar una política nueva para cada cuerpo. Los autores prueban 15 tareas y 12 robots de cinco familias, y declaran mejoras frente al robot original en las 15. En hardware, una pala impresa para un brazo YAM transfiere una media de 96,2 caramelos por ejecución frente a 1,5 del gripper original; una aleta para un Go2 eleva el balón 0,95 metros de mediana frente a 0,16, con seis ensayos por configuración.",
+      "Aquí sí hay dos casos de uso físicos demostrados, aunque estrechos. Uno es atornillar una pala impresa a un brazo para recoger y verter muchos objetos pequeños; otro, añadir una aleta al pie de un cuadrúpedo para chutar un balón con una trayectoria más alta. Diseñar automáticamente herramientas para almacenes, agricultura o asistencia doméstica es una extensión plausible, pero todavía hipotética.",
+      "Es interesante porque… une lenguaje, diseño mecánico y control en un mismo ciclo, y obliga a que las sugerencias del modelo pasen por medidas físicas y una prueba fijada de antemano. Ese reparto es más creíble que pedir al lenguaje que adivine directamente dimensiones, motores y geometrías, y las piezas reales muestran que el resultado no queda confinado a una simulación.",
+      "La evidencia física sigue siendo pequeña: seis ejecuciones por condición y solo dos diseños, ambos como añadidos a robots existentes y con movimientos en lazo abierto. El espacio cubre cuerpos rígidos, no materiales blandos o deformables; en algunas tareas una búsqueda de control más larga aporta más que cambiar el cuerpo. El juez debe revisarse para impedir atajos y las comparaciones igualan el presupuesto de lenguaje, no todo el coste de búsqueda. No hay código público enlazado. Paper: https://arxiv.org/abs/2612.06259 · Proyecto: https://an-axolotl.github.io/Language-Co-Design/"
+    ]
   }
 ]

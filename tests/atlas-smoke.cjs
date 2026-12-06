@@ -13,7 +13,7 @@ assert(html.includes('prefers-reduced-motion'),'reduced motion');
 const registry=[...html.matchAll(/"labId":"([^"]+)"/g)].map(m=>m[1]);assert(registry.length>=16,'16 base registry mappings');
 const data=JSON.parse(fs.readFileSync('data/papers.json','utf8'));
 assert(Array.isArray(data)?data.length>=35:(Array.isArray(data.papers)&&data.papers.length>=35),'35 research papers');
-const modules=['assets/visual-labs.js','assets/visual-labs-extended.js',...Array.from({length:17},(_,i)=>`assets/visual-labs-2026-11-${String(i+14).padStart(2,'0')}.js`),'assets/visual-labs-2026-12-01.js','assets/visual-labs-2026-12-02.js','assets/visual-labs-2026-12-03.js','assets/visual-labs-2026-12-04.js','assets/visual-labs-2026-12-05.js'];
+const modules=['assets/visual-labs.js','assets/visual-labs-extended.js',...Array.from({length:17},(_,i)=>`assets/visual-labs-2026-11-${String(i+14).padStart(2,'0')}.js`),'assets/visual-labs-2026-12-01.js','assets/visual-labs-2026-12-02.js','assets/visual-labs-2026-12-03.js','assets/visual-labs-2026-12-04.js','assets/visual-labs-2026-12-05.js','assets/visual-labs-2026-12-06.js'];
 for(const path of modules){assert(fs.existsSync(path),path);new vm.Script(fs.readFileSync(path,'utf8'),{filename:path})}
 const latest=fs.readFileSync('assets/visual-labs-2026-11-30.js','utf8');
 for(const id of ['multiverse','honeypots','pocketrl','siren','arxiv-2611-37957','arxiv-2611-37917','arxiv-2611-37942','arxiv-2611-37905'])assert(latest.includes(id),'missing latest lab mapping '+id);
@@ -27,6 +27,8 @@ const daily=fs.readFileSync('assets/visual-labs-2026-12-04.js','utf8');
 for(const id of ['agentgeo','waitvla','wddq','flung','arxiv-2612-06322','arxiv-2612-06308','arxiv-2612-06312','arxiv-2612-06003'])assert(daily.includes(id),'missing daily lab mapping '+id);
 const latestDaily=fs.readFileSync('assets/visual-labs-2026-12-05.js','utf8');
 for(const id of ['leadgold','nativefmri','qiskitcascade','insync','casc','arxiv-2612-04365','arxiv-2612-04367','arxiv-2612-04403','arxiv-2612-04415','arxiv-2612-04466'])assert(latestDaily.includes(id),'missing latest daily lab mapping '+id);
+const sunday=fs.readFileSync('assets/visual-labs-2026-12-06.js','utf8');
+for(const id of ['arkroute','godelswap','l2d','arxiv-2612-06276','arxiv-2612-06167','arxiv-2612-06259'])assert(sunday.includes(id),'missing Sunday lab mapping '+id);
 for(const path of modules)assert(html.includes(path),'visual module not loaded: '+path);
 const quizIds=[...html.matchAll(/paperId":"([^"]+)"/g)].map(m=>m[1]);
 for(const path of modules){
@@ -36,8 +38,8 @@ for(const path of modules){
 const uniqueQuizIds=new Set(quizIds);assert.equal(uniqueQuizIds.size,data.length,'every paper represented in quiz');
 for(const paper of data)assert(uniqueQuizIds.has(paper.id),'paper absent from quiz: '+paper.id);
 assert(html.includes('qi=(qi+1)%qs.length'),'quiz navigation covers dynamic questions');
-const expectedDates=new Map([['arxiv-2612-04365','2026-10-22'],['arxiv-2612-04367','2026-11-05'],['arxiv-2612-04403','2026-12-01'],['arxiv-2612-04415','2026-12-01'],['arxiv-2612-04466','2026-12-02']]);
-for(const selected of data.slice(-5)){assert.equal(selected.announcedDate,'2026-12-04','announcement date');assert.equal(selected.date,expectedDates.get(selected.id),'original submission date');assert.equal(selected.paragraphs.length,5,'five editorial paragraphs');assert(selected.paragraphs[3].startsWith('Es interesante porque…'),'required fourth paragraph');assert(selected.score>=7,'editorial threshold')}
+const expectedDates=new Map([['arxiv-2612-06276','2026-12-03'],['arxiv-2612-06167','2026-12-03'],['arxiv-2612-06259','2026-12-03']]);
+for(const selected of data.slice(-3)){assert.equal(selected.announcedDate,'2026-12-04','announcement date');assert.equal(selected.date,expectedDates.get(selected.id),'original submission date');assert.equal(selected.paragraphs.length,5,'five editorial paragraphs');assert(selected.paragraphs[3].startsWith('Es interesante porque…'),'required fourth paragraph');assert(selected.score>=7,'editorial threshold')}
 assert(html.includes('Presentado '),'presentation label');
 console.log(`Static checks passed: ${data.length} papers/questions, dates, modules and accessibility markers`);
 
