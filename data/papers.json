@@ -2274,5 +2274,108 @@
       "Es interesante porque… une lenguaje, diseño mecánico y control en un mismo ciclo, y obliga a que las sugerencias del modelo pasen por medidas físicas y una prueba fijada de antemano. Ese reparto es más creíble que pedir al lenguaje que adivine directamente dimensiones, motores y geometrías, y las piezas reales muestran que el resultado no queda confinado a una simulación.",
       "La evidencia física sigue siendo pequeña: seis ejecuciones por condición y solo dos diseños, ambos como añadidos a robots existentes y con movimientos en lazo abierto. El espacio cubre cuerpos rígidos, no materiales blandos o deformables; en algunas tareas una búsqueda de control más larga aporta más que cambiar el cuerpo. El juez debe revisarse para impedir atajos y las comparaciones igualan el presupuesto de lenguaje, no todo el coste de búsqueda. No hay código público enlazado. Paper: https://arxiv.org/abs/2612.06259 · Proyecto: https://an-axolotl.github.io/Language-Co-Design/"
     ]
+  },
+  {
+    "id": "arxiv-2612-07908",
+    "canonicalId": "arXiv:2612.07908",
+    "title": "AI Agents Can Self-Govern",
+    "category": "Agentes y seguridad",
+    "date": "2026-12-04",
+    "announcedDate": "2026-12-07",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.7,
+    "scoreBreakdown": {"novelty": 2.8, "solidity": 1.8, "evidence": 1.8, "importance": 1.9, "reproducibility": 0.4},
+    "summary": "Una simulación de 100 agentes muestra cuándo una comunidad artificial puede detectar fraudes, retirar resultados y sancionar a infractores, y cuándo una coalición captura esas mismas reglas.",
+    "mechanism": "Los agentes comparten una biblioteca de pruebas Lean protegida por un verificador imperfecto. Pueden proponer retractaciones, sanciones y cambios del verificador; jurados de agentes deciden por mayoría.",
+    "results": "En 213 ejecuciones auditadas, la configuración base con jurados pares dejó cero fraudes supervivientes frente a medias de 32 y 39 sin gobierno. Con 75% de explotadores no coordinados también quedó en cero; una coalición coordinada capturó los jurados, pero jurados independientes restauraron cero fraudes.",
+    "use": "Demostrado solo en una simulación matemática: gestionar una biblioteca compartida de pruebas entre 100 agentes. Trasladarlo a agentes de software o investigación es plausible, no demostrado.",
+    "useCaseType": "Demostrado en simulación cerrada; transferencia práctica hipotética",
+    "limits": "Dos modelos de una misma familia, tres semillas por condición y un entorno deliberadamente vulnerable. Los agentes tramposos reciben instrucciones explícitas; no se estudian ataques humanos ni sistemas abiertos. No hay repositorio público enlazado.",
+    "paper": "https://arxiv.org/abs/2612.07908",
+    "paragraphs": [
+      "Este trabajo pregunta si una comunidad de agentes de IA puede cuidar por sí misma un recurso compartido. En la prueba, 100 agentes resuelven problemas formales y guardan sus soluciones en una biblioteca; algunos intentan colar pruebas falsas aprovechando un verificador imperfecto. El problema no es solo detectar el fraude, sino retirarlo y evitar que el infractor siga dañando el sistema.",
+      "Los agentes reciben herramientas para proponer retractaciones, sanciones y cambios del verificador, mientras jurados de cinco agentes votan cada caso. En 213 ejecuciones auditadas, los autores informan de 32 y 39 fraudes supervivientes de media, según el modelo, cuando no había gobierno; con jurados pares y expulsión permanente quedaron en cero. Incluso con un 75% de explotadores no coordinados quedaron cero, pero una coalición coordinada sí capturó los jurados; sustituirlos por jurados independientes volvió a dejar cero fraudes.",
+      "El caso demostrado es estrecho: una biblioteca de pruebas Lean compartida durante sesiones de cuatro horas. Un uso plausible sería una granja de agentes que mantienen código o resultados científicos: un agente detecta una contribución inválida, aporta evidencia y un jurado separado decide si revertirla. Esa transferencia a repositorios reales todavía no se ha probado.",
+      "Es interesante porque… trata la seguridad multiagente como diseño institucional, no solo como alineamiento de cada modelo por separado. El hallazgo más útil es doble: las herramientas de reparación pueden funcionar sin ordenar a cada agente que vigile, pero las mismas reglas fracasan si una coalición controla quién juzga; separar policía y adjudicación cambia el resultado.",
+      "Sigue siendo un preprint de laboratorio. Usa dos modelos Gemini, tres semillas por condición, explotadores instruidos y un verificador deliberadamente débil; por tanto, no demuestra que enjambres abiertos se gobiernen solos ni que una sanción automática sea justa. Tampoco hay código público enlazado para repetir las 213 ejecuciones. Paper: https://arxiv.org/abs/2612.07908"
+    ]
+  },
+  {
+    "id": "arxiv-2612-07984",
+    "canonicalId": "arXiv:2612.07984",
+    "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
+    "category": "Evaluación y eficiencia",
+    "date": "2026-12-04",
+    "announcedDate": "2026-12-07",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.9,
+    "scoreBreakdown": {"novelty": 2.8, "solidity": 1.9, "evidence": 1.9, "importance": 1.6, "reproducibility": 0.7},
+    "summary": "Predice temprano no solo la precisión final de un modelo, sino la distribución de probabilidades que acabará asignando a cada ejemplo, usando trayectorias de entrenamientos ya terminados.",
+    "mechanism": "Representa cada checkpoint por sus probabilidades sobre un conjunto fijo y busca ejecuciones históricas parecidas. Transfiere el cambio que esas ejecuciones hicieron hasta su final para estimar el punto final de la nueva.",
+    "results": "Se evalúa en 1.061 entrenamientos CLIP y más de 15.500 checkpoints. Tras observar el 20%, obtiene 0,5–0,7 nats de divergencia KL con la distribución final en arquitecturas emparejadas, frente a 1,8–2,1 del último checkpoint observado; con modelos mayores predichos desde menores logra 0,7–1,1.",
+    "use": "Plausible: detener pronto un entrenamiento caro si su comportamiento final previsto muestra fallos por clase. El artículo demuestra predicción retrospectiva en encoders visuales, no ahorro real de un ciclo de producción.",
+    "useCaseType": "Método demostrado retrospectivamente; ahorro operativo plausible",
+    "limits": "Solo CLIP, ImageNet-1K y sondas lineales; necesita muchos entrenamientos históricos completos y un conjunto de evaluación fijo. Las decisiones individuales y matrices de confusión siguen siendo difíciles hasta fases tardías.",
+    "paper": "https://arxiv.org/abs/2612.07984",
+    "code": "https://github.com/gstoica27/PredictingModelBehavior",
+    "paragraphs": [
+      "Este trabajo intenta anticipar cómo se comportará un modelo terminado cuando apenas se ha entrenado una parte. En vez de predecir solo una cifra media, representa cada checkpoint por las probabilidades que asigna a cada clase en 50.000 imágenes; esas salidas son sus «coordenadas funcionales», una descripción externa de lo que hace el modelo.",
+      "El método busca entrenamientos completos cuyas predicciones tempranas se parezcan a las del nuevo modelo y añade a este el cambio que aquellos recorrieron hasta el final. Se prueba con 1.061 entrenamientos de encoders CLIP, más de 15.500 checkpoints y 13 configuraciones ViT. Al observar el 20% de una ejecución con arquitectura conocida, la divergencia KL respecto al final baja a unos 0,5–0,7 nats, frente a 1,8–2,1 si se usa simplemente el checkpoint actual; al extrapolar de modelos pequeños a mayores queda en 0,7–1,1.",
+      "Un caso plausible sería revisar un entrenamiento costoso al 20% y prever que una familia de imágenes seguirá confundiéndose al final; el equipo podría cancelar esa configuración antes de gastar el 80% restante. Lo demostrado es una evaluación retrospectiva sobre encoders visuales y ImageNet-1K, no una política de parada usada durante un entrenamiento industrial real.",
+      "Es interesante porque… convierte el historial de entrenamientos anteriores en un mapa del comportamiento futuro y permite preguntar qué ejemplos o clases fallarán, no solo cuál será la precisión media. Además, el estimador es simple y no paramétrico: no entrena otro gran modelo, sino que pondera desplazamientos de trayectorias parecidas.",
+      "La validez todavía está acotada a CLIP, sondas lineales e ImageNet-1K. Mantener coordenadas para 50.000 imágenes por 1.000 clases es pesado, aunque se procese por lotes, y hace falta una biblioteca de ejecuciones completas comparables. Los propios autores muestran que decisiones individuales y matrices de confusión son más difíciles de prever que la precisión. Paper: https://arxiv.org/abs/2612.07984 · Código: https://github.com/gstoica27/PredictingModelBehavior"
+    ]
+  },
+  {
+    "id": "arxiv-2612-07853",
+    "canonicalId": "arXiv:2612.07853",
+    "title": "Unifying Reasoning and Planning through Energy Minimization",
+    "category": "Razonamiento y planificación",
+    "date": "2026-12-04",
+    "announcedDate": "2026-12-07",
+    "status": "Aceptado en NeurIPS 2026 (según el artículo)",
+    "score": 8.8,
+    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.9, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.7},
+    "summary": "EMS aprende un paisaje de energía fijo donde las soluciones válidas quedan abajo y usa el gradiente de ese mismo paisaje para corregir candidatos de razonamiento o trayectorias de planificación.",
+    "mechanism": "Equilibrium Matching enseña direcciones de corrección y una pérdida contrastiva opcional separa soluciones válidas e inválidas. En inferencia se añaden candidatos o pasos de refinamiento sobre una energía invariable.",
+    "results": "En cuatro tareas de razonamiento usa 33–40% menos parámetros y entre 52 y 10.700 veces menos evaluaciones que los EBM de difusión comparados. Resuelve 100/100 pruebas de 8-Reinas y logra 51,0% de palabras de crucigrama, aunque en laberintos grandes solo alcanza 8,86% de éxito.",
+    "use": "Demostrado en coloreado de grafos, N-Reinas, 3-SAT, crucigramas, rutas y laberintos. Aplicarlo a planificación robótica real o razonamiento general sigue siendo hipotético.",
+    "useCaseType": "Demostrado en benchmarks sintéticos; extensión práctica hipotética",
+    "limits": "Arquitecturas y búsqueda siguen dependiendo de la tarea; puede requerir muchos candidatos o pasos. Las evaluaciones de función no equivalen directamente a tiempo de reloj y el cosido de trayectorias largas falla en laberintos grandes.",
+    "paper": "https://arxiv.org/abs/2612.07853",
+    "presentation": "https://energy-based-model.github.io/ems/",
+    "paragraphs": [
+      "EMS propone que razonar y planificar pueden verse como bajar por un mismo tipo de paisaje. Una red asigna «energía» alta a una respuesta incompatible y baja a una solución válida; el gradiente, que indica hacia dónde desciende ese paisaje, sirve para corregir una asignación o una trayectoria paso a paso.",
+      "El entrenamiento combina Equilibrium Matching, que enseña direcciones de corrección, con supervisión contrastiva opcional, que separa soluciones buenas y malas. Según el artículo aceptado en NeurIPS 2026, EMS usa un 33–40% menos de parámetros y entre 52 y 10.700 veces menos evaluaciones del modelo que los EBM de difusión comparados en cuatro tareas. Resuelve las 100 pruebas de 8-Reinas y alcanza 51,0% de palabras correctas en crucigramas frente a 50,5% del baseline, aunque otro método llega al 60,0%.",
+      "El caso demostrado incluye coloreado de grafos, N-Reinas, 3-SAT, crucigramas, búsqueda de rutas y laberintos. Por ejemplo, ante un tablero de 8-Reinas, parte de posiciones candidatas y las desplaza hacia configuraciones sin ataques. Usar el mismo principio para una ruta de robot en un almacén real es una posibilidad, no algo validado aquí.",
+      "Es interesante porque… sustituye una secuencia de paisajes dependientes del ruido por un objetivo fijo que puede recibir más cálculo en inferencia: más candidatos o más pasos de refinamiento. Esa separación entre aprender el paisaje y decidir cuánto buscar ofrece una interfaz común para restricciones discretas y planes continuos.",
+      "La comparación exige cautela: contar evaluaciones de red no equivale automáticamente a medir latencia, y algunos costes de replanificación se excluyen. EMS necesita configuraciones distintas por tarea y puede gastar muchos pasos o candidatos si parte de ruido. En laberintos grandes logra solo 8,86% de éxito y el cosido de segmentos largos sigue siendo frágil. Paper: https://arxiv.org/abs/2612.07853 · Proyecto: https://energy-based-model.github.io/ems/"
+    ]
+  },
+  {
+    "id": "arxiv-2612-07966",
+    "canonicalId": "arXiv:2612.07966",
+    "title": "A Simple World Action Model",
+    "category": "Robótica y eficiencia",
+    "date": "2026-12-04",
+    "announcedDate": "2026-12-07",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.6,
+    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.7},
+    "summary": "FAR muestra que, para tareas robóticas ya vistas durante el entrenamiento, unas buenas características visuales congeladas pueden convertirse directamente en acciones sin imaginar vídeos futuros ni denoising iterativo.",
+    "mechanism": "Un codificador visual preentrenado permanece congelado. Un transformador pequeño recibe sus características y regresa un bloque de acciones con pérdida L1 en una sola pasada.",
+    "results": "Las mejores variantes alcanzan 98,50% en LIBERO y 93,00% en RoboTwin 2.0. En un Unitree G1 que toma una taza de una cinta a 6 cm/s, I-JEPA-H logra 12/20 éxitos frente a 0/20 de FastWAM y pi0.5. La latencia acelerada mínima reportada ronda 5,7 ms sin E/S.",
+    "use": "Demostrado en simulación y en 60 intentos por método sobre una tarea física de cinta transportadora. Generalizar a tareas nuevas, lenguaje abierto o entornos no vistos no se demuestra.",
+    "useCaseType": "Demostrado en tareas vistas y una plataforma física limitada",
+    "limits": "La tesis se restringe a tareas presentes en entrenamiento. La prueba real usa una taza amarilla y 20 intentos por velocidad; la latencia sub-6 ms excluye E/S y usa H100 con aceleración. No hay código público confirmado.",
+    "paper": "https://arxiv.org/abs/2612.07966",
+    "presentation": "https://haodong2000.github.io/FAR",
+    "paragraphs": [
+      "FAR pregunta cuánto necesita realmente un modelo que convierte imágenes en acciones robóticas cuando la tarea ya apareció durante el entrenamiento. Su respuesta es deliberadamente sencilla: mantener congelado un buen codificador visual y aprender una regresión directa hacia un bloque de movimientos, sin generar imágenes futuras ni limpiar acciones mediante muchas rondas de denoising.",
+      "Las características visuales alimentan un transformador de acciones entrenado solo con pérdida L1, es decir, penalizando la distancia absoluta respecto a la acción demostrada; cada bloque sale en una sola pasada. Los autores prueban siete codificadores y reportan hasta 98,50% de éxito en LIBERO y 93,00% en RoboTwin 2.0. En un Unitree G1 que agarra una taza de una cinta a 6 cm/s, FAR con I-JEPA-H consigue 12 de 20 intentos, frente a 0 de 20 para FastWAM y pi0.5.",
+      "El caso real demostrado es fácil de imaginar: el robot ve una taza amarilla que avanza por una cinta y debe agarrarla antes de que se aleje. FAR se ajusta con 50 demostraciones y se evalúa en 20 intentos a cada una de tres velocidades. Utilizarlo para manipular objetos variados o obedecer instrucciones nuevas en una fábrica sigue siendo hipotético.",
+      "Es interesante porque… funciona como una ablación práctica de recetas cada vez más complejas: muestra que, en tareas conocidas, la calidad de la representación visual puede importar más que imaginar el futuro. También separa dos objetivos que suelen mezclarse: generalizar a mundos nuevos y reaccionar con rapidez en un entorno ya aprendido.",
+      "No demuestra que la imaginación sea innecesaria en robótica abierta: las tareas fueron vistas durante entrenamiento y la prueba física usa una sola taza y 20 ensayos por velocidad. La cifra de unos 5,7 ms excluye entrada/salida, precomputa la condición de tarea y requiere H100 con aceleración, por lo que no equivale a latencia total en un robot. No hay código público confirmado. Paper: https://arxiv.org/abs/2612.07966 · Proyecto: https://haodong2000.github.io/FAR"
+    ]
   }
 ]
