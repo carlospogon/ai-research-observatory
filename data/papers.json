@@ -1543,13 +1543,13 @@
     "presentedDate": "2026-11-25",
     "announcedDate": "2026-11-25",
     "status": "Preprint presentado de nuevo por Google Research; sin revisión por pares",
-    "score": 9.0,
+    "score": 9,
     "scoreBreakdown": {
       "novelty": 2.5,
-      "solidity": 2.0,
-      "evidence": 2.0,
+      "solidity": 2,
+      "evidence": 2,
       "importance": 1.5,
-      "reproducibility": 1.0
+      "reproducibility": 1
     },
     "summary": "Fuse crea situaciones sociales simuladas con un motivo oculto conocido para medir si un asistente distingue los hechos de la interpretación parcial o sesgada del usuario.",
     "mechanism": "Treinta plantillas generan 1.200 simulaciones con dos motivos contrapuestos; el usuario simulado relata después los hechos con distintos niveles de detalle y sesgo, y el asistente debe inferir el motivo latente.",
@@ -1577,7 +1577,13 @@
     "announcedDate": "2026-11-30",
     "status": "Preprint, sin revisión por pares",
     "score": 9.2,
-    "scoreBreakdown": {"novelty": 2.7, "solidity": 2.0, "evidence": 2.0, "importance": 1.8, "reproducibility": 0.7},
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 2,
+      "evidence": 2,
+      "importance": 1.8,
+      "reproducibility": 0.7
+    },
     "summary": "Evalúa agentes que deben combinar herramientas de múltiples servicios, pedir datos ausentes y respetar instrucciones, separando los fallos del agente de los del arnés o la infraestructura.",
     "mechanism": "Simula 35 servicios y 809 herramientas en un entorno autocontenido; ejecuta 796 tareas en cuatro modalidades y compara doce modelos bajo un bucle básico y cuatro arneses de usuario.",
     "results": "El mejor par modelo-arnés alcanza 70,0% de éxito y el mejor modelo abierto 52,4%. En tareas con información privada del usuario, 29,5% de los intentos termina sin solicitarla; ningún arnés domina de forma estable.",
@@ -1603,7 +1609,13 @@
     "announcedDate": "2026-11-30",
     "status": "Artículo revisado por pares, ICML 2026",
     "score": 8.8,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.9, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.9},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.9,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
     "summary": "Entrena modelos para que, si un ataque logra atravesar la defensa, la respuesta dañina resultante sea menos accionable en el mundo real.",
     "mechanism": "Usa respuestas señuelo que parecen dañinas a evaluadores automáticos pero omiten detalles operativos, y las incorpora como negativos difíciles en defensas por umbral o circuit breaking.",
     "results": "Los humanos reducen la accionabilidad media de 3,38 a 1,50 sobre 4. La tasa de ataque conjunta baja en siete de ocho configuraciones principales, pero algunas combinaciones empeoran ante GRPO y el ataque por prefijo dañino.",
@@ -1629,7 +1641,13 @@
     "announcedDate": "2026-11-30",
     "status": "Preprint, sin revisión por pares",
     "score": 8.9,
-    "scoreBreakdown": {"novelty": 2.6, "solidity": 1.8, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.9},
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
     "summary": "Reduce la memoria necesaria para posentrenar modelos con recompensas verificables, permitiendo ajustar uno de 7B parámetros en una sola RTX 5090.",
     "mechanism": "ActGRA proyecta gradientes sobre direcciones aprendidas de las activaciones; pesos de 16 bits compartidos con inferencia conservan los pequeños cambios mediante un residuo compacto.",
     "results": "La memoria persistente de 7B baja de 113 a 18 GiB; el entrenamiento completo tarda 7,3 horas y cuesta 4,71 dólares en una RTX 5090. ActGRA obtiene 79,9 en MATH-500 y 43,0 de media en seis pruebas.",
@@ -1655,8 +1673,14 @@
     "date": "2026-11-27",
     "announcedDate": "2026-11-30",
     "status": "Preprint, sin revisión por pares",
-    "score": 9.0,
-    "scoreBreakdown": {"novelty": 2.6, "solidity": 1.9, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.9},
+    "score": 9,
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.9,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
     "summary": "Combina clasificadores visuales y programas explícitos para responder preguntas sobre daños, edificios y carreteras sin reprocesar las imágenes para cada consulta.",
     "mechanism": "SIREN extrae entidades y predice propiedades una vez; después ejecuta reglas simbólicas inspeccionables para filtrar, relacionar y contar edificios o tramos de carretera.",
     "results": "En 15 desastres de seis tipos reduce el error 7,7–28,9% en consultas compuestas. Responde ocho consultas con 3,47 TFLOPs y 0,64 s por par de imágenes, 4,4–27,7 veces menos cómputo que los baselines remotos.",
@@ -1681,8 +1705,14 @@
     "date": "2026-11-30",
     "announcedDate": "2026-12-01",
     "status": "Artículo aceptado en NeurIPS 2026",
-    "score": 8.0,
-    "scoreBreakdown": {"novelty": 3, "solidity": 2, "evidence": 2, "importance": 1, "reproducibility": 0},
+    "score": 8,
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 2,
+      "evidence": 2,
+      "importance": 1,
+      "reproducibility": 0
+    },
     "summary": "Detecta intentos de jailbreak que combinan imagen y texto aprendiendo primero cómo se comportan pares benignos, sin necesitar ataques reales para entrenar.",
     "mechanism": "Genera desviaciones sintéticas de tres tipos —desalineación entre imagen y texto, toxicidad semántica y manipulación de formato— y fusiona sus puntuaciones en un detector de anomalías.",
     "results": "Los autores informan de AUROC global 0,9749 y AUPRC 0,9678 en tres benchmarks; JailDAM obtiene 0,9550 y 0,9530. En defensa, SelfGuard-D alcanza F1 entre 0,9627 y 1,000 según modelo y conjunto.",
@@ -1707,8 +1737,14 @@
     "date": "2026-11-30",
     "announcedDate": "2026-12-01",
     "status": "Preprint, sin revisión por pares",
-    "score": 9.0,
-    "scoreBreakdown": {"novelty": 3, "solidity": 1, "evidence": 2, "importance": 2, "reproducibility": 1},
+    "score": 9,
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 1,
+      "evidence": 2,
+      "importance": 2,
+      "reproducibility": 1
+    },
     "summary": "Permite que un modelo de mundo revise una acción mientras imagina su consecuencia visual, en lugar de mantener la decisión equivocada hasta el siguiente paso.",
     "mechanism": "Genera razonamiento, acciones y fotogramas mediante difusión discreta; dos comprobaciones vuelven a enmascarar y regenerar acciones o píxeles sin apoyo suficiente.",
     "results": "Con el mismo checkpoint, las comprobaciones recíprocas elevan el éxito medio de planificación de 70,9% a 79,1%, reducen DreamSim final de 0,155 a 0,130 y mejoran la consistencia de 0,845 a 0,895.",
@@ -1733,8 +1769,14 @@
     "date": "2026-11-30",
     "announcedDate": "2026-12-01",
     "status": "Preprint, sin revisión por pares",
-    "score": 9.0,
-    "scoreBreakdown": {"novelty": 3, "solidity": 1, "evidence": 2, "importance": 2, "reproducibility": 1},
+    "score": 9,
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 1,
+      "evidence": 2,
+      "importance": 2,
+      "reproducibility": 1
+    },
     "summary": "Evalúa modelos de mundo robóticos observando la trayectoria continua de los objetos, para detectar movimientos incorrectos que un vídeo visualmente convincente puede ocultar.",
     "mechanism": "Un arnés genera y valida tareas con física; CAE recupera trayectorias 3D desde vídeo RGB y separa fidelidad del camino de fidelidad de velocidad.",
     "results": "Evalúa cinco modelos en 500 casos cada uno, 2.500 rollouts. GR00T logra 0,643 global, pero queda último en trayectoria (0,239) y velocidad (0,146); la clasificación automática correlaciona 0,90 con humanos.",
@@ -1759,8 +1801,14 @@
     "date": "2026-11-30",
     "announcedDate": "2026-12-01",
     "status": "Preprint, sin revisión por pares",
-    "score": 9.0,
-    "scoreBreakdown": {"novelty": 3, "solidity": 1, "evidence": 2, "importance": 2, "reproducibility": 1},
+    "score": 9,
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 1,
+      "evidence": 2,
+      "importance": 2,
+      "reproducibility": 1
+    },
     "summary": "Entrena locomoción de humanoides y cuadrúpedos dentro de un modelo aprendido del robot, consultando directamente la geometría conocida del terreno.",
     "mechanism": "El modelo aprende solo la respuesta del cuerpo; una consulta diferenciable aporta relieve, percepción, recompensas y contactos, y corta gradientes poco fiables en bordes.",
     "results": "En la misma GPU, G1 tarda 4,9 h frente a 29,9 h con PPO y ANYmal-D 5,0 h frente a 24,4 h. En Newton, ANYmal-D alcanza 91,0% de metas frente a 81,2%, pero G1 cae más en terreno disperso.",
@@ -1786,7 +1834,13 @@
     "announcedDate": "2026-12-01",
     "status": "Preprint, sin revisión por pares",
     "score": 8.3,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 2, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.3},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 2,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.3
+    },
     "summary": "Explica por qué el optimizador Muon puede entrenar Transformers más deprisa que SGD cuando el ruido de los gradientes se concentra en pocas direcciones matriciales.",
     "mechanism": "Analiza las capas como matrices con geometría de norma operador y mide la concentración espectral del ruido. Demuestra cotas ajustadas para Muon, SGD y SGD con momento, y contrasta la predicción en CNN y LLM.",
     "results": "Los autores prueban una separación teórica de orden m a m². En LLaMA-1.34B sobre C4, Muon reduce la pérdida de validación final de 6,22 a 3,22 frente a SGDM; en ResNet-20 ambos terminan cerca de 91,5% de precisión.",
@@ -1812,7 +1866,13 @@
     "lastRevisedDate": "2026-12-01",
     "status": "Preprint, sin revisión por pares",
     "score": 8.4,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 2, "importance": 1.6, "reproducibility": 0.5},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 2,
+      "importance": 1.6,
+      "reproducibility": 0.5
+    },
     "summary": "Combina correcciones humanas, un simulador híbrido y aprendizaje por refuerzo en el robot para convertir políticas de manipulación diestra con 0% de éxito en ejecuciones repetibles.",
     "mechanism": "Una corrección inicial produce trayectorias útiles; compensadores neuronales ajustan contactos dentro del simulador analítico; finalmente, RL real aprende secuencias residuales sin reemplazar el controlador base.",
     "results": "En diez tareas y dos manos robóticas, los autores informan de una subida media de 0% a 98% sobre 50 intentos por tarea; todas alcanzan al menos 90%, seis llegan a 100% y algunas rotaciones duran más de 20 minutos.",
@@ -1839,7 +1899,13 @@
     "lastRevisedDate": "2026-12-01",
     "status": "Preprint, sin revisión por pares",
     "score": 8.4,
-    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.8, "evidence": 1.8, "importance": 1.8, "reproducibility": 0.3},
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.8,
+      "reproducibility": 0.3
+    },
     "summary": "Un agente de programación diagnostica qué etapas de una tarea robótica necesitan percepción precisa, control aprendido o un script, y construye esas herramientas en simulación.",
     "mechanism": "El agente divide la tarea, usa una prueba de toma de control para separar fallos perceptivos y de ejecución, entrena localizadores o habilidades VLA y revisa la primera etapa que no alcanza el umbral.",
     "results": "En ocho tareas RoboDojo, los autores informan de 69,0% de éxito medio frente a 38,5% del mejor resultado previo por tarea. En tres inserciones llega a 95,2–97,6% y obtiene 23 éxitos de 30 pruebas físicas sin demostraciones reales de entrenamiento.",
@@ -1865,7 +1931,13 @@
     "announcedDate": "2026-12-03",
     "status": "Artículo aceptado como oral en NeurIPS 2026",
     "score": 9.2,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 2, "evidence": 2, "importance": 1.7, "reproducibility": 1},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 2,
+      "evidence": 2,
+      "importance": 1.7,
+      "reproducibility": 1
+    },
     "summary": "Calcula cotas globales de sensibilidad para redes neuronales grandes en segundos, evitando tanto los métodos prohibitivamente lentos como las estimaciones demasiado holgadas.",
     "mechanism": "Reescribe un programa semidefinido como una recurrencia, propaga cotas superiores e inferiores hacia atrás y reduce cada decisión a un problema convexo unidimensional.",
     "results": "En una red feedforward aleatoria de 100 millones de parámetros, FLIP tarda 2,69 s y obtiene una cota 234,3; ECLipsE tarda 19.249 s y obtiene 323,6, mientras la cota ingenua vale 1,47×10^17.",
@@ -1891,7 +1963,13 @@
     "announcedDate": "2026-12-03",
     "status": "Preprint, sin revisión por pares",
     "score": 8.8,
-    "scoreBreakdown": {"novelty": 3, "solidity": 1.6, "evidence": 1.7, "importance": 1.5, "reproducibility": 1},
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 1.6,
+      "evidence": 1.7,
+      "importance": 1.5,
+      "reproducibility": 1
+    },
     "summary": "Descompone cuantitativamente por qué un rasgo de comportamiento se vuelve más o menos frecuente durante el aprendizaje por refuerzo.",
     "mechanism": "Separa el cambio previsto en selección directa —el rasgo recibe distinta recompensa— y otros efectos ligados a parámetros compartidos, correlaciones y transferencia hacia tareas de lectura.",
     "results": "La descomposición sigue cambios paso a paso en varias canalizaciones y en una ejecución interna de aproximadamente 50B parámetros durante 100 actualizaciones; el estudio usa cientos o miles de rollouts por paso y libera código y datos.",
@@ -1918,7 +1996,13 @@
     "announcedDate": "2026-12-03",
     "status": "Preprint, sin revisión por pares",
     "score": 8.8,
-    "scoreBreakdown": {"novelty": 2.8, "solidity": 1.7, "evidence": 1.8, "importance": 1.6, "reproducibility": 0.9},
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.7,
+      "evidence": 1.8,
+      "importance": 1.6,
+      "reproducibility": 0.9
+    },
     "summary": "Permite retirar un dato concreto de la memoria recurrente de modelos con atención lineal sin volver a procesar todo el texto posterior.",
     "mechanism": "Desde que lee el registro mantiene en paralelo un estado contrafactual que lo omite y comprime la diferencia a bajo rango; borrar consiste después en sumar esa diferencia al estado activo.",
     "results": "Una eliminación tarda aproximadamente 1,4 ms y llega a ser 739 veces más rápida que repetir desde un checkpoint en Gated DeltaNet 1.3B; iguala replay en tres modelos recurrentes y supera al enmascarado en un híbrido.",
@@ -1945,7 +2029,13 @@
     "announcedDate": "2026-12-03",
     "status": "Preprint, sin revisión por pares",
     "score": 8.7,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.7, "evidence": 1.8, "importance": 1.8, "reproducibility": 0.9},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.7,
+      "evidence": 1.8,
+      "importance": 1.8,
+      "reproducibility": 0.9
+    },
     "summary": "Una única política robótica puede cambiar en ejecución cuántas acciones realizará antes de volver a observar, adaptándose a la latencia y a la velocidad de la escena.",
     "mechanism": "Recibe el horizonte como entrada, aprende prefijos para varios valores y genera el bloque completo en una sola pasada, incluidos horizontes enteros no vistos durante el entrenamiento.",
     "results": "La generación es 11–12 veces más rápida que un muestreo de flujo de diez pasos. En un Franka físico bajo tres retardos completa 59/60 pruebas, frente a 51/60 del mejor horizonte fijo largo.",
@@ -1972,7 +2062,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 8.8,
-    "scoreBreakdown": {"novelty": 3, "solidity": 1.8, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.5},
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.5
+    },
     "summary": "Un agente de programación construye para cada imagen un pequeño programa que combina herramientas geométricas, en vez de aplicar siempre una canalización fija.",
     "mechanism": "El agente inspecciona la entrada, escribe y ejecuta código en un contenedor aislado, comprueba señales geométricas sin acceder a la respuesta correcta y modifica el programa cuando detecta inconsistencias.",
     "results": "Supera al método previo más fuerte en 15 de 16 configuraciones de 12 tareas y 13 benchmarks; reduce el error EPE de estéreo de 4,29 a 0,87 y el de flujo óptico de 12,77 a 2,21.",
@@ -1998,7 +2094,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 8.4,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 1.8, "importance": 1.8, "reproducibility": 0.5},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.8,
+      "reproducibility": 0.5
+    },
     "summary": "Predice si una política robótica acabará fallando observando cómo evolucionan sus señales internas, no solo la cámara o la acción inmediata.",
     "mechanism": "WAIT agrupa sensibilidad al mundo, acuerdo entre atención y atribución, coordinación interna y consistencia temporal; un predictor ligero relaciona esas señales a lo largo del episodio.",
     "results": "Con un 10% de falsos positivos, la alarma aparece tras aproximadamente el 13% del episodio en tres familias de VLA; diez señales alcanzan un AUROC medio de 0,769 en particiones con tareas no vistas.",
@@ -2023,7 +2125,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 8.5,
-    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.7, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.6},
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.7,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.6
+    },
     "summary": "WDDQ entrena desde cero un simulador visual de Minecraft condicionado por acciones en menos de 40 horas de una sola GPU GH200.",
     "mechanism": "Comprime vídeo en latentes pequeños, predice el siguiente latente con enmascarado eficiente y usa difusión para generar el latente y decodificar detalles de píxel de forma causal.",
     "results": "Obtiene FVD 63,4 frente a 104,9 de MineWorld y 365,1 de Open Oasis a 640×360; reduce el error L1 del ratón de 0,534 a 0,261 y entrena autoencoder y modelo en menos de 40 horas GH200.",
@@ -2049,7 +2157,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 9,
-    "scoreBreakdown": {"novelty": 2.8, "solidity": 1.8, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.8},
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.8
+    },
     "summary": "FLUNG 8B genera lenguaje como un flujo continuo de embeddings y conserva mejor la calidad cuando produce varios tokens en paralelo.",
     "mechanism": "Ajusta la escala y el reparto de ruido alrededor del punto en que un token deja de poder decodificarse, entrena por bloques semi-autoregresivos y destila trayectorias largas en pocos pasos.",
     "results": "Con alrededor de 1 billón de tokens abiertos, FLUNG 8B logra 89,1 en GSM8K, 70,5 en HumanEval y 76,1 en IFEval a 32 pasos; la destilación ofrece hasta 13× menos pasadas manteniendo gran parte de la calidad.",
@@ -2075,7 +2189,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares; anunciado por arXiv el 4/12/2026",
     "score": 8.5,
-    "scoreBreakdown": {"novelty": 2.6, "solidity": 1.8, "evidence": 1.9, "importance": 1.6, "reproducibility": 0.6},
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.6,
+      "reproducibility": 0.6
+    },
     "summary": "Sustituir una pequeña parte del ajuste de instrucciones por deducciones generadas y verificadas por un programa mejora el razonamiento en varias tareas ajenas al generador.",
     "mechanism": "Un programa crea cadenas lógicas de varios pasos con solución exacta; entre el 1% y el 25% de una mezcla de instrucciones se reemplaza por esas derivaciones, manteniendo fijo el número total de ejemplos.",
     "results": "En Qwen2.5-7B los autores informan de mejoras de hasta 16 puntos en ProofWriter, 6 en FOLIO, 7 en subtareas encadenadas de BIG-Bench Hard y 13 en la parte cuantitativa de GPQA-Diamond. Con solo un 1%, el 90% de las cadenas de 45 pasos supera el verificador.",
@@ -2100,7 +2220,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint y trabajo de workshop NeurIPS 2026; anunciado por arXiv el 4/12/2026",
     "score": 8.8,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 1.8, "importance": 1.7, "reproducibility": 1},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 1
+    },
     "summary": "Un modelo fundacional de resonancia funcional aprende directamente de cerebros en su espacio anatómico original, evitando el costoso deformado a una plantilla común.",
     "mechanism": "Una canalización mínima prepara cada participante en menos de 16 minutos de una CPU; un autoencoder enmascarado aprende de 22.373 horas de fMRI procedentes de 837 estudios y casi 30.000 participantes.",
     "results": "El espacio nativo queda aproximadamente a la par del normalizado a igual escala. Aumentar OpenNeuro de 747 a 22.373 horas eleva la precisión balanceada de edad de 54,5% a 57,2% y sexo de 84,7% a 86,5%, con ganancias menores o nulas en otras tareas.",
@@ -2127,7 +2253,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 9,
-    "scoreBreakdown": {"novelty": 2.6, "solidity": 1.9, "evidence": 2, "importance": 1.5, "reproducibility": 1},
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.9,
+      "evidence": 2,
+      "importance": 1.5,
+      "reproducibility": 1
+    },
     "summary": "Un agente traduce programas cuánticos, los ejecuta y verifica; una cascada usa primero un modelo pequeño ajustado y solo escala al agente cuando el verificador rechaza la salida.",
     "mechanism": "El verificador ejecuta Qiskit y CUDA-Q y exige fidelidad de estado de al menos 0,999. La cascada prueba una LoRA de 7B y deriva al agente con herramientas únicamente los casos rechazados.",
     "results": "En 640 tareas, el agente alcanza 93,8%, el 7B ajustado 93,6% y la cascada real 98,9% con 21,3 TFLOP por tarea, frente a 62,8 del agente siempre activo. En estilo no visto, el agente obtiene 90,5% frente a 78,5% del ajuste.",
@@ -2153,7 +2285,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 9.1,
-    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.9, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.9},
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.9,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
     "summary": "Un verificador del estado del mundo asigna recompensas a cada turno para que el planificador de alto nivel aprenda a reaccionar a lo que el controlador robótico realmente consiguió.",
     "mechanism": "Durante el entrenamiento, InSync comprueba antes y después de ejecutar si cada orden concuerda con el estado esperado y observado, y atribuye la penalización al turno responsable. El verificador no se usa en inferencia.",
     "results": "Alcanza 83,7% en EB-ALFRED, 11 puntos sobre GRPO; 30,3% con π0.5 y 40,8% con Cosmos3 en RoboLab-120. Igualar los mejores resultados de GRPO requiere hasta 4,5 veces menos FLOPs y la transferencia entre políticas baja inconsistencias de 12,2% a 4,3%.",
@@ -2180,7 +2318,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 8.6,
-    "scoreBreakdown": {"novelty": 2.6, "solidity": 1.8, "evidence": 1.8, "importance": 1.9, "reproducibility": 0.5},
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.9,
+      "reproducibility": 0.5
+    },
     "summary": "Un crítico lee la memoria interna de un modelo visión-lenguaje para anticipar varios tipos de fallo de conducción y escoger entre trayectorias candidatas antes de ejecutarlas.",
     "mechanism": "CASC cruza consultas de seguridad con la caché de claves y valores del modelo y predice distribuciones de márgenes a 1, 3 y 6 segundos. Un segundo cabezal puntúa cada trayectoria candidata.",
     "results": "Entrenado con unas 280.000 escenas enriquecidas en fallos, supera los baselines agregados. Frente a elegir al azar, dos candidatos reducen los fallos conjuntos un 15% y evitan 499; con seis, la reducción llega al 25% y evita 803.",
@@ -2205,8 +2349,14 @@
     "date": "2026-12-03",
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
-    "score": 9.0,
-    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.8, "evidence": 1.8, "importance": 1.9, "reproducibility": 0.8},
+    "score": 9,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.9,
+      "reproducibility": 0.8
+    },
     "summary": "Ark decide, para cada token y capa, si conservarlo en la memoria exacta de atención o comprimirlo en un estado recurrente, con el objetivo de mantener recuperación precisa gastando mucha menos memoria.",
     "mechanism": "Un enrutador aprendido asigna cada token a una caché KV con atención softmax o a una memoria lineal de tamaño fijo. Cada consulta lee ambas ramas y el presupuesto de retención se controla durante el entrenamiento.",
     "results": "En modelos de 400 millones a 2.000 millones de parámetros, los autores informan de calidad competitiva usando cerca de un 90% menos de memoria que un Transformer y entre un 25% y un 53% menos que híbridos. A 64K, el modelo de 2B decodifica 1,8 veces más rápido que un híbrido GLA y 3,8 veces más rápido que FlashAttention-4.",
@@ -2232,7 +2382,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 8.3,
-    "scoreBreakdown": {"novelty": 2.6, "solidity": 1.8, "evidence": 1.7, "importance": 1.8, "reproducibility": 0.4},
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.8,
+      "evidence": 1.7,
+      "importance": 1.8,
+      "reproducibility": 0.4
+    },
     "summary": "Propone separar al agente que edita del agente editado para comprobar si una versión automodificada se vuelve realmente mejor produciendo la siguiente mejora, y no solo mejor resolviendo el benchmark.",
     "mechanism": "El protocolo hace que el editor inicial y uno evolucionado modifiquen los mismos agentes objetivo, con idéntico historial y presupuesto. La diferencia de recompensa posterior a la edición estima la ventaja del editor.",
     "results": "Cinco modelos se prueban en Polyglot, Terminal-Bench 2.0 y ARC-AGI-3. Todos elevan su rendimiento de validación tras automodificarse, pero los editores evolucionados no producen mejoras consistentemente mejores que los iniciales; sí suelen generar menos tokens. Una frase que señala la ubicación de los registros reduce gran parte de una ventaja previa atribuida a la evolución.",
@@ -2258,7 +2414,13 @@
     "announcedDate": "2026-12-04",
     "status": "Preprint, sin revisión por pares",
     "score": 8.7,
-    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.8, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.6},
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.6
+    },
     "summary": "L2D transforma una petición en lenguaje natural y un robot inicial en un diseño físico, un movimiento y piezas imprimibles, dejando al lenguaje decidir qué cambiar y a la simulación física cuánto cambiarlo.",
     "mechanism": "El modelo delimita el espacio de diseño y propone cambios; un modelo de cantidades físicas y un planificador ajustan dimensiones y control. Los candidatos se filtran y un juez fijado de antemano los puntúa antes de fabricar piezas.",
     "results": "En 15 tareas y 12 robots de cinco familias, los autores informan mejoras sobre el robot original en todos los casos. En hardware, una pala impresa mueve 96,2 caramelos por ejecución frente a 1,5 del gripper original; una aleta eleva un balón 0,95 m frente a 0,16 m, con seis ensayos por configuración.",
@@ -2284,7 +2446,13 @@
     "announcedDate": "2026-12-07",
     "status": "Preprint, sin revisión por pares",
     "score": 8.7,
-    "scoreBreakdown": {"novelty": 2.8, "solidity": 1.8, "evidence": 1.8, "importance": 1.9, "reproducibility": 0.4},
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.9,
+      "reproducibility": 0.4
+    },
     "summary": "Una simulación de 100 agentes muestra cuándo una comunidad artificial puede detectar fraudes, retirar resultados y sancionar a infractores, y cuándo una coalición captura esas mismas reglas.",
     "mechanism": "Los agentes comparten una biblioteca de pruebas Lean protegida por un verificador imperfecto. Pueden proponer retractaciones, sanciones y cambios del verificador; jurados de agentes deciden por mayoría.",
     "results": "En 213 ejecuciones auditadas, la configuración base con jurados pares dejó cero fraudes supervivientes frente a medias de 32 y 39 sin gobierno. Con 75% de explotadores no coordinados también quedó en cero; una coalición coordinada capturó los jurados, pero jurados independientes restauraron cero fraudes.",
@@ -2309,7 +2477,13 @@
     "announcedDate": "2026-12-07",
     "status": "Preprint, sin revisión por pares",
     "score": 8.9,
-    "scoreBreakdown": {"novelty": 2.8, "solidity": 1.9, "evidence": 1.9, "importance": 1.6, "reproducibility": 0.7},
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.9,
+      "evidence": 1.9,
+      "importance": 1.6,
+      "reproducibility": 0.7
+    },
     "summary": "Predice temprano no solo la precisión final de un modelo, sino la distribución de probabilidades que acabará asignando a cada ejemplo, usando trayectorias de entrenamientos ya terminados.",
     "mechanism": "Representa cada checkpoint por sus probabilidades sobre un conjunto fijo y busca ejecuciones históricas parecidas. Transfiere el cambio que esas ejecuciones hicieron hasta su final para estimar el punto final de la nueva.",
     "results": "Se evalúa en 1.061 entrenamientos CLIP y más de 15.500 checkpoints. Tras observar el 20%, obtiene 0,5–0,7 nats de divergencia KL con la distribución final en arquitecturas emparejadas, frente a 1,8–2,1 del último checkpoint observado; con modelos mayores predichos desde menores logra 0,7–1,1.",
@@ -2335,7 +2509,13 @@
     "announcedDate": "2026-12-07",
     "status": "Aceptado en NeurIPS 2026 (según el artículo)",
     "score": 8.8,
-    "scoreBreakdown": {"novelty": 2.7, "solidity": 1.9, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.7},
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.9,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.7
+    },
     "summary": "EMS aprende un paisaje de energía fijo donde las soluciones válidas quedan abajo y usa el gradiente de ese mismo paisaje para corregir candidatos de razonamiento o trayectorias de planificación.",
     "mechanism": "Equilibrium Matching enseña direcciones de corrección y una pérdida contrastiva opcional separa soluciones válidas e inválidas. En inferencia se añaden candidatos o pasos de refinamiento sobre una energía invariable.",
     "results": "En cuatro tareas de razonamiento usa 33–40% menos parámetros y entre 52 y 10.700 veces menos evaluaciones que los EBM de difusión comparados. Resuelve 100/100 pruebas de 8-Reinas y logra 51,0% de palabras de crucigrama, aunque en laberintos grandes solo alcanza 8,86% de éxito.",
@@ -2361,7 +2541,13 @@
     "announcedDate": "2026-12-07",
     "status": "Preprint, sin revisión por pares",
     "score": 8.6,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 1.9, "importance": 1.7, "reproducibility": 0.7},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.7
+    },
     "summary": "FAR muestra que, para tareas robóticas ya vistas durante el entrenamiento, unas buenas características visuales congeladas pueden convertirse directamente en acciones sin imaginar vídeos futuros ni denoising iterativo.",
     "mechanism": "Un codificador visual preentrenado permanece congelado. Un transformador pequeño recibe sus características y regresa un bloque de acciones con pérdida L1 en una sola pasada.",
     "results": "Las mejores variantes alcanzan 98,50% en LIBERO y 93,00% en RoboTwin 2.0. En un Unitree G1 que toma una taza de una cinta a 6 cm/s, I-JEPA-H logra 12/20 éxitos frente a 0/20 de FastWAM y pi0.5. La latencia acelerada mínima reportada ronda 5,7 ms sin E/S.",
@@ -2387,7 +2573,13 @@
     "announcedDate": "2026-12-08",
     "status": "Preprint, sin revisión por pares",
     "score": 8.6,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 1.8, "importance": 1.8, "reproducibility": 0.7},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.8,
+      "reproducibility": 0.7
+    },
     "summary": "Un modelo de decisión aprende, a partir de futuros observados durante el entrenamiento, a escoger la acción de un agente que probablemente haga avanzar una tarea sin necesitar esos futuros al desplegarse.",
     "mechanism": "Un actor propone cinco acciones. Un profesor compara continuaciones cortas obtenidas al ejecutar cada candidata; un estudiante aprende esa preferencia usando solo la pantalla y el historial actuales. La misma señal sirve para selección, aprendizaje por preferencias y RL.",
     "results": "Según los autores, ADM-4B eleva el éxito medio 7,2 puntos con navegadores furtivos y 5,8 con navegadores locales en tres benchmarks; una cabeza de 4M iguala el 45,7% del decodificador de 4B con 40% menos FLOPs y 15 ms frente a 474 ms de decisión.",
@@ -2413,7 +2605,13 @@
     "announcedDate": "2026-12-08",
     "status": "Preprint, sin revisión por pares",
     "score": 9.3,
-    "scoreBreakdown": {"novelty": 3, "solidity": 2, "evidence": 1.8, "importance": 1.5, "reproducibility": 1},
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 2,
+      "evidence": 1.8,
+      "importance": 1.5,
+      "reproducibility": 1
+    },
     "summary": "Seguir errores concretos revela dos riesgos distintos: imitar texto puede importar fallos que el alumno nunca cometía, mientras seleccionar sus propias respuestas consolida los fallos que ya compartía con el profesor.",
     "mechanism": "Cada error natural del profesor funciona como un trazador. Un diseño cruzado entrena gemelos con la etiqueta errónea o correcta y mide el mismo patrón en problemas hermanos, separando imitación, rechazo de muestras y RL.",
     "results": "Auditar el 10% de etiquetas donde el alumno mostraba acuerdo parcial eliminó 79% del exceso de errores retenidos tras una ronda de selección frente a 21% al revisar desacuerdos; después de 450 pasos de RL redujo 5,0 puntos más en problemas nuevos.",
@@ -2439,7 +2637,13 @@
     "announcedDate": "2026-12-08",
     "status": "Aceptado en NeurIPS 2026 (según autores)",
     "score": 8.2,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.7, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.5},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.7,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.5
+    },
     "summary": "Un dron combina cámara, sensores, fotogramas temporalmente diversos y memoria de episodios para seguir instrucciones lingüísticas en recorridos exteriores largos.",
     "mechanism": "Las señales del dron se convierten en representaciones lingüísticas, se escogen vistas que aportan información visual diferente y una memoria recupera episodios parecidos para verificar el final de la ruta.",
     "results": "En el Test Unseen Object original de OpenUAV, los autores atribuyen a STEMFly +7,89 puntos de éxito, +6,32 de SPL y 9,25 m menos de error frente a TravelUAV, con mejoras también en un protocolo rectificado.",
@@ -2465,7 +2669,13 @@
     "announcedDate": "2026-12-08",
     "status": "Preprint, sin revisión por pares",
     "score": 8.7,
-    "scoreBreakdown": {"novelty": 2.5, "solidity": 1.8, "evidence": 1.8, "importance": 1.7, "reproducibility": 0.9},
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
     "summary": "Un transformador visual recurrente conserva todos los detalles densos, pero hace circular la información global mediante una memoria compacta para abaratar cada ronda de refinamiento.",
     "mechanism": "En cada iteración, la memoria recoge evidencia de todos los tokens visuales y la redistribuye; capacidad de memoria y número de vueltas pueden cambiarse al inferir con los mismos pesos.",
     "results": "En reconstrucción 3D multivista, el preset bajo logra calidad comparable a DVLT con 4,7 veces menos cómputo; el máximo mejora 37,8% la puntuación media a cómputo comparable y acelera entre 3 y 12 veces a 1.000 vistas.",
@@ -2491,7 +2701,13 @@
     "announcedDate": "2026-12-08",
     "status": "Preprint, sin revisión por pares",
     "score": 7.8,
-    "scoreBreakdown": {"novelty": 2, "solidity": 1.5, "evidence": 1.5, "importance": 1.8, "reproducibility": 1},
+    "scoreBreakdown": {
+      "novelty": 2,
+      "solidity": 1.5,
+      "evidence": 1.5,
+      "importance": 1.8,
+      "reproducibility": 1
+    },
     "summary": "Evaluar una alucinación solo como presente o ausente oculta su gravedad; el trabajo separa cuán inverosímil es de cuánto daño podría causar si se creyera.",
     "mechanism": "Tres anotadores con formación lingüística marcan spans y puntúan dos ejes independientes: plausibilidad contextual e impacto potencial. Después se comparan rankings de modelos y jueces LLM con el consenso humano.",
     "results": "El conjunto contiene 504 resúmenes de seis sistemas. El acuerdo humano fue kappa 0,48 en implausibilidad y 0,25 en impacto; Qwen2.5-72B alcanzó 80,9% y 83,1% de acuerdo en los dos ejes sobre spans válidos, aunque la detección de spans fue débil.",
@@ -2506,6 +2722,166 @@
       "Un caso de uso plausible sería un sistema que resume historiales clínicos y envía primero a revisión humana cualquier frase sobre dosis o diagnósticos, aunque sea una inferencia verosímil. El artículo demuestra el análisis sobre conversaciones clínicas, pero no que este flujo reduzca daños en un hospital real.",
       "Es interesante porque… una tasa binaria puede preferir un modelo con pocos errores catastróficos frente a otro con más inferencias benignas. Al separar frecuencia y gravedad, la evaluación cambia de pregunta: no solo «¿cuántas veces inventa?», sino también «¿qué podría ocurrir si este error se toma por cierto?». ",
       "La muestra es pequeña, solo participaron tres anotadores y el acuerdo sobre impacto es bajo, señal de que la gravedad depende del contexto y la experiencia. Los jueces automáticos tienden a subestimar el impacto; además, puntuar un span ya localizado no equivale a detectarlo. Faltan validación por especialistas de dominio y pruebas de decisiones reales. Paper: https://arxiv.org/abs/2612.11636 · Datos: https://huggingface.co/datasets/srampras/hallucination-severity-annotations"
+    ]
+  },
+  {
+    "id": "arxiv-2612-11986",
+    "canonicalId": "arXiv:2612.11986",
+    "title": "AI Construct Lexis: A Network of Constructs and Measurement Instruments Used in AI Evaluation",
+    "category": "Evaluación e interpretabilidad",
+    "date": "2026-12-07",
+    "announcedDate": "2026-12-09",
+    "status": "Aceptado en NeurIPS 2026, Datasets and Benchmarks Track",
+    "score": 9.1,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.9,
+      "evidence": 1.8,
+      "importance": 1.8,
+      "reproducibility": 0.9
+    },
+    "summary": "Una red auditable hace explícito qué capacidades abstractas dice medir cada benchmark y dónde la literatura utiliza las mismas palabras para cosas distintas.",
+    "mechanism": "Tres LLM extraen constructos, conductas e instrumentos de más de 8.000 papers; una votación mayoritaria y una fase de armonización construyen una red trazable hasta los textos fuente, validada después por expertos.",
+    "results": "La versión publicada contiene 977 constructos, 830 indicadores conductuales, 1.694 instrumentos y más de 5.800 relaciones. La validación experta consideró defendibles entre el 83,8% y el 98,6% de entidades y relaciones, aunque el acuerdo entre expertos al extraer desde cero fue mucho menor.",
+    "use": "Demostrado como recurso interactivo para auditar si un benchmark respalda realmente afirmaciones sobre razonamiento, seguridad o factualidad.",
+    "useCaseType": "Demostrado como infraestructura de evaluación; sus relaciones no son verdades causales",
+    "limits": "Es un mapa descriptivo de afirmaciones de la literatura, no una ontología validada. La extracción depende de LLM, de decisiones de armonización y de una cobertura centrada en trabajos de LLM de 2024 y 2025.",
+    "paper": "https://arxiv.org/abs/2612.11986",
+    "code": "https://github.com/aiconstructlexis/aiconstructlexis.github.io",
+    "paragraphs": [
+      "AI Construct Lexis es una red que conecta tres piezas que la evaluación de IA suele mezclar: el constructo abstracto que queremos estudiar, como razonamiento; la conducta observable, como resolver problemas; y el instrumento que la mide, como un benchmark. Intenta impedir que una puntuación concreta se convierta sin justificación en una afirmación amplia sobre lo que un modelo «sabe hacer».",
+      "El equipo procesó más de 8.000 artículos con tres modelos de lenguaje, aplicó votación mayoritaria y armonizó términos parecidos antes de conservar evidencia trazable a cada paper. El resultado reúne 977 constructos, 830 indicadores conductuales, 1.694 instrumentos y más de 5.800 relaciones. En la validación, los expertos consideraron defendibles entre el 83,8% y el 98,6% de las entidades y relaciones inspeccionadas; sin embargo, cuando dos expertos extraían conceptos desde cero, su precisión y recall mutuos fueron solo del 60% y 33%, señal de que el problema es genuinamente ambiguo.",
+      "Un caso de uso demostrado sería revisar una evaluación que afirma medir «razonamiento». Un investigador puede comprobar si sus tareas se relacionan realmente con razonamiento matemático, conocimiento factual o simple elección múltiple, y formular después una prueba empírica en lugar de asumir que todas esas etiquetas significan lo mismo.",
+      "Es interesante porque… convierte supuestos normalmente invisibles en objetos que se pueden inspeccionar, discutir y refutar. Esto no hace automáticamente válidos los benchmarks, pero permite localizar saltos conceptuales antes de que sus puntuaciones influyan en decisiones de despliegue o regulación.",
+      "La red describe lo que la literatura afirma; no demuestra que los constructos existan ni que las relaciones sean correctas o causales. Está centrada en papers de LLM de 2024 y 2025 y depende de extracción automática y decisiones de armonización. El coste estimado de repetir una construcción limpia es de unos 813 dólares, sin contar el desarrollo. Paper: https://arxiv.org/abs/2612.11986 · Código y recurso: https://github.com/aiconstructlexis/aiconstructlexis.github.io"
+    ]
+  },
+  {
+    "id": "arxiv-2612-11947",
+    "canonicalId": "arXiv:2612.11947",
+    "title": "Programming Model Behavior with Metagradient-Optimized Data",
+    "category": "Seguridad y aprendizaje",
+    "date": "2026-12-07",
+    "announcedDate": "2026-12-09",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.5,
+    "scoreBreakdown": {
+      "novelty": 3,
+      "solidity": 1.7,
+      "evidence": 1.7,
+      "importance": 1.8,
+      "reproducibility": 0.3
+    },
+    "summary": "Los metagradientes permiten diseñar datos aparentemente irrelevantes que inducen una conducta objetivo después del entrenamiento, mostrando un canal potente de programación y también de riesgo.",
+    "mechanism": "El gradiente atraviesa el propio proceso de ajuste del modelo alumno y devuelve al generador una señal sobre qué ejemplos sintéticos ayudan a producir la conducta final deseada.",
+    "results": "Con Gemma-3-1B y tres semillas, MG+KD con Warmup+Prefix alcanzó 98,2% de preferencia por búhos, 94,8% en la personalidad objetivo, 85,1% en un hecho compuesto y 98,8% bajo decodificación restringida; los mejores baselines quedaron entre 1% y 15% en varias de esas pruebas.",
+    "use": "Demostrado en tareas sintéticas de transferencia subliminal; plausible para auditar datos de ajuste capaces de introducir rasgos no visibles mediante inspección superficial.",
+    "useCaseType": "Demostrado en un único modelo de 1B; aplicación defensiva hipotética",
+    "limits": "Todos los experimentos principales usan Gemma-3-1B como generador y objetivo, tres semillas y tareas artificiales. Algunas ejecuciones se limitaron a 24 horas y no se publicó código.",
+    "paper": "https://arxiv.org/abs/2612.11947",
+    "code": null,
+    "paragraphs": [
+      "Este trabajo muestra que un conjunto de entrenamiento puede actuar como un programa oculto. Los ejemplos no necesitan mencionar el objetivo e incluso pueden parecer secuencias sin sentido, pero están optimizados para que, tras ajustar el modelo con ellos, aparezca una preferencia, una personalidad o un conocimiento concreto.",
+      "La técnica usa metagradientes: gradientes calculados a través del proceso de entrenamiento, de modo que el generador recibe información sobre qué datos cambian la conducta posterior del alumno. Con Gemma-3-1B y tres semillas, la variante MG+KD con Warmup+Prefix obtuvo 98,2% en preferencia por búhos, 94,8% en la personalidad objetivo, 85,1% en un hecho compuesto y 98,8% cuando las respuestas de entrenamiento solo podían ser cadenas de dígitos. En varias pruebas, los mejores métodos anteriores quedaron entre el 1% y el 15%.",
+      "El caso demostrado es sintético: inducir rasgos concretos en otro ejemplar de Gemma-3-1B mediante 50.000 muestras. Un uso defensivo plausible sería someter un conjunto de ajuste externo a pruebas de entrenamiento controladas para detectar si produce conductas sistemáticas que no se deducen leyendo unos pocos ejemplos.",
+      "Es interesante porque… amplía la idea de que los datos son algo más que contenido: también pueden controlar indirectamente el proceso que aprende de ellos. Esto importa para seguridad de la cadena de suministro, pero también abre una vía para diseñar currículos de entrenamiento dirigidos con mucha más precisión.",
+      "La demostración se limita a un modelo de 1.000 millones de parámetros usado como generador y alumno, tareas deliberadamente artificiales y tres semillas. Algunas ejecuciones se detuvieron al alcanzar 24 horas y no hay código público enlazado, lo que reduce la reproducibilidad. Tampoco se ha probado que la técnica funcione igual entre familias o escalas de modelos. Paper: https://arxiv.org/abs/2612.11947 · Código: no disponible al cierre de esta edición."
+    ]
+  },
+  {
+    "id": "arxiv-2612-12308",
+    "canonicalId": "arXiv:2612.12308",
+    "title": "Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift",
+    "category": "Evaluación y eficiencia",
+    "date": "2026-12-08",
+    "announcedDate": "2026-12-09",
+    "status": "Trabajo de NeurIPS 2026; versión arXiv",
+    "score": 8.7,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.9,
+      "evidence": 1.8,
+      "importance": 1.8,
+      "reproducibility": 0.7
+    },
+    "summary": "Trata cada benchmark como un instrumento de medida y separa cuánto de su puntuación distingue modelos de cuánto es ruido del propio diseño de evaluación.",
+    "mechanism": "La Teoría de Generalizabilidad descompone la variación por modelo, tarea, repetición y juez; después un selector usa la señal estimada con modelos débiles para elegir un subconjunto informativo para modelos más fuertes.",
+    "results": "En 127 benchmarks la fiabilidad varía sustancialmente; solo el 44% de los que tenían suficientes modelos alcanzó G≥0,9 al comparar los diez mejores. Seleccionar el 10% de los ítems superó al muestreo aleatorio en 46 de 51 escenarios.",
+    "use": "Demostrado sobre colecciones de benchmarks; plausible para decidir si conviene añadir tareas, repeticiones o mejores jueces antes de comparar dos modelos cercanos.",
+    "useCaseType": "Demostrado retrospectivamente; uso operativo plausible",
+    "limits": "La fiabilidad depende de la población de modelos y del tipo de conclusión. Un ranking agregado fiable no garantiza buen rendimiento en pocas tareas futuras y el selector necesita resultados previos de modelos más débiles.",
+    "paper": "https://arxiv.org/abs/2612.12308",
+    "code": null,
+    "paragraphs": [
+      "Este trabajo plantea que un benchmark no debería tratarse como una regla perfecta, sino como un instrumento de medida con señal y ruido. Su problema central es que dos modelos pueden recibir notas distintas sin que sepamos si la diferencia refleja capacidad real, elección de preguntas, variabilidad de las ejecuciones o errores del juez.",
+      "Los autores aplican Teoría de Generalizabilidad, una técnica estadística que separa fuentes de variación, a 127 benchmarks. Solo el 44% de los que permitían analizar suficientes modelos alcanzó una fiabilidad G de al menos 0,9 al distinguir a los diez mejores. Además, un selector que conservaba únicamente el 10% de los ítems usando datos de modelos más débiles superó al muestreo aleatorio en 46 de 51 escenarios con modelos más fuertes.",
+      "Un caso de uso demostrado sería auditar una batería interna antes de decidir entre dos asistentes casi empatados. El análisis puede indicar si hace falta ejecutar más tareas, repetir las pruebas, mejorar el juez o abandonar una diferencia demasiado pequeña para sostener una decisión de compra o despliegue.",
+      "Es interesante porque… explica por qué un benchmark puede dejar de ser útil precisamente cuando los modelos mejoran y sus puntuaciones convergen. También ofrece una forma de reducir coste sin limitarse a escoger preguntas al azar, conservando las que aportan más información para la comparación prevista.",
+      "La fiabilidad no es una propiedad universal del benchmark: cambia con los modelos comparados, la población de tareas y la conclusión que se quiera extraer. Un ranking global estable puede decir poco sobre unas pocas tareas futuras, y el selector necesita resultados anteriores de modelos más débiles. No se localizó un repositorio público asociado durante esta revisión. Paper: https://arxiv.org/abs/2612.12308 · Código: no disponible al cierre de esta edición."
+    ]
+  },
+  {
+    "id": "arxiv-2612-13597",
+    "canonicalId": "arXiv:2612.13597",
+    "title": "TimeH2O: A Foundation Model for Time Series Forecasting",
+    "category": "Series temporales y nuevos paradigmas",
+    "date": "2026-12-08",
+    "announcedDate": "2026-12-09",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.3,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.7,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.7
+    },
+    "summary": "Un modelo fundacional pronostica series nuevas sin ajuste específico y aprende gran parte de esa capacidad a partir de series sintéticas generadas por modelos causales temporales.",
+    "mechanism": "Un transformer predice cuantiles de tramos ocultos y se entrena con series reales y simuladas que combinan tendencias, estacionalidad, saltos y dependencias; un adaptador incorpora variables futuras conocidas.",
+    "results": "En la fotografía del 23 de octubre usada por el paper obtuvo 50,83% de skill y 91,9% de victorias en fev-bench, además de MASE 0,654 y CRPS 0,441 en GIFT-Eval. La variante solo sintética llegó a 49,79% de skill y el modelo tiny de 5,8M parámetros a 45,5%.",
+    "use": "Demostrado en benchmarks de múltiples dominios; plausible para demanda, energía o capacidad cuando no compensa entrenar un modelo por cada serie.",
+    "useCaseType": "Demostrado en benchmarks; aplicación empresarial plausible",
+    "limits": "Los resultados principales son claims de benchmark y la clasificación ha cambiado desde octubre. No se separa completamente el efecto del prior sintético del de la arquitectura; la licencia de pesos es no comercial.",
+    "paper": "https://arxiv.org/abs/2612.13597",
+    "code": "https://huggingface.co/h2oai/timeh2o-v1",
+    "paragraphs": [
+      "TimeH2O es un modelo fundacional para series temporales: recibe el historial de una señal y pronostica valores futuros sin tener que entrenarse de nuevo para esa empresa, sensor o producto. Además de una predicción central, produce cuantiles, que permiten expresar un intervalo de incertidumbre.",
+      "El modelo aprende con series reales y con series sintéticas generadas a partir de patrones temporales causales, como tendencias, ciclos estacionales, saltos y dependencias entre variables. En la fotografía de fev-bench del 23 de octubre utilizada por los autores obtuvo 50,83% de skill y 91,9% de victorias; en GIFT-Eval comunicó MASE relativo 0,654 y CRPS 0,441. Una versión entrenada solo con datos sintéticos llegó a 49,79%, mientras que el modelo tiny de 5,8 millones de parámetros alcanzó 45,5%.",
+      "Un caso de uso demostrado es pronosticar series de dominios que el modelo no vio durante el entrenamiento. Un uso plausible sería estimar la demanda semanal de cientos de referencias nuevas y añadir calendario o promociones conocidas como variables futuras, evitando entrenar un modelo independiente por artículo.",
+      "Es interesante porque… la variante puramente sintética queda a aproximadamente un punto de la versión mixta, lo que sugiere que una buena familia de procesos generadores puede enseñar gran parte de la estructura necesaria. Esto podría reducir la dependencia de recopilar enormes bases de series propietarias.",
+      "La primera posición citada corresponde a una clasificación de octubre y no debe leerse como un liderazgo permanente; el leaderboard ya ha cambiado. Las ablaciones tampoco separan por completo qué mejora procede del prior sintético y cuál de la arquitectura. Los pesos y el paquete de inferencia están disponibles, pero bajo licencia no comercial. Paper: https://arxiv.org/abs/2612.13597 · Modelo: https://huggingface.co/h2oai/timeh2o-v1 · Paquete: https://pypi.org/project/h2ofm/"
+    ]
+  },
+  {
+    "id": "arxiv-2612-13673",
+    "canonicalId": "arXiv:2612.13673",
+    "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+    "category": "Agentes, evaluación y seguridad",
+    "date": "2026-12-08",
+    "announcedDate": "2026-12-09",
+    "status": "Aceptado en workshop de NeurIPS 2026; no es main track",
+    "score": 7.8,
+    "scoreBreakdown": {
+      "novelty": 2.1,
+      "solidity": 1.6,
+      "evidence": 1.6,
+      "importance": 1.9,
+      "reproducibility": 0.6
+    },
+    "summary": "Valida jueces de conversaciones estratégicas contra la decisión humana final, no solo contra el acuerdo con otros anotadores.",
+    "mechanism": "Una rúbrica basada en teoría puntúa respuestas y tramos de negociación; después se comprueba mediante validación cruzada si esas puntuaciones predicen acuerdos o donaciones registrados.",
+    "results": "En negociación la rúbrica redujo 39,3% el error predictivo en el último cuarto frente al 4,3% de una rúbrica genérica. Al trasladar el procedimiento a donaciones redujo el error 27,0%; el chequeo humano cubrió 50 conversaciones.",
+    "use": "Demostrado retrospectivamente sobre CraigslistBargains y Persuasion for Good; plausible para auditar agentes de ventas o negociación antes de desplegarlos.",
+    "useCaseType": "Demostrado como evaluación offline; despliegue preventivo hipotético",
+    "limits": "Predice influencia efectiva, no respeto por la autonomía. La rúbrica es manual, el estudio humano es pequeño y la validación es retrospectiva. No se publica código y existe riesgo de doble uso.",
+    "paper": "https://arxiv.org/abs/2612.13673",
+    "code": null,
+    "paragraphs": [
+      "Este trabajo propone evaluar agentes que persuaden o negocian preguntando si las conductas detectadas durante la conversación predicen la decisión humana final. Busca corregir una limitación habitual: que un juez automático coincida con anotadores no demuestra que esté midiendo lo que realmente influye en un acuerdo o una donación.",
+      "La propuesta utiliza una rúbrica basada en teoría de negociación y puntúa tanto respuestas individuales como ventanas de conversación. En CraigslistBargains, sus puntuaciones redujeron un 39,3% el error predictivo en el último cuarto de la interacción, frente al 4,3% de una rúbrica genérica. Al cambiar la rúbrica y aplicarla a decisiones de donación, la reducción fue del 27,0%; el contraste con evaluadores humanos se hizo sobre 50 conversaciones.",
+      "El caso demostrado es el análisis retrospectivo de negociaciones y campañas de donación ya registradas. Un uso plausible sería auditar un agente comercial antes de desplegarlo, identificando en qué momento su adaptación estratégica empieza a predecir presión efectiva sobre la decisión del interlocutor.",
+      "Es interesante porque… ancla la evaluación en un resultado observable y descubre que una misma conducta puede relacionarse con éxito al principio y con fracaso al final, algo que una nota única para toda la conversación puede ocultar. También ofrece una base para estudiar influencia sin confundirla con mera calidad de redacción.",
+      "Predecir que una conducta mueve una decisión no demuestra que respete la autonomía de la persona; efectividad, persuasión y agencia preservada son variables distintas. La rúbrica se diseña manualmente, el estudio humano es pequeño y la validación es retrospectiva, no un ensayo prospectivo. No hay código público y el propio método tiene riesgo de doble uso. Paper: https://arxiv.org/abs/2612.13673 · Código: no disponible al cierre de esta edición."
     ]
   }
 ]
