@@ -13,7 +13,7 @@ assert(html.includes('prefers-reduced-motion'),'reduced motion');
 const registry=[...html.matchAll(/"labId":"([^"]+)"/g)].map(m=>m[1]);assert(registry.length>=16,'16 base registry mappings');
 const data=JSON.parse(fs.readFileSync('data/papers.json','utf8'));
 assert(Array.isArray(data)?data.length>=35:(Array.isArray(data.papers)&&data.papers.length>=35),'35 research papers');
-const modules=['assets/visual-labs.js','assets/visual-labs-extended.js',...Array.from({length:17},(_,i)=>`assets/visual-labs-2026-11-${String(i+14).padStart(2,'0')}.js`),...Array.from({length:13},(_,i)=>`assets/visual-labs-2026-12-${String(i+1).padStart(2,'0')}.js`)];
+const modules=['assets/visual-labs.js','assets/visual-labs-extended.js',...Array.from({length:17},(_,i)=>`assets/visual-labs-2026-11-${String(i+14).padStart(2,'0')}.js`),...Array.from({length:14},(_,i)=>`assets/visual-labs-2026-12-${String(i+1).padStart(2,'0')}.js`)];
 for(const path of modules){assert(fs.existsSync(path),path);new vm.Script(fs.readFileSync(path,'utf8'),{filename:path})}
 const latest=fs.readFileSync('assets/visual-labs-2026-11-30.js','utf8');
 for(const id of ['multiverse','honeypots','pocketrl','siren','arxiv-2611-37957','arxiv-2611-37917','arxiv-2611-37942','arxiv-2611-37905'])assert(latest.includes(id),'missing latest lab mapping '+id);
@@ -43,6 +43,8 @@ const saturday=fs.readFileSync('assets/visual-labs-2026-12-12.js','utf8');
 for(const id of ['frontierloop','pochiaudit','codecarrow','matterfunnel','thinkingcollapse','arxiv-2612-17333','arxiv-2612-17241','arxiv-2612-17284','arxiv-2612-17224','arxiv-2612-17319'])assert(saturday.includes(id),'missing Saturday lab mapping '+id);
 const sunday2=fs.readFileSync('assets/visual-labs-2026-12-13.js','utf8');
 for(const id of ['vasetest','gascontact','avffield','arxiv-2612-17223','arxiv-2612-17334','arxiv-2612-17207'])assert(sunday2.includes(id),'missing Sunday lab mapping '+id);
+const monday2=fs.readFileSync('assets/visual-labs-2026-12-14.js','utf8');
+for(const id of ['lentoloop','circuitclip','spidiagram','manifoldstages','arxiv-2612-18627','arxiv-2612-18568','arxiv-2612-18611','arxiv-2612-17911'])assert(monday2.includes(id),'missing Monday lab mapping '+id);
 for(const path of modules)assert(html.includes(path),'visual module not loaded: '+path);
 const quizIds=[...html.matchAll(/paperId":"([^"]+)"/g)].map(m=>m[1]);
 for(const path of modules){
@@ -52,8 +54,8 @@ for(const path of modules){
 const uniqueQuizIds=new Set(quizIds);assert.equal(uniqueQuizIds.size,data.length,'every paper represented in quiz');
 for(const paper of data)assert(uniqueQuizIds.has(paper.id),'paper absent from quiz: '+paper.id);
 assert(html.includes('qi=(qi+1)%qs.length'),'quiz navigation covers dynamic questions');
-const expectedDates=new Map([['arxiv-2612-17223','2026-12-10'],['arxiv-2612-17334','2026-12-10'],['arxiv-2612-17207','2026-12-10']]);
-for(const selected of data.slice(-3)){assert.equal(selected.announcedDate,'2026-12-11','announcement date');assert.equal(selected.date,expectedDates.get(selected.id),'original submission date');assert.equal(selected.paragraphs.length,5,'five editorial paragraphs');assert(selected.paragraphs[3].startsWith('Es interesante porque…'),'required fourth paragraph');assert(selected.score>=7,'editorial threshold')}
+const expectedDates=new Map([['arxiv-2612-18627','2026-12-11'],['arxiv-2612-18568','2026-12-11'],['arxiv-2612-18611','2026-12-11'],['arxiv-2612-17911','2026-12-11']]);
+for(const selected of data.slice(-4)){assert.equal(selected.announcedDate,'2026-12-14','announcement date');assert.equal(selected.date,expectedDates.get(selected.id),'original submission date');assert.equal(selected.paragraphs.length,5,'five editorial paragraphs');assert(selected.paragraphs[3].startsWith('Es interesante porque…'),'required fourth paragraph');assert(selected.score>=7,'editorial threshold')}
 assert(html.includes('Presentado '),'presentation label');
 console.log(`Static checks passed: ${data.length} papers/questions, dates, modules and accessibility markers`);
 
