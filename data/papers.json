@@ -3939,5 +3939,101 @@
       "Es interesante porque… asigna a cada componente lo que hace mejor: el agente organiza y programa, el motor conserva el estado y el generador de vídeo aporta detalle visual. La caja funciona como una interfaz mínima entre lógica y apariencia, una idea potencialmente reutilizable en videojuegos, simuladores y entornos de entrenamiento.",
       "Es un preprint con una evaluación pequeña: 30 escenas, comparaciones parcialmente cualitativas y valoraciones principales generadas por GPT Astra. Los autores reconocen imperfecciones de apariencia y movimiento fino, y no demuestran estabilidad física ni coherencia durante sesiones extensas. El código está enlazado, pero la reproducibilidad completa depende de modelos y recursos de vídeo costosos. Paper: https://arxiv.org/abs/2612.22951 · Código: https://github.com/volcverse/JiT-World"
     ]
+  },
+  {
+    "id": "arxiv-2612-29072",
+    "canonicalId": "arXiv:2612.29072",
+    "title": "PEAR-Go: Learning to Use Robots Efficiently",
+    "category": "Robótica, agentes y eficiencia",
+    "date": "2026-12-17",
+    "announcedDate": "2026-12-18",
+    "status": "Preprint en arXiv; trabajo en curso, no revisado por pares",
+    "score": 8.5,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.8
+    },
+    "summary": "Un método de posentrenamiento que enseña a agentes razonadores a controlar robots con tareas cortas y verificables, premiando el razonamiento útil sin pagar por cadenas innecesariamente largas.",
+    "mechanism": "Divide demostraciones en subtareas delimitadas por acciones de la pinza, entrena con éxito binario desde muchos estados intermedios, aplica una recompensa que penaliza solo el razonamiento que excede un margen por turno y descarta del contexto los pasos ya terminados.",
+    "results": "Según los autores, en LIBERO reduce más del 80% del coste de entrenamiento y un 78% los tokens de inferencia, mientras eleva el éxito de 73,4% a 76,5%. En RoboLab sin adaptación, pasa de 20,4% a 26,8% y usa un 80% menos de tokens; la latencia media declarada baja de 37,6 a 6,3 segundos por acción en LIBERO.",
+    "use": "Hipotético: un robot de almacén podría aprender primero a agarrar, transportar y colocar por separado, y olvidar visualmente las etapas completadas mientras ejecuta un pedido largo; el paper lo demuestra en simulación, no en un almacén real.",
+    "useCaseType": "hipotético",
+    "limits": "Es un trabajo en curso y depende de que el modelo base pueda resolver al menos algunas subtareas para arrancar el aprendizaje. Los experimentos principales son simulados, la política aún no actúa en tiempo real y el coste absoluto sigue siendo elevado.",
+    "paper": "https://arxiv.org/abs/2612.29072",
+    "code": "https://github.com/czg1225/PEAR-Go",
+    "paragraphs": [
+      "PEAR-Go es una forma más económica de enseñar a un modelo generalista a manejar un robot. El problema es que el refuerzo habitual solo dice «éxito» o «fracaso» al final de una tarea larga: no distingue un intento casi correcto de uno inútil y tampoco premia a quien llega a la solución pensando menos.",
+      "Sirve para obtener más aprendizaje de cada simulación. El método corta las demostraciones en acciones pequeñas y comprobables, entrena desde estados intermedios, concede un margen de razonamiento por turno y elimina del contexto lo que ya terminó. Según los autores, en LIBERO reduce más del 80% del coste de entrenamiento y un 78% los tokens de inferencia mientras sube el éxito de 73,4% a 76,5%; en RoboLab sin adaptación pasa de 20,4% a 26,8% con un 80% menos de tokens.",
+      "El caso de uso plausible sería enseñar a un robot de almacén a agarrar una caja, llevarla y colocarla como subtareas separadas, reutilizando cada habilidad y olvidando imágenes antiguas cuando ya no aportan nada. El trabajo demuestra este principio en bancos de simulación, pero no todavía en un almacén físico.",
+      "Es interesante porque… ataca un cuello de botella práctico: no basta con que un agente robótico razone bien, también debe generar experiencias útiles sin consumir decenas de miles de horas de GPU ni dejar al robot esperando entre acciones. La mejora combina currículo, recompensa y gestión de memoria en lugar de atribuir todo el progreso a un modelo mayor.",
+      "Es un preprint que se declara «trabajo en curso». PEAR-Go necesita que el modelo base logre algún éxito incluso en las tareas atómicas; si falla siempre, la recompensa sigue sin aportar señal. Los autores reconocen que aún no llega a control en tiempo real, y la evidencia principal procede de simuladores. Paper: https://arxiv.org/abs/2612.29072 · Código: https://github.com/czg1225/PEAR-Go"
+    ]
+  },
+  {
+    "id": "arxiv-2612-29037",
+    "canonicalId": "arXiv:2612.29037",
+    "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+    "category": "Robótica, VLA y eficiencia",
+    "date": "2026-12-17",
+    "announcedDate": "2026-12-18",
+    "status": "Preprint en arXiv; no revisado por pares",
+    "score": 8.5,
+    "scoreBreakdown": {
+      "novelty": 2.3,
+      "solidity": 1.9,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.8
+    },
+    "summary": "Un método que sustituye diez pasos iterativos de generación de acciones robóticas por una sola predicción determinista del bloque completo, manteniendo casi el mismo éxito.",
+    "mechanism": "Conserva el backbone y el experto de acción de los modelos existentes, pone a cero la entrada que normalmente contiene ruido y supervisa directamente la secuencia completa de acciones con demostraciones, sin muestreo de ruido, integración numérica ni destilación.",
+    "results": "En RoboTwin obtiene 91,03% de éxito medio con una llamada frente a 91,26% del flow matching de diez llamadas; en LIBERO logra 94,15% frente a 93,48%. Los autores informan una aceleración del experto de 7,74–9,47 veces y de la política completa de 1,19–1,98 veces, además de resultados comparables en cuatro tareas reales con un Franka.",
+    "use": "Demostrado a pequeña escala: un brazo Franka puede recibir un bloque de movimientos de una vez para tareas de manipulación, evitando repetir diez veces el módulo de acciones; falta demostrarlo en despliegues largos y variados.",
+    "useCaseType": "demostrado",
+    "limits": "Se evalúa en dos arquitecturas, dos simuladores y cuatro tareas reales; no establece que funcione en preentrenamiento robótico masivo, entre distintos cuerpos o en manipulación larga. La predicción determinista puede representar peor varias rutas igualmente válidas.",
+    "paper": "https://arxiv.org/abs/2612.29037",
+    "code": "https://github.com/iPPLab/DirectAct",
+    "paragraphs": [
+      "DirectAct cuestiona una costumbre de muchos modelos robóticos: generar cada bloque de movimientos limpiando ruido paso a paso, como si revelaran una imagen. Su propuesta es más directa: mirar la escena y predecir de una sola vez la secuencia de acciones que ejecutará el robot.",
+      "Sirve para reducir la demora de decisión sin rediseñar el sistema completo. Conserva el codificador y el experto de acciones, elimina el ruido de entrada y entrena contra demostraciones. En RoboTwin alcanza 91,03% de éxito medio con una llamada frente a 91,26% del método de diez llamadas; en LIBERO obtiene 94,15% frente a 93,48%. Los autores miden una aceleración de 7,74–9,47 veces en el experto y de 1,19–1,98 veces en la política completa.",
+      "El caso de uso demostrado, aunque pequeño, es un brazo Franka que debe ejecutar manipulaciones sin recalcular diez veces el mismo bloque de movimiento. El paper informa resultados similares al método iterativo en cuatro tareas reales; sería plausible extenderlo a una célula de clasificación, pero no se ha probado aún en una línea industrial prolongada.",
+      "Es interesante porque… sugiere que parte del coste de los modelos de acción proviene de una elección heredada de la generación de imágenes y no de una necesidad del control. Si una sola predicción conserva el éxito, un robot puede reaccionar antes y emplear el cómputo ahorrado en percepción o planificación.",
+      "Es un preprint y el alcance todavía es acotado: dos arquitecturas, RoboTwin, LIBERO y cuatro tareas reales. No sabemos si la ventaja se mantiene con preentrenamiento masivo, otros cuerpos o tareas largas. Además, una salida determinista puede sufrir cuando hay varias rutas válidas; los propios autores observan sensibilidad a la diversidad de demostraciones. Paper: https://arxiv.org/abs/2612.29037 · Código: https://github.com/iPPLab/DirectAct"
+    ]
+  },
+  {
+    "id": "arxiv-2612-26601",
+    "canonicalId": "arXiv:2612.26601",
+    "title": "Implicit Neural Tokenizers",
+    "category": "LLM, tokenización y eficiencia",
+    "date": "2026-12-16",
+    "announcedDate": "2026-12-17",
+    "status": "Preprint en arXiv; no revisado por pares",
+    "score": 9.2,
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.8,
+      "evidence": 1.7,
+      "importance": 1.9,
+      "reproducibility": 1
+    },
+    "summary": "Un tokenizador neuronal intercambiable que permite ajustar cómo un LLM divide el texto junto con el propio modelo, sin abandonar la arquitectura estándar de tokens.",
+    "mechanism": "Aprende una representación continua de miles de tokenizadores y reconstruye vocabulario y segmentación; una señal de la pérdida del modelo, combinable con una recompensa de compresión, guía la búsqueda del tokenizador adecuado para cada dominio.",
+    "results": "Imita 1.000 tokenizadores con F1 medio de fronteras del 99,6%. En tres semillas, la adaptación mejora 6 de 8 combinaciones tarea-modelo: la comprensión de caracteres sube de 76,3% a 92,1% en Llama-3.2-1B y de 81,2% a 92,3% en Qwen3-1.7B; en matemáticas Llama pasa de 14,0% a 22,6%, aunque Qwen baja de 44,6% a 42,4%.",
+    "use": "Hipotético: adaptar un LLM ya existente a código, una lengua con segmentación deficiente o secuencias científicas, dejando que aprenda unidades más útiles sin construir una arquitectura desde bytes completamente nueva.",
+    "useCaseType": "hipotético",
+    "limits": "Los experimentos usan modelos de 1–1,7 mil millones de parámetros, hasta aproximadamente 1.000 millones de tokens y tareas elegidas porque la tokenización importa. El muestreo de vocabulario puede divergir y algunos pretokenizadores con anticipación no se reproducen exactamente.",
+    "paper": "https://arxiv.org/abs/2612.26601",
+    "code": "https://github.com/bminixhofer/implicit-neural-tokenizers",
+    "paragraphs": [
+      "Implicit Neural Tokenizers convierte en entrenable una pieza que normalmente queda congelada: el tokenizador, es decir, la regla que trocea texto en unidades antes de que lo vea un modelo de lenguaje. El problema es que una partición cómoda para inglés puede ser torpe para código, números, otras lenguas o tareas que dependen de caracteres individuales.",
+      "Sirve para adaptar ese troceado junto con un LLM convencional, sin construir una arquitectura especial desde bytes. El sistema aprende una representación de tokenizadores y busca vocabulario y cortes que reduzcan la pérdida, con una recompensa opcional de compresión. Imita 1.000 tokenizadores con F1 de fronteras del 99,6%; en tres semillas mejora 6 de 8 pares tarea-modelo. La comprensión de caracteres sube de 76,3% a 92,1% en Llama-3.2-1B y de 81,2% a 92,3% en Qwen3-1.7B.",
+      "El caso de uso plausible sería adaptar un modelo existente a un repositorio con mucho código, identificadores y sangrías: el tokenizador podría aprender unidades que preserven mejor caracteres relevantes y desperdicien menos contexto. El artículo muestra mejoras en tareas de código, matemáticas y contexto largo, pero no un despliegue de producción.",
+      "Es interesante porque… abre la puerta a optimizar una interfaz históricamente rígida sin renunciar a las herramientas y la eficiencia de los LLM basados en subtokens. También aporta controles útiles: en matemáticas Llama mejora de 14,0% a 22,6%, mientras Qwen baja de 44,6% a 42,4%, señal de que cambiar el tokenizador solo ayuda cuando el original es realmente inadecuado.",
+      "Es un preprint estudiado en modelos de 1–1,7 mil millones de parámetros, hasta unos 1.000 millones de tokens y tareas seleccionadas porque el troceado importa. El muestreo del vocabulario puede volverse inestable y ciertos pretokenizadores que miran caracteres futuros no se imitan exactamente. Falta comprobar escalado, coste total y beneficios en modelos frontera. Paper: https://arxiv.org/abs/2612.26601 · Código: https://github.com/bminixhofer/implicit-neural-tokenizers"
+    ]
   }
 ]
