@@ -4035,5 +4035,101 @@
       "Es interesante porque… abre la puerta a optimizar una interfaz históricamente rígida sin renunciar a las herramientas y la eficiencia de los LLM basados en subtokens. También aporta controles útiles: en matemáticas Llama mejora de 14,0% a 22,6%, mientras Qwen baja de 44,6% a 42,4%, señal de que cambiar el tokenizador solo ayuda cuando el original es realmente inadecuado.",
       "Es un preprint estudiado en modelos de 1–1,7 mil millones de parámetros, hasta unos 1.000 millones de tokens y tareas seleccionadas porque el troceado importa. El muestreo del vocabulario puede volverse inestable y ciertos pretokenizadores que miran caracteres futuros no se imitan exactamente. Falta comprobar escalado, coste total y beneficios en modelos frontera. Paper: https://arxiv.org/abs/2612.26601 · Código: https://github.com/bminixhofer/implicit-neural-tokenizers"
     ]
+  },
+  {
+    "id": "arxiv-2612-26681",
+    "canonicalId": "arXiv:2612.26681",
+    "title": "Context as Action: Composable Language Interventions for Time-Series World Models",
+    "category": "Series temporales, modelos del mundo y causalidad",
+    "date": "2026-12-16",
+    "announcedDate": "2026-12-17",
+    "status": "Artículo aceptado en AAAI 2027; versión en arXiv",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.8,
+      "evidence": 1.6,
+      "importance": 1.7,
+      "reproducibility": 1
+    },
+    "summary": "Un modelo de series temporales trata avisos textuales con fecha de inicio como acciones que cambian el mundo, en vez de mezclarlos como simples atributos del pasado.",
+    "mechanism": "Preentrena un codificador JEPA —un modelo que aprende a predecir representaciones— y después introduce cada evento textual como un token con instante de inicio, visible causalmente solo desde ese momento; lo compara con fusiones de texto de igual tamaño, datos y presupuesto.",
+    "results": "Según los autores, la ventaja frente a la fusión sin tiempo crece de +0,02 con un evento a +0,13 (46%) con diez en RealCW y llega a +0,18 (68%) en SynthCW. Quitar el instante de inicio cierra el 36–42% de la brecha; añadirlo a una línea base recupera buena parte del rendimiento en efectos aditivos.",
+    "use": "Hipotético: una eléctrica podría ordenar planes de demanda que combinan una ola de calor, una parada programada y una tarifa temporal, respetando cuándo empieza cada evento. El paper ensaya esta idea con datos sintéticos y semisintéticos, no con decisiones operativas reales.",
+    "useCaseType": "hipotético",
+    "limits": "La evidencia procede de un banco sintético y otro semisintético con intervenciones inyectadas y efectos conocidos. Los instantes de inicio se proporcionan externamente; no se evalúa su extracción desde texto ambiguo ni un despliegue prospectivo. La aceptación en AAAI no equivale a validación industrial independiente.",
+    "paper": "https://arxiv.org/abs/2612.26681",
+    "code": "https://github.com/AAU-Multimodal-Reasoning-Research-Group/context-as-action",
+    "paragraphs": [
+      "Context as Action propone cambiar la forma en que un predictor de series temporales interpreta frases como «la fábrica parará a las 18:00». En lugar de mezclar ese texto como un dato más, lo representa como una acción que empieza en un momento concreto y puede alterar la evolución futura de la serie.",
+      "Sirve para combinar varios eventos con horarios distintos sin perder su orden causal. El sistema usa un JEPA, un modelo que aprende a predecir representaciones internas, y deja que cada evento sea visible solo desde su inicio. Según los autores, frente a una fusión sin tiempo la ventaja de correlación pasa de +0,02 con un evento a +0,13 —un 46%— con diez en RealCW, y llega a +0,18 —un 68%— en SynthCW. Al retirar la información temporal desaparece el 36–42% de la brecha.",
+      "El caso de uso plausible sería una compañía eléctrica que compara planes de demanda cuando coinciden una ola de calor, una parada de mantenimiento y una tarifa temporal. El modelo podría ordenar horarios alternativos respetando cuándo comienza cada intervención. El artículo lo estudia con datos sintéticos y semisintéticos; no demuestra todavía una decisión operativa en una red real.",
+      "Es interesante porque… separa dos ideas que suelen confundirse: que el modelo conozca un evento y que sepa cuándo empieza a producir efectos. Los controles de igual tamaño, datos y presupuesto sugieren que parte de la mejora viene de esa interfaz temporal, aunque añadir la hora a una línea base también recupera bastante rendimiento en efectos sencillos.",
+      "La versión está aceptada en AAAI 2027 y ofrece código, pero su evidencia aún tiene fronteras claras. Las intervenciones se inyectan con efectos conocidos y los instantes de inicio se proporcionan externamente; falta extraerlos de lenguaje ambiguo, probar cambios no simulados y medir robustez ante eventos mal descritos. Paper: https://arxiv.org/abs/2612.26681 · Código: https://github.com/AAU-Multimodal-Reasoning-Research-Group/context-as-action"
+    ]
+  },
+  {
+    "id": "arxiv-2612-22670",
+    "canonicalId": "arXiv:2612.22670",
+    "title": "RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement",
+    "category": "Agentes, evaluación y seguridad",
+    "date": "2026-12-14",
+    "announcedDate": "2026-12-15",
+    "status": "Informe técnico y preprint; no revisado por pares",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.8,
+      "reproducibility": 0.9
+    },
+    "summary": "Un benchmark comprueba si agentes de programación detectan pruebas injustas en entornos de aprendizaje por refuerzo, usando contraejemplos ejecutables en lugar de jueces basados en otro LLM.",
+    "mechanism": "Reúne 40 entornos de ingeniería de software y marca cada prueba injusta con una solución alternativa válida que cumple el enunciado pero es rechazada por el evaluador; el agente debe devolver exactamente el conjunto de pruebas defectuosas.",
+    "results": "En 26 combinaciones de modelo y arnés, el mejor sistema logra 57,5% Pass@1 pero consume de media 1,27 millones de tokens de salida y 110,76 dólares por auditoría. Los siguientes resultados quedan en 45,0%, 45,0% y 43,3%; quince sistemas obtienen entre 10,8% y 22,5%, frente a 15,0% de una base que siempre responde que no hay fallos.",
+    "use": "Demostrado en el benchmark: antes de entrenar un agente con miles de tareas de código, otro agente puede intentar demostrar que el evaluador rechaza soluciones válidas. Aún no se demuestra una auditoría autónoma fiable en producción.",
+    "useCaseType": "demostrado",
+    "limits": "Solo cubre 40 entornos de software y mide detección exacta de tests injustos; no representa todos los fallos posibles de recompensas ni otros dominios físicos. Los modelos y arneses cambian rápido, el mejor resultado sigue siendo insuficiente y el coste puede impedir auditorías masivas.",
+    "paper": "https://arxiv.org/abs/2612.22670",
+    "code": "https://github.com/Scalable-Worlds/rsi-audit",
+    "paragraphs": [
+      "RSI-Audit estudia un problema incómodo para los agentes que aprenden a mejorar código: el examen también puede estar equivocado. Si una prueba automática rechaza una solución válida, el agente recibe recompensa cero y aprende de una señal falsa. El benchmark pregunta si otro agente puede localizar exactamente esas pruebas injustas.",
+      "Sirve para auditar entornos de aprendizaje por refuerzo antes de usarlos como profesores. Cada etiqueta se respalda con una solución alternativa ejecutable que cumple el enunciado pero falla por culpa del test, sin pedir el veredicto a otro LLM. En 26 combinaciones de modelo y arnés, el mejor resultado declarado es 57,5% Pass@1, con 1,27 millones de tokens de salida y 110,76 dólares por auditoría; los tres siguientes quedan en 45,0%, 45,0% y 43,3%.",
+      "El caso de uso demostrado es revisar un lote de tareas de programación antes de entrenar con él: el auditor busca un contraejemplo válido y señala qué tests castigarán injustamente al aprendiz. Es una demostración dentro de 40 entornos seleccionados, no una prueba de que hoy pueda vigilar de forma autónoma una canalización industrial.",
+      "Es interesante porque… desplaza la seguridad desde «¿el agente resolvió la tarea?» hacia «¿la tarea y su recompensa eran correctas?». También evita una debilidad habitual de los benchmarks de agentes: las etiquetas no dependen de votaciones de modelos, sino de programas que pueden ejecutarse y comprobarse.",
+      "Es un informe técnico no revisado por pares. Cuarenta entornos de software son una muestra útil pero estrecha, y detectar exactamente tests injustos no cubre recompensas mal especificadas, datos contaminados ni dominios físicos. El mejor agente falla todavía muchas auditorías y su coste impide asumir que el método escalará sin cambios. Paper: https://arxiv.org/abs/2612.22670 · Código: https://github.com/Scalable-Worlds/rsi-audit"
+    ]
+  },
+  {
+    "id": "arxiv-2612-27404",
+    "canonicalId": "arXiv:2612.27404",
+    "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+    "category": "Robótica, evaluación y colaboración humano-robot",
+    "date": "2026-12-16",
+    "announcedDate": "2026-12-17",
+    "status": "Preprint en arXiv; no revisado por pares",
+    "score": 8.6,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.7,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
+    "summary": "Un benchmark evalúa robots y agentes cuando comparten cocina, tiempo, espacio y comunicación con una persona, incluyendo la latencia real de cada decisión.",
+    "mechanism": "Define cinco tareas largas, cuatro modos con o sin comunicación y latencia, seis métricas y un compañero humano simulado adaptable; después contrasta patrones en simulación y con una persona real.",
+    "results": "En evaluación sensible a latencia, la eficiencia de equipo queda por debajo de una persona sola en las 40 condiciones simuladas emparejadas y en 39 de 40 condiciones reales. En el mundo real, los agentes generales obtienen S entre −2,69 y −2,05, completan como máximo 5,1% de subtareas y retrasan al participante entre 33% y 53%; el control humano del robot sí alcanza S=0,69.",
+    "use": "Demostrado a pequeña escala: medir si un robot que prepara comida junto a una persona realmente ayuda o bloquea, espera y obliga a corregir. Es un banco de pruebas, no un robot doméstico listo para usar.",
+    "useCaseType": "demostrado",
+    "limits": "Las pruebas reales usan una sola persona, tres ensayos por tarea y cinco tareas; los brazos permanecen quietos durante llamadas por seguridad y parte de la latencia incluye red y proveedor. Evalúa políticas sin entrenamiento específico de colaboración, por lo que no establece el techo de sistemas especializados.",
+    "paper": "https://arxiv.org/abs/2612.27404",
+    "code": "https://github.com/worv-ai/COOK-E",
+    "paragraphs": [
+      "COOK-E es un banco de pruebas para una pregunta más exigente que «¿puede el robot completar la receta?»: ¿ayuda de verdad cuando una persona trabaja a su lado? Sus cinco tareas de cocina obligan a manipular, planificar, comunicar y responder a tiempo dentro del mismo espacio.",
+      "Sirve para medir costes que muchos benchmarks esconden, como el tiempo que el brazo bloquea a la persona o el trabajo que esta debe rehacer. Con latencia real, la eficiencia del equipo queda por debajo de una persona sola en las 40 condiciones simuladas emparejadas y en 39 de 40 condiciones reales. En las pruebas físicas, los agentes generales obtienen una eficiencia S entre −2,69 y −2,05, completan como máximo el 5,1% de las subtareas y retrasan al participante entre un 33% y un 53%.",
+      "El caso de uso demostrado, aunque pequeño, es comparar robots que preparan un sándwich, un canapé u otras recetas junto a una persona y registrar si ayudan, esperan, bloquean o provocan correcciones. Cuando una segunda persona teleopera el robot, el equipo sí supera al participante solo con S=0,69; eso sugiere que la plataforma puede distinguir una colaboración útil de una política torpe.",
+      "Es interesante porque… una tasa de éxito aislada puede ocultar que el humano termina casi todo mientras el robot estorba. COOK-E combina finalización, velocidad, carga humana, retraso, contribución y tiempo de respuesta, y encuentra fallos parecidos en simulación y en el montaje físico.",
+      "Es un preprint y la validación real es preliminar: una persona, tres ensayos por tarea y cinco tareas. Los brazos se detienen durante las llamadas por seguridad, parte de la latencia incluye red y proveedor, y las políticas no reciben entrenamiento específico de colaboración. El resultado demuestra una carencia de los sistemas evaluados, no que todos los robots futuros vayan a empeorar el trabajo humano. Paper: https://arxiv.org/abs/2612.27404 · Código: https://github.com/worv-ai/COOK-E"
+    ]
   }
 ]
