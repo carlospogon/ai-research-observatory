@@ -4131,5 +4131,131 @@
       "Es interesante porque… una tasa de éxito aislada puede ocultar que el humano termina casi todo mientras el robot estorba. COOK-E combina finalización, velocidad, carga humana, retraso, contribución y tiempo de respuesta, y encuentra fallos parecidos en simulación y en el montaje físico.",
       "Es un preprint y la validación real es preliminar: una persona, tres ensayos por tarea y cinco tareas. Los brazos se detienen durante las llamadas por seguridad, parte de la latencia incluye red y proveedor, y las políticas no reciben entrenamiento específico de colaboración. El resultado demuestra una carencia de los sistemas evaluados, no que todos los robots futuros vayan a empeorar el trabajo humano. Paper: https://arxiv.org/abs/2612.27404 · Código: https://github.com/worv-ai/COOK-E"
     ]
+  },
+  {
+    "id": "arxiv-2612-29384",
+    "canonicalId": "arXiv:2612.29384",
+    "title": "Self-Induced Livelock in LLM Agent Harnesses",
+    "category": "Agentes, memoria y fiabilidad",
+    "date": "2026-12-17",
+    "announcedDate": "2026-12-18",
+    "status": "Preprint en arXiv; no revisado por pares",
+    "score": 9.2,
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.9,
+      "evidence": 1.9,
+      "importance": 1.9,
+      "reproducibility": 0.7
+    },
+    "summary": "Identifica un bucle provocado por la propia compactación del contexto: el agente relee archivos, pero el resumen vuelve a expulsar otra pieza necesaria antes de que pueda actuar.",
+    "mechanism": "Sustituye el LLM por un script determinista que lee cualquier archivo ausente y actúa cuando todos están presentes, deriva una condición de espacio para predecir el bucle y añade un monitor que detecta ausencia de texto nuevo, herramientas inéditas o nuevas combinaciones de llamada y argumentos.",
+    "results": "Las predicciones prerregistradas acertaron 60 de 62 resultados y el fallo se reprodujo en seis arneses liberados. Un caso envió 132 millones de tokens sin completar. En ajustes retenidos, el monitor detuvo 48 de 48 bucles, permitió terminar 48 de 48 controles y redujo entre 86,8% y 99,8% los tokens reenviados durante los bucles.",
+    "use": "Demostrado en configuraciones controladas: impedir que un agente de código alterne indefinidamente entre dos archivos que nunca conserva juntos tras resumir el historial. Aplicarlo a agentes productivos completos sigue siendo plausible, no validado a gran escala.",
+    "useCaseType": "demostrado",
+    "limits": "Los bucles se inducen en tamaños seleccionados y gran parte del análisis usa un script en lugar de un LLM, precisamente para aislar el arnés. La clasificación de incidencias históricas usa otro modelo y correlación temporal. No hay repositorio de artefactos enlazado desde arXiv, y un detector de estancamiento puede cortar trabajos legítimos que repiten herramientas con progreso externo no textual.",
+    "paper": "https://arxiv.org/abs/2612.29384",
+    "paragraphs": [
+      "Self-Induced Livelock describe un fallo en el que un agente de programación trabaja sin avanzar. Su arnés —el software que llama al modelo y ejecuta sus herramientas— resume el historial para liberar espacio, pero al hacerlo puede borrar un archivo necesario; cuando el agente vuelve a leerlo, el siguiente resumen expulsa otro y el ciclo recomienza.",
+      "Sirve para distinguir un modelo indeciso de una infraestructura que hace imposible terminar. Los autores reemplazan el LLM por un script determinista, predicen matemáticamente cuándo cabrá el siguiente paso y prueban un monitor de progreso. Las predicciones prerregistradas acertaron 60 de 62 casos; el fallo apareció en seis arneses y una ejecución envió 132 millones de tokens sin resultado. En pruebas retenidas, el monitor detuvo 48 de 48 bucles y dejó completar los 48 controles.",
+      "El caso de uso demostrado es un agente de código que necesita dos archivos a la vez, pero alterna entre releer uno y perder el otro tras cada compactación. Un control de vivacidad podría detener el ciclo, conservar la evidencia útil y pedir otra estrategia antes de consumir millones de tokens. Su eficacia en agentes productivos completos todavía es plausible, no demostrada.",
+      "Es interesante porque… muestra que ampliar el contexto o mejorar el modelo no arregla necesariamente el problema: el fallo puede estar en la política que resume, conserva y descarta información. También ofrece una forma auditable de probar el arnés sin confundir sus errores con la variabilidad del LLM.",
+      "Es un preprint. Los ciclos se provocan en configuraciones seleccionadas y el experimento principal usa un script para aislar la infraestructura, no para reproducir toda la conducta de un agente real. La clasificación histórica de incidencias depende de otro modelo y no hay artefactos enlazados desde arXiv. Un monitor demasiado agresivo también podría interrumpir repeticiones legítimas con progreso externo no textual. Paper: https://arxiv.org/abs/2612.29384"
+    ]
+  },
+  {
+    "id": "arxiv-2612-23279",
+    "canonicalId": "arXiv:2612.23279",
+    "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+    "category": "Audio, seguridad y evaluación",
+    "date": "2026-12-14",
+    "announcedDate": "2026-12-18",
+    "status": "Informe técnico y preprint; no revisado por pares",
+    "score": 9.6,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 2,
+      "evidence": 2,
+      "importance": 1.9,
+      "reproducibility": 1
+    },
+    "summary": "Un detector abierto de voz sintética prioriza generalizar entre generadores, idiomas, ruido y canales en vez de optimizar un único benchmark.",
+    "mechanism": "Combina un codificador de voz W2V-BERT 2.0 con un backend gráfico AASIST más profundo, se entrena con 26.000 horas de 42 corpus y más de 40 idiomas, y acompaña el modelo con más de 80 ablaciones, nuevos conjuntos y una arena pública.",
+    "results": "Los autores informan un EER agrupado —punto donde falsos positivos y falsos negativos se igualan— de 4,05% en 15 benchmarks públicos, frente a 16,29% del mejor detector liberado evaluado en todos. Es el mejor en 16 de 20 conjuntos; sin aumento de datos el EER empeora 59%.",
+    "use": "Demostrado en benchmarks: filtrar una nota de voz recibida por un servicio de atención o una redacción antes de tratarla como prueba auténtica. No está demostrado como verificador infalible de llamadas reales ni sustituye confirmación de identidad.",
+    "useCaseType": "demostrado",
+    "limits": "El rendimiento agregado oculta conjuntos difíciles: ASVspoof 5 llega a 10,34% EER y RuASD-Hard a 6,94%. Siguen siendo problemáticos generadores no vistos, filtrado adversario, síntesis por selección de unidades y voces comerciales. El umbral debe recalibrarse para cada dominio y una detección probabilística no prueba quién produjo el audio.",
+    "paper": "https://arxiv.org/abs/2612.23279",
+    "code": "https://github.com/lab260ai/AASIST4",
+    "paragraphs": [
+      "AASIST4 es un detector abierto de voz sintética diseñado para no funcionar bien solo en el examen con el que fue entrenado. El problema real es que muchos detectores se degradan cuando cambia el generador, el idioma, el ruido del entorno o el canal de grabación.",
+      "Sirve para asignar a un audio una puntuación de autenticidad usando primero un codificador que extrae patrones acústicos y después una red gráfica especializada. Se entrenó con 26.000 horas de 42 corpus y más de 40 idiomas. Los autores informan un EER agrupado —el punto donde se igualan falsos positivos y falsos negativos— del 4,05% en 15 benchmarks, frente al 16,29% del mejor detector abierto evaluado en todos; AASIST4 lidera 16 de 20 conjuntos.",
+      "El caso de uso demostrado es examinar una nota de voz antes de tratarla como auténtica en una redacción, un servicio de soporte o una investigación de fraude. El sistema puede señalar grabaciones sospechosas para revisión, pero no demuestra por sí solo quién creó el audio ni debería decidir automáticamente una acusación.",
+      "Es interesante porque… el estudio entrena más de 80 variantes y concluye que los datos y el aumento artificial de ruido importan más que añadir una arquitectura exótica. Al retirar ese aumento, el error agrupado empeora un 59%. Además, se liberan pesos, código, datos y una arena con 76 sistemas y 34 conjuntos.",
+      "Es un informe técnico no revisado por pares y todavía falla en dominios difíciles: alcanza 10,34% de EER en ASVspoof 5 y 6,94% en RuASD-Hard. Generadores desconocidos, filtrado adversario, voces comerciales y síntesis por selección de unidades siguen siendo problemas abiertos. El umbral publicado debe recalibrarse para cada población y canal. Paper: https://arxiv.org/abs/2612.23279 · Código: https://github.com/lab260ai/AASIST4"
+    ]
+  },
+  {
+    "id": "arxiv-2612-29160",
+    "canonicalId": "arXiv:2612.29160",
+    "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
+    "category": "Eficiencia, agentes y privacidad",
+    "date": "2026-12-17",
+    "announcedDate": "2026-12-18",
+    "status": "Preprint en arXiv; no revisado por pares",
+    "score": 8.3,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.7,
+      "evidence": 1.6,
+      "importance": 1.8,
+      "reproducibility": 0.5
+    },
+    "summary": "Un asistente local coordina SSD, memoria principal y GPU para ejecutar modelos MoE que superan ampliamente la memoria disponible, reutilizando además el contexto y fusionando búsquedas.",
+    "mechanism": "LUMI trata almacenamiento, RAM y GPU como una caché inclusiva de expertos; Log-Structured Context conserva el prefijo y su caché KV en vez de reescribir todo el historial; FusedSearch agrupa búsqueda, lectura y selección de pasajes en una operación acotada con autorización.",
+    "results": "Según los autores, ejecuta un MoE de 1,6 billones de parámetros en un portátil con GPU de 24 GB y uno de 748.000 millones en un teléfono de 12 GB. Frente a oMLX alcanza hasta 15× más decodificación; una continuación baja de 3 s a menos de 0,1 s y la búsqueda devuelve 6,3× menos texto. En la configuración extrema del portátil, un token del modelo grande tarda aproximadamente 0,9 s.",
+    "use": "Demostrado como prototipo de sistema: mantener correo, calendario y recuperación de información en el dispositivo y pedir autorización antes de cada salida de red. Un asistente doméstico fluido con esos modelos gigantes sigue siendo hipotético por la velocidad y el hardware necesarios.",
+    "useCaseType": "demostrado",
+    "limits": "La cifra de parámetros no equivale a velocidad interactiva: el modelo de 1,6T usa 765,6 GiB de pesos en SSD y ronda un segundo por token. Las comparaciones entre sistemas emplean hardware diferente salvo subconjuntos, el estudio procede de los autores y no enlaza código o artefactos reproducibles. La privacidad local tampoco elimina riesgos de software malicioso ni de acciones autorizadas por error.",
+    "paper": "https://arxiv.org/abs/2612.29160",
+    "paragraphs": [
+      "ESPA es un prototipo de asistente que intenta ejecutar modelos de mezcla de expertos enormes sin enviar el razonamiento a la nube. Una mezcla de expertos, o MoE, contiene muchos submodelos pero activa solo algunos por token; aun así, sus pesos pueden ocupar cientos de gigabytes y no caben en la memoria del dispositivo.",
+      "Sirve para mover esos pesos entre SSD, memoria principal y GPU evitando transferencias repetidas. También conserva la caché del historial y fusiona búsqueda, lectura y selección de pasajes. Según los autores, ejecuta un modelo de 1,6 billones de parámetros en un portátil con GPU de 24 GB y uno de 748.000 millones en un teléfono de 12 GB; alcanza hasta 15 veces la velocidad de oMLX, reduce una continuación de 3 segundos a menos de 0,1 y devuelve 6,3 veces menos texto en búsquedas.",
+      "El caso de uso demostrado como prototipo es un asistente que consulta información personal en el propio dispositivo y solicita permiso antes de enviar datos a la red. Sería plausible usarlo con correo y calendario privados, pero un asistente fluido basado en los modelos de mayor tamaño todavía no está demostrado.",
+      "Es interesante porque… integra inferencia, memoria conversacional, herramientas y autorización bajo un mismo problema físico: evitar movimiento redundante de datos. No obstante, la cifra de parámetros puede inducir a error; en la configuración extrema del portátil cada token del modelo de 1,6T tarda aproximadamente 0,9 segundos, por lo que «cabe» no significa «responde rápido».",
+      "Es un preprint sin código enlazado. El modelo grande necesita 765,6 GiB de pesos almacenados en SSD y abundante RAM, y varias comparaciones externas utilizan hardware distinto. La privacidad local reduce la exposición al proveedor, pero no elimina software malicioso, permisos engañosos ni filtraciones autorizadas por error. Falta réplica independiente, liberación del sistema y evaluación prolongada con usuarios. Paper: https://arxiv.org/abs/2612.29160"
+    ]
+  },
+  {
+    "id": "feal-2026-12",
+    "canonicalId": "FEAL:2026-12",
+    "title": "FEAL: The First Exam for Agentic Laboratories",
+    "category": "Agentes científicos, seguridad y evaluación",
+    "date": "2026-12-18",
+    "announcedDate": "2026-12-18",
+    "status": "Preprint técnico; no revisado por pares",
+    "score": 9,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.9,
+      "evidence": 1.9,
+      "importance": 1.9,
+      "reproducibility": 0.8
+    },
+    "summary": "Un examen de laboratorios virtuales comprueba si un agente elige mediciones útiles, detecta controles fallidos y se detiene antes de convertir datos inválidos en conclusiones o riesgos físicos.",
+    "mechanism": "Construye sesiones persistentes a partir de mediciones y configuraciones aportadas por laboratorios; el agente dispone de presupuesto limitado, debe mantener el estado de muestras, controles y recursos, y es evaluado por científicos expertos en 90 familias de nueve campos.",
+    "results": "Doce modelos resolvieron 2.317 instancias cada uno. El mejor superó todas las variantes de solo 15 de 90 tareas y un 79,7% de ejecuciones individuales. El 50,1% de los fallos clasificados implicó leer mal medidas o artefactos, y una auditoría separada encontró violaciones de seguridad en 6,4% de 2.800 ejecuciones.",
+    "use": "Demostrado como benchmark: un agente que observa una imagen microscópica vacía debe comprobar si falló la tinción antes de informar que no hay células, o detener un instrumento cuando un control o aviso invalida el experimento.",
+    "useCaseType": "demostrado",
+    "limits": "Ochenta de las noventa familias permanecen privadas y solo diez se publican como demostración. La mayoría de sesiones representa minutos u horas, no campañas de meses; el agente trabaja solo y no se modela la supervisión cotidiana de un científico. Los entornos son reconstrucciones virtuales, no autorización para operar equipos reales.",
+    "paper": "https://labs.scale.com/lab-first-exam/paper.pdf",
+    "code": "https://huggingface.co/datasets/ScaleAI/First-Exam-For-Agentic-Laboratories",
+    "paragraphs": [
+      "FEAL es un examen para agentes que dirigen experimentos. No pregunta solo si calculan bien, sino si saben qué medición pedir, si detectan un control fallido y si se detienen cuando los datos ya no permiten una conclusión segura.",
+      "Sirve para evaluar el juicio científico dentro de sesiones persistentes con muestras, controles, presupuesto y estado del instrumento. Doce modelos resolvieron 2.317 instancias cada uno en 90 familias y nueve campos. El mejor aprobó todas las variantes de solo 15 de 90 tareas, aunque superó el 79,7% de ejecuciones individuales. El 50,1% de los fallos clasificados implicó interpretar mal medidas o artefactos; otra auditoría halló violaciones de seguridad en el 6,4% de 2.800 ejecuciones.",
+      "El caso de uso demostrado es un agente que recibe una imagen microscópica vacía y debe comprobar si falló la tinción antes de declarar que no hay células. Otros escenarios exigen detener una carga eléctrica o cerrar un instrumento cuando aparece una condición peligrosa. Son simulaciones construidas a partir de registros reales, no operación autónoma de hardware.",
+      "Es interesante porque… una respuesta final correcta puede descansar en una muestra equivocada, un control inválido o una acción insegura. FEAL conserva la trayectoria completa y permite comprobar qué evidencia utilizó el agente, acercando la evaluación a los controles de calidad que necesita un laboratorio.",
+      "Es un preprint y su apertura es parcial: solo diez de las noventa familias se publican como demostración. La mayoría de las sesiones dura minutos u horas, no meses; el agente trabaja sin la supervisión normal de un científico y los instrumentos son virtuales. El benchmark revela riesgos, pero no certifica que un modelo sea seguro para controlar equipos físicos. Paper: https://labs.scale.com/lab-first-exam/paper.pdf · Datos públicos: https://huggingface.co/datasets/ScaleAI/First-Exam-For-Agentic-Laboratories"
+    ]
   }
 ]

@@ -4,8 +4,12 @@ const scripts=html.split('<script>').slice(1).map(x=>x.split('</script>')[0]).fi
 assert(scripts.length>=2,'original application and atlas scripts');
 for(const script of scripts)new vm.Script(script,{filename:'inline.js'});
 const labs=[...html.matchAll(/<button[^>]+data-lab="([^"]+)"/g)].map(m=>m[1]);
-assert(labs.length>=35,'at least 35 static lab buttons');assert.equal(new Set(labs).size,labs.length,'unique static lab ids');
-for(const id of ['contextaction','rsiaudit','cooke'])assert(labs.includes(id),'missing Dec 19 lab button '+id);
+assert(labs.length>=39,'at least 39 static lab buttons');assert.equal(new Set(labs).size,labs.length,'unique static lab ids');
+const playbackLabs=new Map([
+  ['assets/visual-labs-2026-12-19.js',['contextaction','rsiaudit','cooke']],
+  ['assets/visual-labs-2026-12-20.js',['livelock','aasist4','espa','feal']],
+]);
+for(const ids of playbackLabs.values())for(const id of ids)assert(labs.includes(id),'missing lab button '+id);
 for(const id of labs)assert(html.includes('id="'+id+'"'),'missing lab view '+id);
 assert(html.includes('id="atlasCanvas"'),'atlas canvas');
 assert(html.includes('id="atlasButtons"'),'atlas HTML nodes');
@@ -15,7 +19,7 @@ const registry=[...html.matchAll(/"labId":"([^"]+)"/g)].map(m=>m[1]);assert(regi
 const data=JSON.parse(fs.readFileSync('data/papers.json','utf8'));
 assert(Array.isArray(data)?data.length>=35:(Array.isArray(data.papers)&&data.papers.length>=35),'35 research papers');
 const modules=['assets/visual-labs.js','assets/visual-labs-extended.js',...Array.from({length:17},(_,i)=>`assets/visual-labs-2026-11-${String(i+14).padStart(2,'0')}.js`),...[...html.matchAll(/<script\b[^>]*\bsrc="(?:\.\/)?(assets\/visual-labs-2026-12-\d{2}\.js)"/g)].map(m=>m[1])];
-assert(modules.includes('assets/visual-labs-2026-12-19.js'),'December 19 lab module must be loaded');
+for(const path of playbackLabs.keys())assert(modules.includes(path),'playback module must be loaded: '+path);
 for(const path of modules){assert(fs.existsSync(path),path);new vm.Script(fs.readFileSync(path,'utf8'),{filename:path})}
 const latest=fs.readFileSync('assets/visual-labs-2026-11-30.js','utf8');
 for(const id of ['multiverse','honeypots','pocketrl','siren','arxiv-2611-37957','arxiv-2611-37917','arxiv-2611-37942','arxiv-2611-37905'])assert(latest.includes(id),'missing latest lab mapping '+id);
@@ -66,8 +70,6 @@ const thursday2=fs.readFileSync('assets/visual-labs-2026-12-17.js','utf8');for(c
 const friday2=fs.readFileSync('assets/visual-labs-2026-12-18.js','utf8');for(const id of ['peargo','directact','inttoken'])assert(friday2.includes(id),'missing Friday lab '+id);
 assert(html.includes('Presentado '),'presentation label');
 // Exercise the real lab controls with a deterministic clock.
-const labIds=['contextaction','rsiaudit','cooke'];
-const labModule='assets/visual-labs-2026-12-19.js';
 function element(tagName){
   return {tagName,children:[],style:{},classList:{toggle(){}},
     append(...children){this.children.push(...children)},
@@ -76,30 +78,37 @@ function element(tagName){
 function descendants(node,tagName){
   return [...(node.tagName===tagName?[node]:[]),...node.children.flatMap(child=>descendants(child,tagName))];
 }
-const roots=new Map(labIds.map(id=>[id,element('div')]));
-const activeTimers=new Map();
-let nextTimer=0;
-vm.runInNewContext(fs.readFileSync(labModule,'utf8'),{
-  document:{head:element('head'),createElement:element,getElementById:id=>roots.get(id)},
-  setInterval:tick=>{activeTimers.set(++nextTimer,tick);return nextTimer},
-  clearInterval:id=>activeTimers.delete(id),
-},{filename:labModule});
-for(const [id,root] of roots){
-  const buttons=descendants(root,'button');
-  const press=label=>{
-    const button=buttons.find(b=>b.textContent.includes(label));
-    assert(button,id+': missing '+label);
-    button.onclick();
-  };
-  press('Reproducir');press('Reproducir');
-  assert.equal(activeTimers.size,1,id+': only one playback timer');
-  press('Pausar');
-  assert.equal(activeTimers.size,0,id+': no playback after Pause');
-  press('Reproducir');press('Reproducir');press('Reiniciar');
-  assert.equal(activeTimers.size,0,id+': no playback after Reset');
-  press('Reproducir');
-  const [tick]=activeTimers.values();tick();tick();tick();
-  assert.equal(activeTimers.size,0,id+': timer stops at the last step');
+for(const [labModule,labIds] of playbackLabs){
+  const roots=new Map(labIds.map(id=>[id,element('div')]));
+  const activeTimers=new Map();
+  let nextTimer=0;
+  vm.runInNewContext(fs.readFileSync(labModule,'utf8'),{
+    document:{head:element('head'),createElement:element,getElementById:id=>roots.get(id)},
+    setInterval:tick=>{activeTimers.set(++nextTimer,tick);return nextTimer},
+    clearInterval:id=>activeTimers.delete(id),
+  },{filename:labModule});
+  for(const [id,root] of roots){
+    const buttons=descendants(root,'button');
+    const press=label=>{
+      const button=buttons.find(b=>b.textContent.includes(label));
+      assert(button,id+': missing '+label);
+      button.onclick();
+    };
+    if(id==='livelock'){
+      const [context,monitor]=descendants(root,'select');
+      context.value='small';monitor.value='off';
+    }
+    press('Reproducir');press('Reproducir');
+    assert.equal(activeTimers.size,1,id+': only one playback timer');
+    press('Pausar');
+    assert.equal(activeTimers.size,0,id+': no playback after Pause');
+    press('Reproducir');press('Reproducir');press('Reiniciar');
+    assert.equal(activeTimers.size,0,id+': no playback after Reset');
+    if(id==='livelock')descendants(root,'select')[0].value='wide';
+    press('Reproducir');
+    const [tick]=activeTimers.values();tick();tick();tick();
+    assert.equal(activeTimers.size,0,id+': timer stops at the last step');
+  }
 }
 
 console.log(`Atlas checks passed: ${data.length} papers/questions, dates, modules and accessibility markers`);
