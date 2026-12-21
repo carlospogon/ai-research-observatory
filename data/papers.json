@@ -4257,5 +4257,128 @@
       "Es interesante porque… una respuesta final correcta puede descansar en una muestra equivocada, un control inválido o una acción insegura. FEAL conserva la trayectoria completa y permite comprobar qué evidencia utilizó el agente, acercando la evaluación a los controles de calidad que necesita un laboratorio.",
       "Es un preprint y su apertura es parcial: solo diez de las noventa familias se publican como demostración. La mayoría de las sesiones dura minutos u horas, no meses; el agente trabaja sin la supervisión normal de un científico y los instrumentos son virtuales. El benchmark revela riesgos, pero no certifica que un modelo sea seguro para controlar equipos físicos. Paper: https://labs.scale.com/lab-first-exam/paper.pdf · Datos públicos: https://huggingface.co/datasets/ScaleAI/First-Exam-For-Agentic-Laboratories"
     ]
+  },
+  {
+    "id": "arxiv-2612-27067",
+    "canonicalId": "arXiv:2612.27067",
+    "title": "MolmoWeb2: Advancing Open Visual Web Agents with Reinforcement Learning",
+    "category": "Agentes",
+    "date": "2026-12-16",
+    "status": "Preprint",
+    "score": 8.8,
+    "breakdown": {
+      "novelty": 2.5,
+      "solidity": 1.7,
+      "evidence": 1.7,
+      "importance": 1.9,
+      "reproducibility": 1
+    },
+    "summary": "Una familia de agentes visuales web completamente abierta, con datos, modelos y código para entrenamiento supervisado y por refuerzo.",
+    "mechanism": "Dos etapas de ajuste supervisado seguidas de aprendizaje por refuerzo asíncrono en sitios web activos, usando un juez LLM por trayectoria.",
+    "results": "Según los autores, el modelo de 27B alcanza 75,3% en Online-Mind2Web y resuelve perfectamente 46,0% de Odysseys; el RL reduce los bucles repetitivos hasta 3,7 veces.",
+    "use": "Automatizar flujos web como localizar productos, comparar información y completar formularios bajo supervisión humana.",
+    "useCaseType": "demostrado en benchmarks; despliegue cotidiano hipotético",
+    "limits": "Preprint; los benchmarks y jueces LLM pueden introducir sesgo; operar webs reales añade riesgos de privacidad, compras o acciones irreversibles.",
+    "paper": "https://arxiv.org/abs/2612.27067",
+    "code": "https://github.com/allenai/molmoweb",
+    "paragraphs": [
+      "MolmoWeb2 es una familia de agentes visuales que maneja páginas web observando capturas de pantalla y emitiendo acciones como pulsar, escribir o desplazarse. Intenta resolver dos carencias frecuentes: que los agentes más potentes sean cerrados y que muchas alternativas abiertas publiquen solo los pesos, sin datos ni receta completa de entrenamiento.",
+      "Sirve para estudiar y adaptar agentes web sin depender de una API opaca. La receta combina aprendizaje supervisado —imitar trayectorias correctas— con aprendizaje por refuerzo, donde el agente practica en sitios activos y recibe una señal sobre el resultado. Según los autores, el modelo de 27.000 millones de parámetros alcanza un 75,3% en Online-Mind2Web y completa perfectamente el 46,0% de Odysseys. El refuerzo reduce los bucles repetitivos hasta 3,7 veces y eleva del 64,7% al 84,2% la frecuencia con que el agente termina con una respuesta en DeepShop.",
+      "El caso de uso demostrado son tareas de benchmark que obligan a navegar, corregir errores y coordinar varios pasos. Un ejemplo plausible sería buscar tres productos en comercios distintos, verificar restricciones y preparar una comparación, dejando cualquier compra para confirmación humana. La autonomía fiable en cuentas personales y operaciones económicas aún no está demostrada.",
+      "Es interesante porque… abre no solo el modelo final, sino también datos, puntos de control intermedios, entrenamiento supervisado, refuerzo, evaluación y una extensión de navegador. Esto permite investigar qué parte de la receta produce la mejora y muestra que practicar en entornos interactivos puede enseñar recuperación y retroceso, no únicamente imitación de clics.",
+      "Es un preprint y sus porcentajes dependen de benchmarks, sitios y jueces automáticos que pueden contener sesgos o ser explotados por el agente. La comparación con sistemas cerrados tampoco iguala siempre infraestructura y condiciones. Antes de usarlo con datos reales hacen falta permisos limitados, registro de acciones, confirmación para pasos irreversibles y evaluaciones independientes de privacidad y seguridad."
+    ]
+  },
+  {
+    "id": "arxiv-2612-31063",
+    "canonicalId": "arXiv:2612.31063",
+    "title": "DARTCache: Dual-Stage Temporal Reuse Planning for Efficient Inversion-Based Editing",
+    "category": "Eficiencia",
+    "date": "2026-12-18",
+    "status": "Aceptado en ICLR 2027 (según autores)",
+    "score": 8.3,
+    "breakdown": {
+      "novelty": 2.2,
+      "solidity": 1.8,
+      "evidence": 1.6,
+      "importance": 1.7,
+      "reproducibility": 1
+    },
+    "summary": "Planifica dónde recalcular y dónde reutilizar predicciones durante las dos fases de la edición generativa de imágenes.",
+    "mechanism": "Mide en un pequeño conjunto de calibración cuánto cambia la predicción a lo largo del tiempo y distribuye un presupuesto conjunto entre inversión y denoising.",
+    "results": "Los autores informan aceleraciones extremo a extremo de 2,80× y 2,67× en RF-Inversion y OT-RF, con LPIPS 0,107 y 0,137 frente a la salida sin caché.",
+    "use": "Acelerar ediciones guiadas de fotografías sin volver a entrenar el modelo generativo.",
+    "useCaseType": "demostrado en pipelines evaluados",
+    "limits": "La similitud perceptual no garantiza que se conserve cada detalle semántico; requiere calibración y se ha probado en familias concretas de editores.",
+    "paper": "https://arxiv.org/abs/2612.31063",
+    "code": "https://github.com/yiming-l21/DARTCache",
+    "paragraphs": [
+      "DARTCache es un método para acelerar la edición generativa de imágenes basada en inversión. En estos sistemas primero se reconstruye cómo habría generado el modelo la imagen original y después se vuelve a recorrer el proceso para editarla; ambas fases repiten muchas evaluaciones costosas de la red.",
+      "Sirve para decidir conjuntamente cuándo recalcular una predicción y cuándo reutilizar la anterior. DARTCache mide, sobre un pequeño conjunto de calibración, cuánto varían las predicciones en cada tramo y asigna el presupuesto entre inversión y eliminación de ruido. Los autores informan aceleraciones completas de 2,80 veces en RF-Inversion y 2,67 veces en OT-RF, con distancias perceptuales LPIPS de 0,107 y 0,137 respecto a la ejecución completa; LPIPS estima cuánto difieren dos imágenes según características visuales aprendidas.",
+      "El caso de uso demostrado es editar fotografías con pipelines basados en FLUX, MasaCtrl o EDICT consumiendo menos evaluaciones del modelo. Por ejemplo, un diseñador podría cambiar el color de un objeto sin recalcular por igual todos los pasos de inversión y generación. El ahorro exacto en una aplicación comercial dependerá de su GPU, resolución y tipo de edición.",
+      "Es interesante porque… no supone que todos los instantes del proceso tengan la misma importancia. Los tramos donde la predicción cambia rápidamente reciben más actualizaciones y los estables reutilizan resultados, mientras una única regla reparte el cómputo entre las dos fases. Además, no exige volver a entrenar el generador y el código está disponible.",
+      "El artículo está aceptado en ICLR 2027 según los autores, pero las cifras proceden de su propia evaluación. Una distancia perceptual baja no garantiza que se preserve cada atributo semántico ni que todas las ediciones sean igualmente fieles. El método necesita una calibración previa y todavía debe probarse de forma independiente en más modelos, resoluciones, estilos y hardware."
+    ]
+  },
+  {
+    "id": "arxiv-2612-30952",
+    "canonicalId": "arXiv:2612.30952",
+    "title": "UREA: Read Like a Chemist, Commit Like a Compiler",
+    "category": "Multimodalidad",
+    "date": "2026-12-18",
+    "status": "Preprint",
+    "score": 7.3,
+    "breakdown": {
+      "novelty": 2.4,
+      "solidity": 1.4,
+      "evidence": 1.3,
+      "importance": 1.6,
+      "reproducibility": 0.6
+    },
+    "summary": "Un agente multimodal extrae reacciones químicas de papers completos y somete sus registros a compilación y comprobaciones deterministas.",
+    "mechanism": "Cruza texto, tablas y esquemas, mantiene un libro compartido de compuestos y reconcilia el número previsto de experimentos antes de aceptar la extracción.",
+    "results": "Tras corregir las referencias del benchmark, los autores informan F1 estructural de 89,73 en 19 artículos; modelos alternativos alcanzan alrededor de 83–84.",
+    "use": "Crear bases de datos revisables de reacciones a partir de literatura química.",
+    "useCaseType": "demostrado en un corpus pequeño; uso editorial amplio hipotético",
+    "limits": "Solo 19 artículos de síntesis orgánica principal, hasta cuatro horas por documento, referencias auditadas por los propios autores y código aún prometido, no publicado.",
+    "paper": "https://arxiv.org/abs/2612.30952",
+    "paragraphs": [
+      "UREA es un agente multimodal para extraer reacciones químicas de artículos completos. El problema es que una síntesis puede estar repartida entre dibujos, tablas, pies de figura y procedimientos, y una lectura automática válida en apariencia puede omitir experimentos o confundir compuestos que comparten etiquetas.",
+      "Sirve para convertir esa información dispersa en registros verificables. El agente inspecciona el documento, mantiene un libro común de compuestos y escribe bloques que un compilador químico transforma y revisa de manera determinista. También cuenta de antemano los experimentos esperados para detectar truncamientos silenciosos. Tras auditar y corregir las referencias del benchmark, los autores obtienen un F1 estructural de 89,73 —una medida que equilibra precisión y cobertura— en 19 artículos; configuraciones con otros modelos quedan aproximadamente entre 83 y 84.",
+      "El caso de uso demostrado es reconstruir conjuntos estructurados de reacciones a partir del texto principal de papers de síntesis orgánica. Un uso plausible sería que un equipo de descubrimiento de materiales prepare una base de datos trazable y haga que un químico revise cada registro junto a su evidencia original, en lugar de copiar manualmente centenares de esquemas.",
+      "Es interesante porque… separa la interpretación flexible del modelo de la aceptación final del dato. Un cambio en la definición compartida de un compuesto se propaga a todos los registros dependientes, y las comprobaciones de estructura, recuento y evidencia pueden descubrir errores que un JSON sintácticamente correcto ocultaría.",
+      "Es un preprint con una evaluación pequeña: 19 artículos, centrados en síntesis orgánica y sin información suplementaria completa. Cada ejecución puede disponer de hasta cuatro horas, el mayor resultado usa un modelo cerrado y las referencias fueron corregidas por el mismo equipo. El artículo promete liberar código, anotaciones y scripts, pero el repositorio todavía no está enlazado; por eso la reproducibilidad real sigue incompleta."
+    ]
+  },
+  {
+    "id": "arxiv-2612-28817",
+    "canonicalId": "arXiv:2612.28817",
+    "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+    "category": "Robótica",
+    "date": "2026-12-17",
+    "status": "Preprint",
+    "score": 8.4,
+    "breakdown": {
+      "novelty": 2.4,
+      "solidity": 1.7,
+      "evidence": 1.6,
+      "importance": 1.7,
+      "reproducibility": 1
+    },
+    "summary": "Un benchmark físico simulado mide si los agentes convierten objetivos abstractos en exploración, planificación y control de robots.",
+    "mechanism": "Empareja instrucciones explícitas y abstractas con el mismo estado inicial en 12 escenas, y separa una pista cognitiva de alto nivel de otra con control nativo.",
+    "results": "El mejor agente resuelve 44 de 96 variantes (45,8%) frente al 88,1% humano; las emergencias solo se resuelven en 4 de 240 intentos.",
+    "use": "Evaluar si un agente puede ordenar una sala, operar una cadena de frío o reaccionar a una emergencia a partir de cámaras.",
+    "useCaseType": "demostrado en simulación",
+    "limits": "No demuestra transferencia a robots físicos; parte del conjunto oficial es privado y la pista nativa aún carece de evaluación autónoma completa.",
+    "paper": "https://arxiv.org/abs/2612.28817",
+    "code": "https://github.com/Tulirous/ARC-AGI-3D",
+    "paragraphs": [
+      "ARC-AGI-3D es un benchmark que pregunta si un agente puede transformar una meta abstracta, como «ordena la zona de lectura», en una secuencia de observaciones y acciones dentro de un entorno 3D. Busca medir razonamiento corporizado: entender una tarea mientras se explora y actúa, no solo responder correctamente en texto.",
+      "Sirve para separar la comprensión de la instrucción del control físico. Incluye 48 tareas en 12 escenas y empareja cada tarea con una orden explícita y otra abstracta, formando 96 variantes. En la pista de alto nivel, el mejor agente resuelve 44 de 96, un 45,8%, frente al 88,1% de 20 participantes humanos. Las situaciones de emergencia son especialmente débiles: solo 4 resoluciones en 240 intentos. La pista nativa expone articulaciones, pinzas y sensores de cinco robots simulados.",
+      "El caso de uso demostrado ocurre en simulación: ordenar una biblioteca, manipular objetos en una cocina o reaccionar ante una incidencia de cadena de frío con un presupuesto limitado de acciones. Un uso real plausible sería comparar políticas antes de permitir que un robot de servicio opere en un almacén, aunque el benchmark no demuestra que esas políticas funcionen en hardware.",
+      "Es interesante porque… mantiene iguales el estado inicial y el criterio de éxito al cambiar únicamente cuánto explica la instrucción. Así puede observarse si el agente descubre reglas y objetivos por exploración. También distingue la capa de decisión de alto nivel del control motor nativo y publica un kit local con escenas, robots, SDK y pruebas.",
+      "Es un preprint y todo sucede en simulación. El conjunto local ofrece 48 episodios, mientras la evaluación oficial completa conserva otros casos; además, la solvencia de la pista nativa se verifica mediante reproducción con estado privilegiado, no con agentes autónomos completos. Faltan estudios de transferencia al mundo real, sensibilidad a la física simulada y replicaciones externas."
+    ]
   }
 ]
