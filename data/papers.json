@@ -4380,5 +4380,99 @@
       "Es interesante porque… mantiene iguales el estado inicial y el criterio de éxito al cambiar únicamente cuánto explica la instrucción. Así puede observarse si el agente descubre reglas y objetivos por exploración. También distingue la capa de decisión de alto nivel del control motor nativo y publica un kit local con escenas, robots, SDK y pruebas.",
       "Es un preprint y todo sucede en simulación. El conjunto local ofrece 48 episodios, mientras la evaluación oficial completa conserva otros casos; además, la solvencia de la pista nativa se verifica mediante reproducción con estado privilegiado, no con agentes autónomos completos. Faltan estudios de transferencia al mundo real, sensibilidad a la física simulada y replicaciones externas."
     ]
+  },
+  {
+    "id": "arxiv-2612-28863",
+    "canonicalId": "arXiv:2612.28863",
+    "title": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
+    "category": "Evaluación de agentes",
+    "date": "2026-12-17",
+    "announcedDate": "2026-12-21",
+    "status": "Preprint, sin revisión por pares",
+    "score": 9.2,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.8,
+      "reproducibility": 1
+    },
+    "summary": "Mide si los agentes de software se adaptan cuando una propiedad del sistema operativo cambia, en vez de resolver únicamente contenedores uniformes.",
+    "mechanism": "Empareja 93 tareas de scripting, sistemas y datos en dos entornos Linux: uno base y otro con un único cambio controlado. Mantiene iguales la instrucción y el espacio de trabajo, y verifica el resultado fuera del entorno del agente.",
+    "results": "Según los autores, nueve modelos alcanzan un 99,0% de competencia en el entorno base, pero solo un 48,3% de acierto al primer intento en el entorno modificado y un 33,6% de fiabilidad en tres ejecuciones. Un aviso genérico para inspeccionar el sistema mejora hasta 29,5 puntos, a costa de un 62%–149% más tokens y con pérdidas de hasta 11,7 puntos en cambios visibles.",
+    "use": "Demostrado en el benchmark: comprobar si un agente que edita scripts detecta, por ejemplo, que una utilidad o una ruta disponible en el contenedor habitual ha cambiado antes de generar una solución.",
+    "useCaseType": "Demostrado en benchmark",
+    "limits": "Preprint de un solo equipo y tareas Linux pequeñas y controladas; los resultados no prueban fiabilidad en repositorios empresariales completos. Las comparaciones mezclan modelos comerciales y abiertos y el consejo de inspección añade un coste elevado. El benchmark, datos y runner son públicos, pero todavía faltan réplicas independientes.",
+    "paper": "https://arxiv.org/abs/2612.28863",
+    "code": "https://github.com/TraceLite-AI/TwinEnv-Bench",
+    "paragraphs": [
+      "TwinEnv-Bench intenta responder una pregunta sencilla: ¿un agente de software sabe adaptarse al ordenador real que encuentra o solo funciona bien dentro del contenedor uniforme donde fue entrenado y probado? Para medirlo, presenta la misma tarea en dos entornos Linux casi idénticos y cambia una sola condición, como una herramienta, una ruta o una restricción del sistema.",
+      "El benchmark reúne 93 tareas de scripting, administración y datos, con verificadores aislados del agente. Según los autores, nueve modelos muestran un 99,0% de competencia en el entorno base, pero caen al 48,3% de acierto al primer intento cuando cambia una condición y al 33,6% de fiabilidad al exigir tres ejecuciones correctas. Pedir al agente que inspeccione primero el sistema recupera hasta 29,5 puntos, aunque consume entre un 62% y un 149% más tokens y puede empeorar 11,7 puntos en cambios que ya eran visibles.",
+      "El caso de uso demostrado es una batería de tareas Linux emparejadas. Un ejemplo fácil de imaginar sería pedir a un agente que adapte un script de despliegue: en el entorno habitual funciona, pero en el servidor objetivo una utilidad no existe o una ruta es distinta. TwinEnv-Bench comprueba si el agente investiga esa diferencia y escribe una solución que respeta el nuevo límite.",
+      "Es interesante porque… revela una debilidad que los benchmarks uniformes pueden ocultar: resolver una tarea conocida no equivale a reconocer las condiciones del host y modificar el plan. El diseño contrafactual —cambiar una sola variable— ayuda a atribuir el fallo a la adaptación ambiental, y el conjunto público permite auditar tareas, trazas y verificadores.",
+      "Sigue siendo un preprint y las tareas son pequeñas, controladas y centradas en Linux; no demuestra que la misma caída ocurra en repositorios grandes, infraestructuras corporativas o incidentes abiertos. El aviso «inspecciona primero» es una mitigación costosa y frágil, no una solución aprendida. Aunque hay código, datos y runner públicos, faltan réplicas independientes y análisis de contaminación de entrenamiento."
+    ]
+  },
+  {
+    "id": "arxiv-2612-31275",
+    "canonicalId": "arXiv:2612.31275",
+    "title": "QuotaAccept: Exact and Optimal Sequential Verification for Multi-Candidate Speculative Decoding",
+    "category": "Eficiencia de inferencia",
+    "date": "2026-12-18",
+    "announcedDate": "2026-12-21",
+    "status": "Preprint, sin revisión por pares",
+    "score": 7.8,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.9,
+      "evidence": 1.6,
+      "importance": 1.6,
+      "reproducibility": 0.3
+    },
+    "summary": "Decide cómo aceptar borradores de varios candidatos sin alterar la distribución de salida del modelo grande y con un cálculo más sencillo que la optimización conjunta.",
+    "mechanism": "En decodificación especulativa, un modelo pequeño propone tokens y el modelo objetivo los verifica. QuotaAccept trata la probabilidad que el modelo objetivo asigna a cada token como una cuota compartida entre comprobaciones secuenciales y reserva parte para candidatos posteriores mediante búsqueda de raíces unidimensional.",
+    "results": "Los autores demuestran optimalidad dentro de la clase de verificadores secuenciales exactos estudiada. En SpecBench y tres pares de modelos, informan de un 6,2%–13,8% más tokens borrador aceptados por ronda que SpecInfer. El resumen no establece por sí solo una mejora equivalente de latencia extremo a extremo.",
+    "use": "Hipotético: un servicio de generación podría evaluar varios borradores baratos por paso y reducir llamadas secuenciales al modelo principal, siempre que la implementación mantenga la distribución y el hardware convierta la mayor aceptación en menor latencia.",
+    "useCaseType": "Hipotético",
+    "limits": "La garantía de optimalidad se limita al problema y a la clase de verificadores formulados. La evidencia principal cubre tres pares de modelos y aceptación por ronda, no una mejora universal de coste o latencia. El paper declara código, pero el enlace oficial devolvía 404 durante esta revisión; por ello la reproducibilidad práctica queda sin confirmar.",
+    "paper": "https://arxiv.org/abs/2612.31275",
+    "paragraphs": [
+      "QuotaAccept aborda un cuello de botella de los modelos de lenguaje: generar un token cada vez obliga a esperar repetidamente al modelo grande. La decodificación especulativa deja que un modelo pequeño proponga varios borradores y pide al modelo principal que los compruebe; el reto es aceptar más borradores sin cambiar las probabilidades de la respuesta final.",
+      "El método interpreta la probabilidad de cada token del modelo principal como una cuota que debe repartirse entre candidatos revisados uno tras otro. En vez de resolver una optimización multidimensional en cada paso, calcula cuánto reservar para candidatos posteriores mediante una búsqueda unidimensional. Los autores prueban optimalidad dentro de esa clase de verificadores exactos y, en SpecBench con tres pares de modelos, informan de un 6,2% a un 13,8% más tokens borrador aceptados por ronda que SpecInfer.",
+      "Un caso de uso plausible, todavía no demostrado como servicio de producción, sería un asistente que genera respuestas largas con varios borradores baratos en paralelo. Si el sistema acepta más tramos sin consultar secuencialmente al modelo grande, podría reducir el tiempo de respuesta; pero esa mejora depende del hardware, la implementación y el coste añadido de producir varios candidatos.",
+      "Es interesante porque… combina una garantía matemática con un objetivo práctico: preservar exactamente la distribución del modelo objetivo mientras se aprovechan mejor los borradores. Además, sustituye una optimización potencialmente costosa por un cálculo unidimensional, lo que ataca tanto la calidad estadística como la sobrecarga del verificador.",
+      "La cautela es doble. La optimalidad solo vale para el problema y la familia de decisiones secuenciales definidos por los autores, y aceptar más tokens por ronda no equivale automáticamente a reducir latencia o energía extremo a extremo. La evaluación principal usa tres pares de modelos. El artículo anuncia código, pero el enlace oficial devolvía 404 durante esta revisión; faltan una implementación accesible, perfiles de hardware y reproducción independiente."
+    ]
+  },
+  {
+    "id": "arxiv-2612-30793",
+    "canonicalId": "arXiv:2612.30793",
+    "title": "Obligo: Serving Hybrid LLM Agents via Recovery Obligations",
+    "category": "Sistemas para agentes",
+    "date": "2026-12-18",
+    "announcedDate": "2026-12-21",
+    "status": "Preprint, sin revisión por pares",
+    "score": 7.7,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.7,
+      "evidence": 1.7,
+      "importance": 1.7,
+      "reproducibility": 0.2
+    },
+    "summary": "Gestiona la memoria de sesiones de agentes según lo que costará reconstruir su contexto cuando vuelvan de usar una herramienta, no solo según la memoria ocupada ahora.",
+    "mechanism": "Mantiene un registro de las páginas necesarias para restaurar el prefijo conservado de cada sesión, incluso si fueron expulsadas de caché. Prioriza regresos con mucha reutilización y captura un punto de control antes de la zona donde el siguiente mensaje probablemente diverja.",
+    "results": "Según los autores, sobre Qwen3.5 y Nemotron-H con pausas de herramientas mejora el rendimiento útil máximo medio un 14%–31% frente a FlashStates. Bajo cambios de carga eleva el cumplimiento del objetivo por sesión entre 11,8 y 29,3 puntos; en tareas Retail de τ²-Bench, la captura anticipada reduce un 60% la pérdida de recuperación y un 15% el tiempo frente a guardar solo la cola.",
+    "use": "Demostrado en cargas experimentales: servir muchas sesiones de agentes que alternan entre generar texto y esperar a una herramienta. Un uso plausible sería un asistente de compras que consulta inventario y retoma la conversación sin reconstruir todo el contexto.",
+    "useCaseType": "Demostrado en cargas experimentales",
+    "limits": "Preprint de sistemas con resultados dependientes del backend, la carga y los objetivos de servicio elegidos. Las tareas Retail no equivalen a tráfico de producción diverso. No se confirmó un repositorio público de código durante la revisión, lo que impide verificar implementación, configuración y costes de infraestructura.",
+    "paper": "https://arxiv.org/abs/2612.30793",
+    "paragraphs": [
+      "Obligo estudia un problema de infraestructura que aparece cuando muchos agentes conversacionales usan herramientas. Mientras una sesión espera una consulta externa, parte de su memoria puede salir de la caché; cuando vuelve, el servidor necesita reconstruir el contexto correcto. Mirar únicamente la memoria ocupada en ese instante puede ocultar ese coste futuro.",
+      "La propuesta contabiliza una «obligación de recuperación»: cuántas páginas de memoria harán falta para restaurar el prefijo útil de cada sesión. Conserva ese compromiso incluso después de una expulsión, prioriza sesiones que regresan con mucho contexto reutilizable y guarda un punto de control antes de la zona donde el diálogo probablemente cambie. Según los autores, mejora el rendimiento útil máximo medio un 14%–31% frente a FlashStates y eleva entre 11,8 y 29,3 puntos el cumplimiento del objetivo por sesión bajo cambios de carga.",
+      "El caso de uso demostrado son cargas experimentales con Qwen3.5 y Nemotron-H, pausas de herramientas y tareas Retail de τ²-Bench. Un ejemplo plausible sería un asistente de compras que consulta inventario durante varios segundos y luego retoma la conversación: el servidor debe reservar capacidad no solo para lo que ocupa ahora, sino para recuperar el contexto cuando la herramienta responda.",
+      "Es interesante porque… cambia la unidad de decisión del presente al coste de volver. Esa idea evita admitir demasiadas sesiones cuando la caché parece libre durante las esperas y, a la vez, permite descartar sufijos que ya no servirán después de una edición del contexto. En τ²-Bench Retail, los autores atribuyen a la captura anticipada una reducción del 60% en pérdida de recuperación y del 15% en tiempo frente a guardar solo la cola.",
+      "La evidencia sigue siendo específica de un sistema: depende de modelos híbridos, políticas de admisión, cargas y objetivos de servicio concretos. τ²-Bench no sustituye tráfico real diverso y las mejoras no garantizan el mismo resultado en otra infraestructura. No se confirmó un repositorio público de código durante esta revisión, por lo que faltan reproducción independiente, costes completos y pruebas con fallos de herramientas más variados."
+    ]
   }
 ]
