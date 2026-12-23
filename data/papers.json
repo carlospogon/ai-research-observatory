@@ -4474,5 +4474,100 @@
       "Es interesante porque… cambia la unidad de decisión del presente al coste de volver. Esa idea evita admitir demasiadas sesiones cuando la caché parece libre durante las esperas y, a la vez, permite descartar sufijos que ya no servirán después de una edición del contexto. En τ²-Bench Retail, los autores atribuyen a la captura anticipada una reducción del 60% en pérdida de recuperación y del 15% en tiempo frente a guardar solo la cola.",
       "La evidencia sigue siendo específica de un sistema: depende de modelos híbridos, políticas de admisión, cargas y objetivos de servicio concretos. τ²-Bench no sustituye tráfico real diverso y las mejoras no garantizan el mismo resultado en otra infraestructura. No se confirmó un repositorio público de código durante esta revisión, por lo que faltan reproducción independiente, costes completos y pruebas con fallos de herramientas más variados."
     ]
+  },
+  {
+    "id": "arxiv-2612-34628",
+    "canonicalId": "arXiv:2612.34628",
+    "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+    "category": "Sistemas multiagente",
+    "date": "2026-12-21",
+    "announcedDate": "2026-12-22",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.4,
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.7,
+      "evidence": 1.6,
+      "importance": 2,
+      "reproducibility": 0.3
+    },
+    "summary": "Permite que cada agente cree, pause o retire compañeros y mantenga el contexto compartido, en lugar de depender de una jerarquía o tamaño de equipo fijados de antemano.",
+    "mechanism": "Todos los miembros tienen autoridad para reorganizar el equipo y editar una memoria común con tareas, interfaces y resultados. El número de agentes y el reparto de trabajo cambian durante la ejecución según las necesidades observadas.",
+    "results": "Según los autores, en las cinco tareas más difíciles de ProgramBench alcanza un 71,4% de pruebas ocultas dentro del presupuesto, frente al 64,1% de un equipo fijo de 32 agentes, con un coste un 43% menor. También informa de 11,6% de resolución en SWE-sweep y 68,45% en Terminal-Bench 4.1. En un experimento de tres horas, hasta 147 agentes construyeron un solver SMT evaluado localmente por encima de cinco ganadores de pistas de SMT-COMP 2026.",
+    "use": "Demostrado en benchmarks de software: un equipo puede incorporar especialistas para compilación, pruebas o integración, pausar funciones que ya no aportan y limpiar instrucciones obsoletas de la memoria compartida. Su uso en equipos empresariales reales sigue siendo hipotético.",
+    "useCaseType": "Demostrado en benchmarks",
+    "limits": "Preprint de un solo equipo, basado en una familia de modelos OpenAI y con solo cinco tareas en el análisis principal de ProgramBench. Parte de las comparaciones de SWE-sweep procede de resultados publicados previamente y la comparación con SMT-COMP usa una evaluación local con condiciones propias. El código anunciado no estaba accesible durante esta revisión.",
+    "paper": "https://arxiv.org/abs/2612.34628",
+    "paragraphs": [
+      "Este trabajo propone equipos de agentes que no necesitan un jefe fijo. Cada agente puede crear nuevos compañeros, pausarlos, reactivarlos o retirarlos, y también actualizar la memoria que todos comparten. El problema que intenta resolver es que, en tareas largas, una estructura decidida antes de empezar puede quedarse pequeña, sobredimensionada o cargada de información obsoleta.",
+      "La organización cambia durante el trabajo: los miembros reclaman subtareas, acuerdan interfaces, comparten resultados y eliminan instrucciones caducadas. Según los autores, en las cinco tareas más difíciles de ProgramBench el sistema alcanzó un 71,4% de pruebas ocultas dentro del presupuesto, frente al 64,1% de un equipo fijo de 32 agentes, con un coste un 43% menor. También informa de un 11,6% de resolución en SWE-sweep y un 68,45% en Terminal-Bench 4.1.",
+      "El caso de uso demostrado son benchmarks de ingeniería de software. Por ejemplo, al reconstruir una aplicación, el equipo puede incorporar agentes especializados en compilación, pruebas e integración, pausar a quienes ya terminaron y evitar que nuevos miembros sigan tareas retiradas. Aplicarlo a un proyecto empresarial con personas, permisos y requisitos cambiantes continúa siendo hipotético.",
+      "Es interesante porque… desplaza la inteligencia colectiva desde «sumar más agentes» hacia «reorganizarse mejor». El resultado sugiere que el tamaño del equipo no debe ser constante y que limpiar la memoria común puede ser tan importante como aumentar el presupuesto de inferencia.",
+      "La evidencia todavía exige cautela: es un preprint, el análisis principal de ProgramBench cubre solo cinco tareas difíciles y todos los experimentos dependen de una familia de modelos del mismo proveedor. Algunas comparaciones de SWE-sweep reutilizan resultados anteriores y el solver SMT se evaluó localmente bajo condiciones específicas, por lo que no equivale a ganar oficialmente SMT-COMP. El repositorio anunciado no estaba accesible durante esta revisión; faltan código público y réplica independiente."
+    ]
+  },
+  {
+    "id": "arxiv-2612-35234",
+    "canonicalId": "arXiv:2612.35234",
+    "title": "Keep Moving, Robot",
+    "category": "Robótica y eficiencia",
+    "date": "2026-12-21",
+    "announcedDate": "2026-12-22",
+    "status": "Preprint, sin revisión por pares",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 1
+    },
+    "summary": "Convierte el ciclo de control de un agente robótico en un proceso asíncrono: el brazo continúa moviéndose mientras el modelo prepara y corrige la siguiente orden.",
+    "mechanism": "AsyncRUA predice la próxima orden durante la ejecución de la actual, la corrige cuando llega una observación reciente y mezcla objetivos compatibles para evitar paradas bruscas. Reutiliza la predicción como borrador para acelerar la corrección.",
+    "results": "Los autores comparan 20.030 pares de ensayos con el mismo estado inicial y un modelo SPAR-9B sobre una H100. Informan de 1,45× de aceleración en LIBERO, 1,36× en LIBERO-Plus y 1,28× en LIBERO-PRO; los éxitos fueron 99,30%, 90,50% y 79,40%, frente a 99,45%, 90,15% y 77,85% del control síncrono.",
+    "use": "Demostrado en simulación: un brazo puede empezar el siguiente tramo mientras el modelo revisa la cámara, corrigiendo la trayectoria si la predicción no coincide con la nueva observación. El uso en un robot físico continuo sigue siendo hipotético.",
+    "useCaseType": "Demostrado en simulación",
+    "limits": "Los 20.030 ensayos son simulados y usan un único modelo principal, decodificación codiciosa y GPU H100. El método necesita un modelo rápido; un razonamiento largo puede consumir toda la ganancia. Falta validación física prolongada, análisis de seguridad ante predicciones erróneas y comparación energética integral.",
+    "paper": "https://arxiv.org/abs/2612.35234",
+    "code": "https://github.com/SuhZhang/AsyncRUA",
+    "paragraphs": [
+      "Keep Moving, Robot presenta AsyncRUA, una forma de evitar que un brazo robótico se detenga cada vez que su modelo visión-lenguaje calcula la siguiente orden. En un ciclo tradicional, el robot mueve, observa y espera; aquí intenta preparar el movimiento futuro mientras todavía ejecuta el actual.",
+      "El sistema predice la próxima orden, la contrasta con una observación reciente y la corrige si es necesario. También mezcla objetivos próximos para suavizar la transición. En 20.030 pares de ensayos con el mismo estado inicial, los autores informan de aceleraciones de 1,45× en LIBERO, 1,36× en LIBERO-Plus y 1,28× en LIBERO-PRO. Las tasas de éxito se mantuvieron comparables: 99,30%, 90,50% y 79,40%, frente a 99,45%, 90,15% y 77,85% del control síncrono.",
+      "El caso de uso demostrado es simulación robótica. Imaginemos un brazo que lleva una taza hasta una bandeja: mientras termina el primer desplazamiento, el modelo prepara el siguiente; si la cámara muestra que la taza quedó desviada, corrige el borrador antes de continuar. Todavía no se demuestra una operación física prolongada y segura.",
+      "Es interesante porque… ataca un coste que no aparece en la tasa final de éxito: los tiempos muertos y las frenadas entre órdenes. La misma predicción provisional sirve para anticipar, corregir y suavizar el movimiento, de modo que la mejora no depende únicamente de hacer más rápido el modelo.",
+      "La evidencia es amplia en número de ensayos, pero todos son simulados y utilizan principalmente SPAR-9B, decodificación codiciosa y una GPU H100. El método necesita un modelo rápido; si genera razonamientos largos, el robot vuelve a esperar. Faltan pruebas físicas, consumo energético, comportamiento ante predicciones peligrosas y validación con más plataformas. El código está disponible públicamente."
+    ]
+  },
+  {
+    "id": "arxiv-2612-34553",
+    "canonicalId": "arXiv:2612.34553",
+    "title": "The Relevance Trap: Self-Confirmation Drives Hallucination in Visual Token Pruning",
+    "category": "Multimodalidad y seguridad",
+    "date": "2026-12-21",
+    "announcedDate": "2026-12-22",
+    "status": "Aceptado en AAAI 2027, según los autores; versión arXiv",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.7,
+      "importance": 1.8,
+      "reproducibility": 1
+    },
+    "summary": "Muestra que conservar únicamente las regiones visuales más relacionadas con la pregunta puede eliminar precisamente el contexto necesario para demostrar que la premisa es falsa.",
+    "mechanism": "La poda por relevancia concentra los tokens visuales en pistas alineadas con la consulta. SHARP mide esa concentración y recupera contexto complementario cuando la selección se vuelve demasiado estrecha, sin reentrenar el modelo.",
+    "results": "Según los autores, con un presupuesto de 64 tokens la poda basada solo en relevancia iguala el F1 del modelo con todos los tokens, pero casi duplica los falsos positivos. SHARP reduce esas alucinaciones sin limitarse a transformarlas en omisiones; el resumen no ofrece una cifra única aplicable a todos los modelos y conjuntos.",
+    "use": "Demostrado en benchmarks de pregunta visual: ante «¿hay un gato?», un sistema puede conservar textura de pelo o un cojín con forma parecida y descartar el resto de la escena, respondiendo que sí aunque no exista. SHARP intenta preservar evidencia que contradiga esa premisa.",
+    "useCaseType": "Demostrado en benchmarks",
+    "limits": "La aceptación en AAAI no implica validación en producción. Los resultados dependen de modelos, presupuestos y benchmarks concretos; igualar F1 puede ocultar distribuciones de error distintas. Falta evaluar imágenes clínicas, conducción o robótica, donde los falsos positivos y las omisiones tienen costes diferentes.",
+    "paper": "https://arxiv.org/abs/2612.34553",
+    "code": "https://github.com/chssong/relevance-trap",
+    "paragraphs": [
+      "Este trabajo identifica un fallo contraintuitivo en los modelos que combinan imagen y lenguaje. Para ahorrar cálculo, estos sistemas pueden conservar solo los tokens visuales —pequeños fragmentos numéricos de la imagen— más relacionados con la pregunta. El problema es que esa selección puede quedarse únicamente con pistas que parecen confirmar la consulta y eliminar el contexto que demostraría que es falsa.",
+      "Los autores denominan al fenómeno «autoconfirmación». Con un presupuesto de 64 tokens, la poda basada solo en relevancia igualó el F1 del modelo que conservaba toda la imagen, pero casi duplicó los falsos positivos. Su método SHARP detecta cuándo la atención se concentra demasiado y recupera contexto complementario sin reentrenar el modelo, reduciendo las respuestas afirmativas inventadas sin trasladar simplemente el error hacia más omisiones.",
+      "El caso de uso demostrado son benchmarks de pregunta visual. Si se pregunta «¿hay un gato?», el selector podría conservar una textura de pelo o la silueta de un cojín y descartar el resto de la habitación; el modelo respondería que sí porque ya no ve evidencia suficiente para negar la premisa. SHARP intenta mantener también regiones que permitan comprobar la ausencia.",
+      "Es interesante porque… muestra que una métrica agregada aparentemente buena puede esconder un cambio peligroso en el tipo de error. Dos sistemas con el mismo F1 pueden comportarse de forma muy distinta si uno afirma objetos inexistentes y otro omite objetos reales; la elección depende del riesgo de la aplicación.",
+      "El artículo figura como aceptado en AAAI 2027 según sus autores, pero eso no demuestra robustez en producción. Los resultados dependen de modelos, benchmarks y presupuestos de tokens concretos, y el resumen no ofrece una cifra única de reducción aplicable a todos ellos. Faltan evaluaciones en dominios como medicina, conducción o robótica, donde falsos positivos y omisiones tienen consecuencias diferentes. El código es público."
+    ]
   }
 ]
