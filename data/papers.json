@@ -4569,5 +4569,69 @@
       "Es interesante porque… muestra que una métrica agregada aparentemente buena puede esconder un cambio peligroso en el tipo de error. Dos sistemas con el mismo F1 pueden comportarse de forma muy distinta si uno afirma objetos inexistentes y otro omite objetos reales; la elección depende del riesgo de la aplicación.",
       "El artículo figura como aceptado en AAAI 2027 según sus autores, pero eso no demuestra robustez en producción. Los resultados dependen de modelos, benchmarks y presupuestos de tokens concretos, y el resumen no ofrece una cifra única de reducción aplicable a todos ellos. Faltan evaluaciones en dominios como medicina, conducción o robótica, donde falsos positivos y omisiones tienen consecuencias diferentes. El código es público."
     ]
+  },
+  {
+    "id": "arxiv-2612-37772",
+    "canonicalId": "arXiv:2612.37772",
+    "title": "Emergence of a minimal world model in model-free agents — shaped by the body it helps regulate",
+    "category": "Interpretabilidad causal y aprendizaje por refuerzo",
+    "date": "2026-12-22",
+    "announcedDate": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 1
+    },
+    "summary": "Un agente entrenado para sobrevivir en un entorno virtual aprende a conservar la dirección de un recurso que ya no ve. Los autores intervienen sobre su memoria interna para averiguar si la utiliza al moverse.",
+    "mechanism": "Un agente con memoria aprende por recompensas de supervivencia. Los autores leen de su estado interno la dirección hacia lugares conocidos, la modifican y comparan los efectos con cambios del mismo tamaño que preservan esa dirección.",
+    "results": "Según los autores, debilitar el recuerdo de la fuente redujo entre 0,3 y 20,1 puntos porcentuales la proporción de primeros tragos en ese lugar en 16 pasos. En recorridos seleccionados, 52–85 % de los agentes a los que se mostró sed ya había llegado a la fuente cuatro pasos después del giro de referencia, frente a 9–17 % sin la intervención.",
+    "use": "Demostrado en simulación: un agente vuelve a una fuente que queda fuera de su campo visual. Hipotético: auditar si un robot de almacén utiliza un recuerdo útil de su estación de carga cuando esta queda oculta.",
+    "useCaseType": "Demostrado en simulación; aplicación robótica hipotética",
+    "limits": "El comportamiento se estudió en cuadrículas virtuales y en una familia de redes con memoria. Las cifras de retorno proceden de recorridos seleccionados, y editar el estado interno puede alterar representaciones correlacionadas. Falta validación en robots físicos.",
+    "paper": "https://arxiv.org/abs/2612.37772",
+    "code": "https://github.com/MathisImm/world-models-in-rl-agents",
+    "paragraphs": [
+      "Un agente virtual entrenado para sobrevivir aprende a recordar dónde está una fuente de agua incluso cuando deja de verla. El trabajo pregunta si ese recuerdo guía sus movimientos. El agente aprende por refuerzo, es decir, ajusta su conducta a partir de recompensas, y nadie le entrega un mapa ni lo entrena para dibujarlo.",
+      "Para comprobar si la memoria sirve para orientarse, los investigadores debilitaron la dirección recordada hacia la fuente y usaron como control un cambio del mismo tamaño que dejaba intacta esa dirección. Según los autores, el primer cambio redujo entre 0,3 y 20,1 puntos porcentuales los primeros tragos en esa fuente dentro de los 16 pasos siguientes. En una segunda prueba, sobre trayectos seleccionados, introducir una señal de sed adelantó el retorno: en el momento de comparación ya había llegado entre el 52 y el 85 % de los agentes, frente al 9–17 % sin ese cambio.",
+      "En la simulación se demostró que un agente puede volver a la fuente que visitó antes de perderla de vista. Una aplicación hipotética sería auditar el navegador de un robot de almacén para saber si recuerda dónde está el cargador cuando baja la batería y una estantería le tapa la vista.",
+      "Es interesante porque… leer una dirección en la memoria del agente solo demuestra que la información está ahí. Cambiar esa dirección o debilitarla y observar qué ocurre con la conducta aporta evidencia de que el agente la utiliza. La señal de sed permite además estudiar cuándo recurre a ese recuerdo.",
+      "El preprint estudia una familia de redes con memoria en mundos virtuales de cuadrícula. La prueba de retorno seleccionó trayectos donde el agente habría vuelto de todos modos, y una edición de la memoria puede arrastrar información relacionada. Los autores publican el código y los datos de las figuras. Falta comprobar si el mismo mecanismo aparece en navegación física."
+    ]
+  },
+  {
+    "id": "arxiv-2612-39744",
+    "canonicalId": "arXiv:2612.39744",
+    "title": "Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses",
+    "category": "Robótica y aprendizaje por refuerzo",
+    "date": "2026-12-23",
+    "announcedDate": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.3,
+    "scoreBreakdown": {
+      "novelty": 2.8,
+      "solidity": 1.7,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.2
+    },
+    "summary": "Una mano robótica gira objetos de forma conocida sin cámaras ni información sobre su orientación inicial. Mantiene varias orientaciones plausibles y busca contactos que ayuden a distinguirlas.",
+    "mechanism": "El controlador estima varias orientaciones posibles a partir de la posición y el esfuerzo de las articulaciones. Cada movimiento aporta nuevas mediciones y puede reducir la ambigüedad antes de completar el giro.",
+    "results": "Los autores comunican 92,2 % de éxito simulado en cuatro entrenamientos frente a 19,5 % para una variante del método al cabo de 24 horas. En una mano física registraron 76–95 % según el objeto, en 112 ensayos con cuatro piezas.",
+    "use": "Demostrado en laboratorio: orientar un adaptador de viaje u otras piezas con una mano robótica sin cámara. Hipotético: alinear un conector conocido en un compartimento que impide la visión.",
+    "useCaseType": "Demostrado en hardware de laboratorio; aplicación industrial hipotética",
+    "limits": "Cuatro objetos de geometría conocida, un agente entrenado por pieza y ningún límite temporal estricto en los ensayos físicos. Varias comparaciones en simulación se entrenaron una sola vez. No se confirmó código público.",
+    "paper": "https://arxiv.org/abs/2612.39744",
+    "code": null,
+    "paragraphs": [
+      "Una mano robótica aprende a girar una pieza hasta la orientación deseada sin cámaras y sin saber cómo estaba colocada al empezar. Las posiciones de los dedos y el esfuerzo en sus articulaciones dan pistas sobre el contacto, pero dos orientaciones pueden producir las mismas señales. El sistema conserva varias explicaciones mientras aún hay dudas.",
+      "La mano aprende movimientos que a la vez manipulan la pieza y revelan cómo está girada. Los autores registraron un 92,2 % de éxito en simulación, como media de cuatro entrenamientos, frente al 19,5 % de una variante con el mismo presupuesto de 24 horas. Esa variante alcanzó un rendimiento similar con aproximadamente el doble de tiempo. En 112 ensayos físicos con cuatro objetos, el éxito osciló entre el 76 y el 95 % según la pieza.",
+      "En laboratorio se demostró que una mano física podía reorientar un adaptador de viaje sin cámara. Un uso hipotético sería alinear un conector en un compartimento estrecho: la mano podría buscar una pestaña con los dedos antes de orientar la pieza para insertarla.",
+      "Es interesante porque… mover los dedos también sirve para medir. Un contacto elegido a propósito puede aclarar qué lado de la pieza tiene delante la mano y cambiar la siguiente acción. Ese comportamiento se aprecia al seguir cómo evolucionan las orientaciones posibles.",
+      "La geometría de cada pieza era conocida y se entrenó un agente por objeto. Varias alternativas simuladas se probaron con un solo entrenamiento y los ensayos físicos carecieron de un límite temporal estricto. Falta medir la fiabilidad con objetos nuevos y ciclos repetidos de trabajo. No se confirmó código público."
+    ]
   }
 ]
