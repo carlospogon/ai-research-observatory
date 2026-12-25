@@ -4633,5 +4633,69 @@
       "Es interesante porque… mover los dedos también sirve para medir. Un contacto elegido a propósito puede aclarar qué lado de la pieza tiene delante la mano y cambiar la siguiente acción. Ese comportamiento se aprecia al seguir cómo evolucionan las orientaciones posibles.",
       "La geometría de cada pieza era conocida y se entrenó un agente por objeto. Varias alternativas simuladas se probaron con un solo entrenamiento y los ensayos físicos carecieron de un límite temporal estricto. Falta medir la fiabilidad con objetos nuevos y ciclos repetidos de trabajo. No se confirmó código público."
     ]
+  },
+  {
+    "id": "arxiv-2612-37755",
+    "canonicalId": "arXiv:2612.37755",
+    "title": "ConvNets Beat Transformers in Parameter-Matched Looped Vision Models",
+    "category": "Visión y eficiencia de arquitecturas",
+    "date": "2026-12-22",
+    "announcedDate": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.6,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
+    "summary": "Reutiliza bloques de filtros locales para ampliar el contexto visual sin añadir pesos nuevos en cada pasada.",
+    "mechanism": "Cada pasada combina regiones próximas. Reutilizar un bloque permite que señales de zonas más lejanas se propaguen a través de regiones intermedias.",
+    "results": "Los autores obtienen 81,53 % frente a 79,50 % en ImageNet-1K con aproximadamente 10 GFLOPs por imagen. Una configuración distinta reduce de 28,6 a 11,9 millones los parámetros de ConvNeXt V2-Tiny con 4,46 GFLOPs en ambas versiones.",
+    "use": "Hipotético: clasificar piezas en una cámara industrial con memoria limitada. Demostrado en conjuntos académicos de imágenes.",
+    "useCaseType": "Demostrado en pruebas académicas; despliegue hipotético",
+    "limits": "La comparación se restringe a las configuraciones estudiadas. Los FLOPs no miden latencia ni energía en un dispositivo real.",
+    "paper": "https://arxiv.org/abs/2612.37755",
+    "code": "https://github.com/LouisCroix/looped-convnext",
+    "paragraphs": [
+      "Looped ConvNeXt es una red de visión que reutiliza los mismos filtros varias veces. Un filtro local combina información de regiones vecinas. Al repetirlo, un detalle lejano puede influir en una zona a través de regiones intermedias, sin guardar una copia nueva de los pesos en cada pasada.",
+      "El método busca ampliar el contexto visual con un modelo más compacto. En ImageNet-1K, una prueba de clasificación, los autores obtuvieron un 81,53 % de primeras predicciones correctas frente al 79,50 % de su mejor Transformer con bloques reutilizados, con aproximadamente 10.000 millones de operaciones de coma flotante por imagen en ambos casos. En otra configuración, redujeron de 28,6 a 11,9 millones los parámetros de ConvNeXt V2-Tiny con el mismo cómputo teórico por imagen.",
+      "Un uso hipotético sería una cámara de fábrica que debe clasificar piezas con poco espacio para almacenar el modelo. Un filtro podría captar una muesca cercana y, mediante varias pasadas, relacionarla con el contorno general. El trabajo demuestra clasificación en conjuntos de imágenes académicos. El ejemplo industrial queda por validar.",
+      "Es interesante porque… permite ajustar por separado los pesos que se almacenan y el número de veces que se usan. Un dispositivo con poca memoria podría admitir un modelo más pequeño en almacenamiento si tiene margen para repetir cálculos.",
+      "El resultado depende de las redes, tareas y presupuestos comparados. Las operaciones teóricas por imagen no bastan para anticipar la latencia o el consumo eléctrico. Antes de usar el modelo en una cámara concreta habría que medir ambos en ese dispositivo. Los autores publican el código."
+    ]
+  },
+  {
+    "id": "arxiv-2612-37744",
+    "canonicalId": "arXiv:2612.37744",
+    "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+    "category": "Modelos multimodales y eficiencia de memoria",
+    "date": "2026-12-22",
+    "announcedDate": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.7,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.8,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
+    "summary": "Obtiene varios tamaños de un modelo multimodal reutilizando conjuntos anidados de módulos completos.",
+    "mechanism": "Ordena expertos completos por presupuesto de memoria y reajusta conjuntamente dos tamaños. Si el pequeño supera una comprobación, bloquea para ese ejemplo la contribución directa del grande a los pesos de los expertos compartidos.",
+    "results": "Siete modelos y nueve pruebas. Con la mitad de los expertos seleccionables por capa, Qwen3.5-35B-A3B conservó el 97,1 % de la precisión del original y redujo un 45,9 % la memoria de pesos BF16.",
+    "use": "Hipotético: desplegar un modelo de análisis de imágenes en servidores con distinta memoria. Demostrado en pruebas académicas.",
+    "useCaseType": "Demostrado en pruebas académicas; despliegue hipotético",
+    "limits": "La memoria medida es la de los pesos; el verificador funciona con respuestas comprobables. Generar respuestas de prueba encarece el ajuste.",
+    "paper": "https://arxiv.org/abs/2612.37744",
+    "code": "https://github.com/Transl9/Nested-MoE",
+    "paragraphs": [
+      "Nested-MoE obtiene varias versiones de un mismo modelo para equipos con distinta memoria. Parte de una mezcla de expertos, una arquitectura que activa solo algunos módulos para procesar cada fragmento de la entrada, aunque la versión completa conserva todos sus pesos disponibles. Cada tamaño pequeño utiliza un subconjunto de expertos completos que también están en los tamaños mayores.",
+      "Al ajustar juntos dos tamaños, el método protege los expertos compartidos cuando la versión pequeña ya resuelve un ejemplo con una respuesta verificable. En siete modelos y nueve pruebas, los autores observaron que Qwen3.5-35B-A3B conservó el 97,1 % de la precisión del original con la mitad de los expertos seleccionables por capa y un 45,9 % menos de memoria para sus pesos en el formato numérico de 16 bits BF16.",
+      "Un despliegue hipotético sería un asistente que lee diagramas y atiende peticiones desde dos servidores. El de menor memoria cargaría una versión con menos expertos y el otro usaría una versión más amplia de la misma familia. Los resultados se demostraron en pruebas académicas, sin validar ese despliegue.",
+      "Es interesante porque… permite mantener una familia de tamaños que comparten pesos y proteger de forma selectiva lo que el tamaño pequeño ya hace bien. Eso facilita estudiar qué conviene compartir cuando los equipos tienen límites de memoria distintos.",
+      "La cifra mide memoria de pesos. El uso total también depende de la memoria temporal durante la generación. La protección requiere respuestas verificables y, en dos modelos estudiados, aumentó unas 2,2 veces el coste de la fase de ajuste frente a la variante sin ella, excluida la generación previa de respuestas del modelo original. Hay código y pesos públicos."
+    ]
   }
 ]
