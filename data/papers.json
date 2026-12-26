@@ -4697,5 +4697,67 @@
       "Es interesante porque… permite mantener una familia de tamaños que comparten pesos y proteger de forma selectiva lo que el tamaño pequeño ya hace bien. Eso facilita estudiar qué conviene compartir cuando los equipos tienen límites de memoria distintos.",
       "La cifra mide memoria de pesos. El uso total también depende de la memoria temporal durante la generación. La protección requiere respuestas verificables y, en dos modelos estudiados, aumentó unas 2,2 veces el coste de la fase de ajuste frente a la variante sin ella, excluida la generación previa de respuestas del modelo original. Hay código y pesos públicos."
     ]
+  },
+  {
+    "id": "arxiv-2612-37771",
+    "canonicalId": "arXiv:2612.37771",
+    "title": "Decision Assistants",
+    "category": "Evaluación de modelos y aprendizaje por refuerzo",
+    "date": "2026-12-22",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.4,
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.6,
+      "evidence": 1.7,
+      "importance": 1.7,
+      "reproducibility": 0.8
+    },
+    "summary": "Decision Assistants entrena modelos para explicar en lenguaje corriente qué podría pasar después de una decisión. El problema es que una previsión abierta puede sonar convincente aunque deje fuera el desenlace importante o exprese más seguridad de la que merece.",
+    "mechanism": "Un lector convierte el pronóstico escrito en probabilidades para preguntas verificables, que se puntúan frente al desenlace conocido.",
+    "results": "Durante el entrenamiento, un segundo modelo lee el pronóstico y asigna probabilidades a respuestas sobre desenlaces verificables. El texto recibe una mejor recompensa si el lector aproxima sus probabilidades a lo que realmente ocurrió. En la prueba retrospectiva de 1.950 casos, 650 de cada ámbito, los autores informan de que el modelo ajustado de 35.000 millones de parámetros obtuvo una mejor puntuación que todos los modelos punteros comparados en decisiones personales y que la mayoría en decisiones públicas.",
+    "use": "Un uso hipotético sería ayudar a una empresa a comparar dos fechas para implantar un nuevo sistema de facturación. El asistente podría señalar posibles retrasos y dejar por escrito qué comprobar al cabo de un mes. El estudio probó el método con decisiones pasadas y resultados conocidos.",
+    "useCaseType": "Evaluado retrospectivamente; implantación empresarial hipotética",
+    "limits": "La prueba utiliza un modelo lector como sustituto de la persona y observa las consecuencias de decisiones que sí se tomaron. El equipo usó un lector de otra familia en la evaluación, pero falta un estudio prospectivo con usuarios y sigue abierta la pregunta de cuánto ayudan los modelos a comparar opciones que nunca se ejecutaron.",
+    "paper": "https://arxiv.org/abs/2612.37771",
+    "code": "https://github.com/shash42/decision-assistants",
+    "paragraphs": [
+      "Decision Assistants entrena modelos para explicar en lenguaje corriente qué podría pasar después de una decisión. El problema es que una previsión abierta puede sonar convincente aunque deje fuera el desenlace importante o exprese más seguridad de la que merece.",
+      "Durante el entrenamiento, un segundo modelo lee el pronóstico y asigna probabilidades a respuestas sobre desenlaces verificables. El texto recibe una mejor recompensa si el lector aproxima sus probabilidades a lo que realmente ocurrió. En la prueba retrospectiva de 1.950 casos, 650 de cada ámbito, los autores informan de que el modelo ajustado de 35.000 millones de parámetros obtuvo una mejor puntuación que todos los modelos punteros comparados en decisiones personales y que la mayoría en decisiones públicas.",
+      "Un uso hipotético sería ayudar a una empresa a comparar dos fechas para implantar un nuevo sistema de facturación. El asistente podría señalar posibles retrasos y dejar por escrito qué comprobar al cabo de un mes. El estudio probó el método con decisiones pasadas y resultados conocidos.",
+      "Es interesante porque… convierte la utilidad de un texto para anticipar hechos concretos en una señal de entrenamiento. Una explicación se valora por cuánto ayuda al lector a formarse una expectativa comprobable.",
+      "La prueba utiliza un modelo lector como sustituto de la persona y observa las consecuencias de decisiones que sí se tomaron. El equipo usó un lector de otra familia en la evaluación, pero falta un estudio prospectivo con usuarios y sigue abierta la pregunta de cuánto ayudan los modelos a comparar opciones que nunca se ejecutaron."
+    ]
+  },
+  {
+    "id": "arxiv-2612-41454",
+    "canonicalId": "arXiv:2612.41454",
+    "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+    "category": "Robótica y modelos del mundo",
+    "date": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.7,
+    "scoreBreakdown": {
+      "novelty": 2.3,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.8,
+      "reproducibility": 0.9
+    },
+    "summary": "Este trabajo compara dos maneras de enseñar a un robot a pasar de una imagen y una instrucción a un movimiento. En una aprende de demostraciones de acciones. En la otra también aprende a predecir cómo se verá la escena después. Los autores igualan las demostraciones, el calendario de entrenamiento y el diseño del módulo que genera movimientos.",
+    "mechanism": "El vídeo futuro actúa como objetivo auxiliar durante el entrenamiento de W-WAM. En la variante principal, el módulo de acciones se apoya en la observación actual durante la ejecución.",
+    "results": "El modelo entrenado con vídeo obtuvo mejores resultados en 62 de 114 tareas simuladas, con 20 empates. En cuatro tareas físicas, los autores registraron un 78 % de éxito frente al 72 % en ensayos normales y un 40 % frente al 26,67 % con objetos distractores. Durante la ejecución, ambas versiones principales generan acciones directamente a partir de la escena actual.",
+    "use": "El trabajo demuestra manipulación física en laboratorio con distractores. Un uso hipotético sería recoger el utensilio indicado de una bandeja que contiene otros parecidos. Los resultados con distractores muestran que todavía habría muchos fallos.",
+    "useCaseType": "Demostrado en laboratorio; aplicación industrial hipotética",
+    "limits": "Solo se compararon dos modelos de base, con arquitecturas y preentrenamientos distintos, y cuatro tareas físicas. La clasificación cambió ante algunas perturbaciones de fondo. Harían falta más pares de modelos y pruebas físicas prolongadas para saber en qué entornos se mantiene la ventaja.",
+    "paper": "https://arxiv.org/abs/2612.41454",
+    "code": "https://github.com/iPPLab/WAM-vs-VLA",
+    "paragraphs": [
+      "Este trabajo compara dos maneras de enseñar a un robot a pasar de una imagen y una instrucción a un movimiento. En una aprende de demostraciones de acciones. En la otra también aprende a predecir cómo se verá la escena después. Los autores igualan las demostraciones, el calendario de entrenamiento y el diseño del módulo que genera movimientos.",
+      "El modelo entrenado con vídeo obtuvo mejores resultados en 62 de 114 tareas simuladas, con 20 empates. En cuatro tareas físicas, los autores registraron un 78 % de éxito frente al 72 % en ensayos normales y un 40 % frente al 26,67 % con objetos distractores. Durante la ejecución, ambas versiones principales generan acciones directamente a partir de la escena actual.",
+      "El trabajo demuestra manipulación física en laboratorio con distractores. Un uso hipotético sería recoger el utensilio indicado de una bandeja que contiene otros parecidos. Los resultados con distractores muestran que todavía habría muchos fallos.",
+      "Es interesante porque… quitar la predicción de vídeo manteniendo el mismo modelo de base permite medir qué aporta ese objetivo de entrenamiento. En las seis condiciones comparadas, incorporarlo elevó el éxito entre 10,65 y 16 puntos porcentuales.",
+      "Solo se compararon dos modelos de base, con arquitecturas y preentrenamientos distintos, y cuatro tareas físicas. La clasificación cambió ante algunas perturbaciones de fondo. Harían falta más pares de modelos y pruebas físicas prolongadas para saber en qué entornos se mantiene la ventaja."
+    ]
   }
 ]
