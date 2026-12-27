@@ -4759,5 +4759,69 @@
       "Es interesante porque… quitar la predicción de vídeo manteniendo el mismo modelo de base permite medir qué aporta ese objetivo de entrenamiento. En las seis condiciones comparadas, incorporarlo elevó el éxito entre 10,65 y 16 puntos porcentuales.",
       "Solo se compararon dos modelos de base, con arquitecturas y preentrenamientos distintos, y cuatro tareas físicas. La clasificación cambió ante algunas perturbaciones de fondo. Harían falta más pares de modelos y pruebas físicas prolongadas para saber en qué entornos se mantiene la ventaja."
     ]
+  },
+  {
+    "id": "arxiv-2612-41453",
+    "canonicalId": "arXiv:2612.41453",
+    "title": "StreamFork: Ultra-Fast Parallel Streaming Video Reasoning",
+    "category": "Vídeo multimodal y eficiencia",
+    "date": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.4,
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.8,
+      "reproducibility": 0.3
+    },
+    "summary": "StreamFork es un sistema para contestar preguntas sobre vídeo en directo. Separa la vigilancia de la redacción: un monitor examina cada actualización y decide si esperar, guardar evidencia o pedir a otro modelo que responda. Varias preguntas pueden compartir el mismo vídeo sin mezclar sus instrucciones.",
+    "mechanism": "El monitor acumula evidencia por solicitud sobre una representación de vídeo compartida. El generador se llama cuando corresponde responder.",
+    "results": "El sistema prepara una sola representación de cada actualización y la comparte entre solicitudes. Según los autores, frente a OneStreamer-4B hizo entre un 41,4 % y un 99,4 % menos de llamadas al generador en cuatro pruebas. En OmniMMI-PA, el acierto del primer aviso pasó del 50,5 % al 64,0 %. En un subconjunto de ProactiveVideoQA, el tiempo medio de procesamiento por actualización cayó de 1.046,8 a 296,6 milisegundos.",
+    "use": "Un uso hipotético sería seguir una demostración de montaje y avisar por separado cuando aparezca una pieza y cuando el operario confirme el siguiente paso. Un solo vídeo alimentaría ambas solicitudes. El trabajo evaluó este tipo de vigilancia con vídeos de prueba reproducidos, sin demostrar ese despliegue.",
+    "useCaseType": "Demostrado en reproducciones de vídeo; despliegue en montaje hipotético",
+    "limits": "El cálculo de tiempo excluye la espera en cola y más de una de cada cinco actualizaciones del subconjunto superó los 500 milisegundos entre fotogramas. Con preguntas simultáneas poco frecuentes, compartir la representación ahorró solo el 1,54 % de las codificaciones en las reproducciones del estudio. No pude verificar una descarga pública del código.",
+    "paper": "https://arxiv.org/abs/2612.41453",
+    "code": null,
+    "project": "https://omnijev.github.io/StreamFork/",
+    "paragraphs": [
+      "StreamFork es un sistema para contestar preguntas sobre vídeo en directo. Separa la vigilancia de la redacción: un monitor examina cada actualización y decide si esperar, guardar evidencia o pedir a otro modelo que responda. Varias preguntas pueden compartir el mismo vídeo sin mezclar sus instrucciones.",
+      "El sistema prepara una sola representación de cada actualización y la comparte entre solicitudes. Según los autores, frente a OneStreamer-4B hizo entre un 41,4 % y un 99,4 % menos de llamadas al generador en cuatro pruebas. En OmniMMI-PA, el acierto del primer aviso pasó del 50,5 % al 64,0 %. En un subconjunto de ProactiveVideoQA, el tiempo medio de procesamiento por actualización cayó de 1.046,8 a 296,6 milisegundos.",
+      "Un uso hipotético sería seguir una demostración de montaje y avisar por separado cuando aparezca una pieza y cuando el operario confirme el siguiente paso. Un solo vídeo alimentaría ambas solicitudes. El trabajo evaluó este tipo de vigilancia con vídeos de prueba reproducidos, sin demostrar ese despliegue.",
+      "Es interesante porque… gran parte del trabajo de un asistente en directo consiste en decidir cuándo seguir esperando. Separar esa decisión de la respuesta permite ahorrar llamadas al modelo de generación y atender varias preguntas sobre la misma señal.",
+      "El cálculo de tiempo excluye la espera en cola y más de una de cada cinco actualizaciones del subconjunto superó los 500 milisegundos entre fotogramas. Con preguntas simultáneas poco frecuentes, compartir la representación ahorró solo el 1,54 % de las codificaciones en las reproducciones del estudio. No pude verificar una descarga pública del código."
+    ]
+  },
+  {
+    "id": "arxiv-2612-41439",
+    "canonicalId": "arXiv:2612.41439",
+    "title": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
+    "category": "Robótica, memoria y evaluación",
+    "date": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.1,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.7,
+      "evidence": 1.9,
+      "importance": 1.8,
+      "reproducibility": 0.3
+    },
+    "summary": "Seasoned Place es un banco de pruebas para medir si un robot aprende cómo cambian los objetos de una habitación con el uso. Reúne 180 sesiones cronológicas en dos espacios reales y sigue 362 objetos. Mantiene la identidad de cada objeto entre visitas y registra qué actividades acompañan sus cambios.",
+    "mechanism": "La evaluación cambia las pistas que recibe el sistema: historial, marcas horarias y actividades anotadas. Así prueba qué información ayuda cuando cambia la rutina.",
+    "results": "Los autores compararon qué ocurre al darle al sistema un historial, la hora y las actividades anotadas. Con rutinas conocidas, añadir la hora elevó del 79,4 % al 89,0 % el acierto al predecir la ubicación de objetos que cambiaron. Cuando la hora dejó de indicar qué actividad había ocurrido, añadir las actividades al historial y la hora elevó esa cifra del 39,5 % al 79,9 %.",
+    "use": "Un uso hipotético sería que un robot de oficina busque un proyector tras una reunión que terminó fuera del horario habitual. Saber que hubo una recogida podría orientarlo hacia el armario. El estudio probó la predicción de ubicaciones sobre datos de salas reales, sin demostrar esa búsqueda autónoma.",
+    "useCaseType": "Demostrado como evaluación con datos reales; búsqueda autónoma hipotética",
+    "limits": "Las observaciones proceden de dos salas y las actividades siguieron guiones. Los cambios de horario se estudian en el protocolo de evaluación y parte de la mejora depende de recibir información de eventos. Queda por comprobar cómo obtenerla con fiabilidad en otros edificios. No pude confirmar la descarga pública del código.",
+    "paper": "https://arxiv.org/abs/2612.41439",
+    "code": null,
+    "project": "https://seasoned-place.github.io/",
+    "paragraphs": [
+      "Seasoned Place es un banco de pruebas para medir si un robot aprende cómo cambian los objetos de una habitación con el uso. Reúne 180 sesiones cronológicas en dos espacios reales y sigue 362 objetos. Mantiene la identidad de cada objeto entre visitas y registra qué actividades acompañan sus cambios.",
+      "Los autores compararon qué ocurre al darle al sistema un historial, la hora y las actividades anotadas. Con rutinas conocidas, añadir la hora elevó del 79,4 % al 89,0 % el acierto al predecir la ubicación de objetos que cambiaron. Cuando la hora dejó de indicar qué actividad había ocurrido, añadir las actividades al historial y la hora elevó esa cifra del 39,5 % al 79,9 %.",
+      "Un uso hipotético sería que un robot de oficina busque un proyector tras una reunión que terminó fuera del horario habitual. Saber que hubo una recogida podría orientarlo hacia el armario. El estudio probó la predicción de ubicaciones sobre datos de salas reales, sin demostrar esa búsqueda autónoma.",
+      "Es interesante porque… permite comprobar si un sistema aprovecha el contexto de la actividad o se guía solo por una costumbre horaria. La distinción importa cuando una reunión, una limpieza o una visita cambian de hora.",
+      "Las observaciones proceden de dos salas y las actividades siguieron guiones. Los cambios de horario se estudian en el protocolo de evaluación y parte de la mejora depende de recibir información de eventos. Queda por comprobar cómo obtenerla con fiabilidad en otros edificios. No pude confirmar la descarga pública del código."
+    ]
   }
 ]
