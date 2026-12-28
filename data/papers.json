@@ -4823,5 +4823,69 @@
       "Es interesante porque… permite comprobar si un sistema aprovecha el contexto de la actividad o se guía solo por una costumbre horaria. La distinción importa cuando una reunión, una limpieza o una visita cambian de hora.",
       "Las observaciones proceden de dos salas y las actividades siguieron guiones. Los cambios de horario se estudian en el protocolo de evaluación y parte de la mejora depende de recibir información de eventos. Queda por comprobar cómo obtenerla con fiabilidad en otros edificios. No pude confirmar la descarga pública del código."
     ]
+  },
+  {
+    "id": "arxiv-2612-41429",
+    "canonicalId": "arXiv:2612.41429",
+    "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+    "category": "Evaluación y fiabilidad de modelos",
+    "date": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.8,
+      "reproducibility": 0.9
+    },
+    "summary": "DECIBEL audita modelos que actúan como jueces: reciben varias opciones y devuelven una probabilidad para cada una. Si una aplicación actúa al superar cierto nivel de confianza, una pista irrelevante, como el supuesto respaldo de un experto, puede alterar la decisión.",
+    "mechanism": "Varía una pista por ensayo y mide el desplazamiento de probabilidad en cada opción.",
+    "results": "Los autores probaron 20 modelos y siete sesgos. Para seis de ellos compararon la probabilidad antes y después de cambiar un solo detalle. En preguntas financieras, añadir una afirmación de autoridad que respaldaba la opción incorrecta redujo el acierto del 79 % al 53 %. En preguntas sobre contratos, bajó del 93 % al 84 % bajo esa intervención.",
+    "use": "Un uso hipotético en control de calidad sería probar un juez que valida respuestas de un asistente de facturación. El equipo podría presentar las mismas dos respuestas en distinto orden y comprobar si cambia el veredicto. Los sesgos se demostraron en las pruebas del artículo, no en ese flujo de facturación.",
+    "useCaseType": "Demostrado en pruebas controladas; uso en facturación hipotético",
+    "limits": "Los respaldos de autoridad fueron sintéticos y los resultados dependen del dominio y del modelo. La caída en las preguntas financieras no mide la fiabilidad de un sistema real. Falta validar qué sesgos se mantienen con entradas y umbrales de producción. El repositorio incluye pruebas, código y registros.",
+    "paper": "https://arxiv.org/abs/2612.41429",
+    "code": "https://github.com/DECIBEL-Audit/DECIBEL",
+    "project": null,
+    "paragraphs": [
+      "DECIBEL audita modelos que actúan como jueces: reciben varias opciones y devuelven una probabilidad para cada una. Si una aplicación actúa al superar cierto nivel de confianza, una pista irrelevante, como el supuesto respaldo de un experto, puede alterar la decisión.",
+      "Los autores probaron 20 modelos y siete sesgos. Para seis de ellos compararon la probabilidad antes y después de cambiar un solo detalle. En preguntas financieras, añadir una afirmación de autoridad que respaldaba la opción incorrecta redujo el acierto del 79 % al 53 %. En preguntas sobre contratos, bajó del 93 % al 84 % bajo esa intervención.",
+      "Un uso hipotético en control de calidad sería probar un juez que valida respuestas de un asistente de facturación. El equipo podría presentar las mismas dos respuestas en distinto orden y comprobar si cambia el veredicto. Los sesgos se demostraron en las pruebas del artículo, no en ese flujo de facturación.",
+      "Es interesante porque… una evaluación que solo cuenta los aciertos puede pasar por alto cuánto cambia la confianza de un juez por detalles ajenos a la respuesta. Los autores también encontraron diferencias entre modelos que parten del mismo modelo base.",
+      "Los respaldos de autoridad fueron sintéticos y los resultados dependen del dominio y del modelo. La caída en las preguntas financieras no mide la fiabilidad de un sistema real. Falta validar qué sesgos se mantienen con entradas y umbrales de producción. El repositorio incluye pruebas, código y registros."
+    ]
+  },
+  {
+    "id": "arxiv-2612-41447",
+    "canonicalId": "arXiv:2612.41447",
+    "title": "Strongly Language-Centric Causal World Models",
+    "category": "Modelos del mundo, vídeo y memoria",
+    "date": "2026-12-24",
+    "status": "Preprint arXiv v1, sin revisión por pares confirmada",
+    "score": 8.3,
+    "scoreBreakdown": {
+      "novelty": 2.7,
+      "solidity": 1.7,
+      "evidence": 1.7,
+      "importance": 1.8,
+      "reproducibility": 0.4
+    },
+    "summary": "El artículo propone un modelo que genera vídeo de una escena a medida que recibe acciones. Antes de producir cada fragmento, escribe una descripción detallada de cómo queda la escena. El generador de vídeo usa esa descripción y las imágenes previas para continuar.",
+    "mechanism": "Genera una descripción actualizada antes de cada fragmento de vídeo y conserva las descripciones previas en el historial.",
+    "results": "El equipo entrenó juntos el componente de texto y el visual. En secuencias de Minecraft de 12,8 segundos y sin añadir ruido al historial, el 86 % de las secuencias de juego automatizado y el 70 % de las de juego humano seguían siendo válidas al final según los autores. Una variante con el mismo entrenamiento conjunto, pero solo con la descripción inicial, obtuvo un 82 % y un 53 %, respectivamente.",
+    "use": "Un caso mostrado en Minecraft es cavar un agujero, mirar hacia otro lado y volver. El modelo puede conservar el agujero en la escena al regresar. Un uso hipotético sería un prototipo de entorno educativo en el que los cambios que haga el alumno se mantengan al salir de una habitación y volver.",
+    "useCaseType": "Demostrado en Minecraft; entorno educativo hipotético",
+    "limits": "Los experimentos se limitaron a Minecraft y la estabilidad se midió en ventanas cortas. Recordar actuando dentro de un videojuego no valida leyes físicas fuera de él. Falta medir la transferencia a otros entornos y el coste de mantener historiales más largos. La página del proyecto enlaza un repositorio, pero no verifiqué una implementación reproducible completa.",
+    "paper": "https://arxiv.org/abs/2612.41447",
+    "code": null,
+    "project": "https://primecai.github.io/lcwm/",
+    "paragraphs": [
+      "El artículo propone un modelo que genera vídeo de una escena a medida que recibe acciones. Antes de producir cada fragmento, escribe una descripción detallada de cómo queda la escena. El generador de vídeo usa esa descripción y las imágenes previas para continuar.",
+      "El equipo entrenó juntos el componente de texto y el visual. En secuencias de Minecraft de 12,8 segundos y sin añadir ruido al historial, el 86 % de las secuencias de juego automatizado y el 70 % de las de juego humano seguían siendo válidas al final según los autores. Una variante con el mismo entrenamiento conjunto, pero solo con la descripción inicial, obtuvo un 82 % y un 53 %, respectivamente.",
+      "Un caso mostrado en Minecraft es cavar un agujero, mirar hacia otro lado y volver. El modelo puede conservar el agujero en la escena al regresar. Un uso hipotético sería un prototipo de entorno educativo en el que los cambios que haga el alumno se mantengan al salir de una habitación y volver.",
+      "Es interesante porque… la descripción intermedia ofrece una forma de inspeccionar qué cambios mantuvo el modelo antes de generar la imagen. Si falta un objeto o reaparece algo que se quitó, se puede comparar la descripción con lo que acabó en pantalla.",
+      "Los experimentos se limitaron a Minecraft y la estabilidad se midió en ventanas cortas. Recordar actuando dentro de un videojuego no valida leyes físicas fuera de él. Falta medir la transferencia a otros entornos y el coste de mantener historiales más largos. La página del proyecto enlaza un repositorio, pero no verifiqué una implementación reproducible completa."
+    ]
   }
 ]
