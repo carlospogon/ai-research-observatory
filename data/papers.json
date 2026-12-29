@@ -4887,5 +4887,67 @@
       "Es interesante porque… la descripción intermedia ofrece una forma de inspeccionar qué cambios mantuvo el modelo antes de generar la imagen. Si falta un objeto o reaparece algo que se quitó, se puede comparar la descripción con lo que acabó en pantalla.",
       "Los experimentos se limitaron a Minecraft y la estabilidad se midió en ventanas cortas. Recordar actuando dentro de un videojuego no valida leyes físicas fuera de él. Falta medir la transferencia a otros entornos y el coste de mantener historiales más largos. La página del proyecto enlaza un repositorio, pero no verifiqué una implementación reproducible completa."
     ]
+  },
+  {
+    "id": "arxiv-2612-41428",
+    "canonicalId": "arXiv:2612.41428",
+    "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+    "category": "Optimización de instrucciones y eficiencia",
+    "date": "2026-12-24",
+    "status": "Preprint arXiv v1; aceptación en MultiRobust@AAAI 2027 declarada por los autores",
+    "score": 7.8,
+    "scoreBreakdown": {
+      "novelty": 2.3,
+      "solidity": 1.6,
+      "evidence": 1.7,
+      "importance": 1.8,
+      "reproducibility": 0.4
+    },
+    "summary": "MO-GEPA busca instrucciones para un modelo de lenguaje teniendo en cuenta dos objetivos: acertar más y gastar menos por consulta. El método analiza ejemplos fallidos, propone nuevas redacciones y conserva alternativas cuando ninguna otra iguala o mejora ambas metas a la vez.",
+    "mechanism": "Compara acierto y coste y conserva una alternativa mientras ninguna otra la iguale o mejore en ambos objetivos y la supere en al menos uno.",
+    "results": "En tres tareas y dos modelos, la variante que conserva opciones variadas eligió instrucciones usando el conjunto de desarrollo. Evaluadas después en datos de prueba, quedaron a menos de tres puntos porcentuales de acierto de GEPA optimizado solo para acertar y costaron entre 2,3 y 9,2 veces menos por consulta según los autores. En un ejercicio de matemáticas con Mistral, el acierto fue del 94,7 % frente al 95,0 %.",
+    "use": "Un uso hipotético sería ajustar un clasificador de correos de facturación y elegir una instrucción distinta según el coste de la consulta y el nivel de acierto que el equipo necesite. El estudio probó clasificación de noticias, subjetividad de textos y problemas de matemáticas, no ese flujo empresarial.",
+    "useCaseType": "Demostrado en bancos de pruebas; facturación hipotética",
+    "limits": "Los ensayos usaron dos modelos, tres tareas y tres repeticiones por configuración. El coste estimado cubre el uso de la instrucción y excluye las llamadas de revisión durante la búsqueda. Falta medir el coste total y comprobar que el resultado se mantiene en otras tareas. No pude verificar una implementación pública.",
+    "paper": "https://arxiv.org/abs/2612.41428",
+    "code": null,
+    "paragraphs": [
+      "MO-GEPA busca instrucciones para un modelo de lenguaje teniendo en cuenta dos objetivos: acertar más y gastar menos por consulta. El método analiza ejemplos fallidos, propone nuevas redacciones y conserva alternativas cuando ninguna otra iguala o mejora ambas metas a la vez.",
+      "En tres tareas y dos modelos, la variante que conserva opciones variadas eligió instrucciones usando el conjunto de desarrollo. Evaluadas después en datos de prueba, quedaron a menos de tres puntos porcentuales de acierto de GEPA optimizado solo para acertar y costaron entre 2,3 y 9,2 veces menos por consulta según los autores. En un ejercicio de matemáticas con Mistral, el acierto fue del 94,7 % frente al 95,0 %.",
+      "Un uso hipotético sería ajustar un clasificador de correos de facturación y elegir una instrucción distinta según el coste de la consulta y el nivel de acierto que el equipo necesite. El estudio probó clasificación de noticias, subjetividad de textos y problemas de matemáticas, no ese flujo empresarial.",
+      "Es interesante porque… dos instrucciones pueden seguir siendo buenas candidatas por motivos distintos. Una puede acertar más y otra costar menos. Conservar ambas permite decidir después qué compromiso encaja con la tarea.",
+      "Los ensayos usaron dos modelos, tres tareas y tres repeticiones por configuración. El coste estimado cubre el uso de la instrucción y excluye las llamadas de revisión durante la búsqueda. Falta medir el coste total y comprobar que el resultado se mantiene en otras tareas. No pude verificar una implementación pública."
+    ]
+  },
+  {
+    "id": "arxiv-2612-41437",
+    "canonicalId": "arXiv:2612.41437",
+    "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+    "category": "Robótica y aprendizaje por refuerzo",
+    "date": "2026-12-28",
+    "status": "Preprint arXiv v2; primera versión del 24 de diciembre",
+    "score": 8.8,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.9,
+      "importance": 1.7,
+      "reproducibility": 0.9
+    },
+    "summary": "RUA-R1 enseña a un agente a manejar robots mediante recompensas por lo que logra al actuar. Los autores partieron de un modelo multimodal y lo entrenaron en 13.890 escenarios de siete simuladores, que varían en aspecto, física y cuerpo del robot.",
+    "mechanism": "Normaliza las coordenadas del robot y aprende mediante recompensas en simuladores con apariencia, física y cuerpos distintos.",
+    "results": "Una interfaz común traduce posiciones y movimientos a un marco de coordenadas compartido. En la versión revisada, los autores informan de un 57,3 % de éxito medio en nueve pruebas simuladas, 37,6 puntos por encima del modelo de partida. En cinco tareas físicas, completó 41 de 50 intentos, frente a 7 de 50 del modelo base y 40 de 50 de GPT-6 Astra en la nube.",
+    "use": "El equipo demostró transferencia sin entrenamiento adicional en cuatro configuraciones de robots físicos. Un uso hipotético sería reutilizar el agente al cambiar el brazo de una estación de recogida de objetos. La eficacia en una línea con turnos prolongados y un flujo cambiante queda por estudiar.",
+    "useCaseType": "Demostrado en simulación y laboratorio físico; línea industrial hipotética",
+    "limits": "El margen frente a Astra fue de un solo éxito en 50 intentos por modelo. Las mediciones de velocidad comparan, entre otras configuraciones, una ejecución local con un servicio en la nube. Queda por medir la fiabilidad industrial y el coste de ampliar el entrenamiento. Los autores publican el código y los pesos.",
+    "paper": "https://arxiv.org/abs/2612.41437v2",
+    "code": "https://github.com/RLinf/RLinf/tree/reproduce/rua-r1",
+    "paragraphs": [
+      "RUA-R1 enseña a un agente a manejar robots mediante recompensas por lo que logra al actuar. Los autores partieron de un modelo multimodal y lo entrenaron en 13.890 escenarios de siete simuladores, que varían en aspecto, física y cuerpo del robot.",
+      "Una interfaz común traduce posiciones y movimientos a un marco de coordenadas compartido. En la versión revisada, los autores informan de un 57,3 % de éxito medio en nueve pruebas simuladas, 37,6 puntos por encima del modelo de partida. En cinco tareas físicas, completó 41 de 50 intentos, frente a 7 de 50 del modelo base y 40 de 50 de GPT-6 Astra en la nube.",
+      "El equipo demostró transferencia sin entrenamiento adicional en cuatro configuraciones de robots físicos. Un uso hipotético sería reutilizar el agente al cambiar el brazo de una estación de recogida de objetos. La eficacia en una línea con turnos prolongados y un flujo cambiante queda por estudiar.",
+      "Es interesante porque… permite estudiar qué se aprende al practicar en entornos que responden de formas distintas. Una interfaz común también permite separar la orden que entiende el agente de cómo debe ejecutarla cada robot.",
+      "El margen frente a Astra fue de un solo éxito en 50 intentos por modelo. Las mediciones de velocidad comparan, entre otras configuraciones, una ejecución local con un servicio en la nube. Queda por medir la fiabilidad industrial y el coste de ampliar el entrenamiento. Los autores publican el código y los pesos."
+    ]
   }
 ]
