@@ -4949,5 +4949,69 @@
       "Es interesante porque… permite estudiar qué se aprende al practicar en entornos que responden de formas distintas. Una interfaz común también permite separar la orden que entiende el agente de cómo debe ejecutarla cada robot.",
       "El margen frente a Astra fue de un solo éxito en 50 intentos por modelo. Las mediciones de velocidad comparan, entre otras configuraciones, una ejecución local con un servicio en la nube. Queda por medir la fiabilidad industrial y el coste de ampliar el entrenamiento. Los autores publican el código y los pesos."
     ]
+  },
+  {
+    "id": "arxiv-2612-45397",
+    "canonicalId": "arXiv:2612.45397",
+    "title": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
+    "category": "Entrenamiento y eficiencia",
+    "date": "2026-12-27",
+    "status": "Preprint arXiv v1; revisión por pares no confirmada",
+    "score": 8.5,
+    "scoreBreakdown": {
+      "novelty": 2,
+      "solidity": 1.9,
+      "evidence": 1.8,
+      "importance": 1.9,
+      "reproducibility": 0.9
+    },
+    "summary": "Un optimizador es la regla que ajusta los parámetros de un modelo durante el entrenamiento. Este estudio compara cuatro reglas en dos arquitecturas de lenguaje, Transformer y Mamba-2, con unos 150 y 300 millones de parámetros. La pregunta es si una regla que aprende con menos fragmentos de texto también llega antes a un resultado mejor.",
+    "mechanism": "Contrasta la pérdida con presupuestos iguales de texto o tiempo y revisa cómo la tasa de reducción de pesos afecta a Muon.",
+    "results": "El autor registró 376 ejecuciones de ajuste y 48 finales. Con la configuración fijada de antemano, ninguno de los tres métodos alternativos logró un error de validación inferior al de AdamW en el tiempo que tardó AdamW en completar su entrenamiento. En un análisis posterior, al igualar la tasa con la que se reducen los pesos en cada paso, Muon quedó 0,0715 nats por fragmento de texto por delante en el Transformer de 300 millones al mismo tiempo. Los nats son una unidad de la pérdida de predicción: aquí, menos es mejor.",
+    "use": "Un uso hipotético sería elegir cómo entrenar un modelo pequeño en un laboratorio con una GPU reservada durante una noche. Comparar solo el número de fragmentos que vio el modelo podría ocultar cuánto tarda cada actualización. El estudio probó esta diferencia en sus propios entrenamientos.",
+    "useCaseType": "Demostrado en entrenamientos pequeños; selección de infraestructura hipotética",
+    "limits": "La corrección de Muon se hizo después de ver los resultados y las pruebas se limitaron a dos tamaños y un corpus. Las 658 horas de GPU contabilizadas incluyen el ajuste, que consumió el 35 %. Se publican scripts de análisis y registros, pero falta comprobar la conclusión a mayor escala y en otros entornos.",
+    "paper": "https://arxiv.org/abs/2612.45397",
+    "code": "https://arxiv.org/abs/2612.45397#ancillary-files",
+    "project": null,
+    "paragraphs": [
+      "Un optimizador es la regla que ajusta los parámetros de un modelo durante el entrenamiento. Este estudio compara cuatro reglas en dos arquitecturas de lenguaje, Transformer y Mamba-2, con unos 150 y 300 millones de parámetros. La pregunta es si una regla que aprende con menos fragmentos de texto también llega antes a un resultado mejor.",
+      "El autor registró 376 ejecuciones de ajuste y 48 finales. Con la configuración fijada de antemano, ninguno de los tres métodos alternativos logró un error de validación inferior al de AdamW en el tiempo que tardó AdamW en completar su entrenamiento. En un análisis posterior, al igualar la tasa con la que se reducen los pesos en cada paso, Muon quedó 0,0715 nats por fragmento de texto por delante en el Transformer de 300 millones al mismo tiempo. Los nats son una unidad de la pérdida de predicción: aquí, menos es mejor.",
+      "Un uso hipotético sería elegir cómo entrenar un modelo pequeño en un laboratorio con una GPU reservada durante una noche. Comparar solo el número de fragmentos que vio el modelo podría ocultar cuánto tarda cada actualización. El estudio probó esta diferencia en sus propios entrenamientos.",
+      "Es interesante porque… usar el mismo número para un ajuste puede tener un efecto distinto según el optimizador. El estudio muestra cómo separar el impacto del ajuste, el volumen de texto y el tiempo para interpretar una comparación.",
+      "La corrección de Muon se hizo después de ver los resultados y las pruebas se limitaron a dos tamaños y un corpus. Las 658 horas de GPU contabilizadas incluyen el ajuste, que consumió el 35 %. Se publican scripts de análisis y registros, pero falta comprobar la conclusión a mayor escala y en otros entornos."
+    ]
+  },
+  {
+    "id": "arxiv-2612-41416",
+    "canonicalId": "arXiv:2612.41416",
+    "title": "VideoGEAR: Do Video Generation and Editing Models Obey the Algebra of Their Instructions?",
+    "category": "Vídeo multimodal y evaluación",
+    "date": "2026-12-24",
+    "status": "Preprint arXiv v1; revisión por pares no confirmada",
+    "score": 8.4,
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.8,
+      "evidence": 1.7,
+      "importance": 1.8,
+      "reproducibility": 0.5
+    },
+    "summary": "VideoGEAR es un banco de pruebas para comprobar si los editores de vídeo respetan relaciones entre instrucciones. Deshacer un cambio debería devolver la escena a su estado inicial. Repetir una orden que fija un estado, como pintar de rojo una caja, no debería cambiar nada después de la primera aplicación.",
+    "mechanism": "Evalúa estados observables por separado y después comprueba si su secuencia satisface la regla esperada.",
+    "results": "El banco contiene 1.080 casos preparados por personas. Su evaluador primero responde preguntas sobre lo que se ve en cada vídeo y después aplica una regla explícita. Los autores indican que los evaluadores humanos aprobaron el 10,8 % de una muestra ponderada de resultados de modelos abiertos. En cerca del 94 % de las secuencias de dos pasos revisadas, el primer fallo apareció en el estado inicial o en el primer paso.",
+    "use": "Un caso hipotético sería comprobar que un editor de un tutorial primero cambia una etiqueta y luego la devuelve a su color original. Si la etiqueta empieza ya con el color final, el vídeo puede parecer correcto al terminar y haber omitido la acción. El estudio demostró fallos de este tipo en sus pruebas.",
+    "useCaseType": "Demostrado en un banco de pruebas; revisión de tutoriales hipotética",
+    "limits": "La revisión humana fue pequeña y el evaluador automático es imperfecto. El modelo cerrado evaluado sobre 72 casos no se incluyó en la validación humana. Los autores enlazan código y datos desde la página del proyecto. Falta validar la evaluación en flujos más largos y variados.",
+    "paper": "https://arxiv.org/abs/2612.41416",
+    "code": "https://github.com/gaash-lab/VideoGEAR",
+    "project": "https://gaash-lab.github.io/VideoGEAR/",
+    "paragraphs": [
+      "VideoGEAR es un banco de pruebas para comprobar si los editores de vídeo respetan relaciones entre instrucciones. Deshacer un cambio debería devolver la escena a su estado inicial. Repetir una orden que fija un estado, como pintar de rojo una caja, no debería cambiar nada después de la primera aplicación.",
+      "El banco contiene 1.080 casos preparados por personas. Su evaluador primero responde preguntas sobre lo que se ve en cada vídeo y después aplica una regla explícita. Los autores indican que los evaluadores humanos aprobaron el 10,8 % de una muestra ponderada de resultados de modelos abiertos. En cerca del 94 % de las secuencias de dos pasos revisadas, el primer fallo apareció en el estado inicial o en el primer paso.",
+      "Un caso hipotético sería comprobar que un editor de un tutorial primero cambia una etiqueta y luego la devuelve a su color original. Si la etiqueta empieza ya con el color final, el vídeo puede parecer correcto al terminar y haber omitido la acción. El estudio demostró fallos de este tipo en sus pruebas.",
+      "Es interesante porque… comprobar solo el último fotograma puede dar por buena una edición que nunca ocurrió. Separar el estado inicial, la primera acción y la comprobación final permite localizar el fallo.",
+      "La revisión humana fue pequeña y el evaluador automático es imperfecto. El modelo cerrado evaluado sobre 72 casos no se incluyó en la validación humana. Los autores enlazan código y datos desde la página del proyecto. Falta validar la evaluación en flujos más largos y variados."
+    ]
   }
 ]
