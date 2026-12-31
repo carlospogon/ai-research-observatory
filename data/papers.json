@@ -5013,5 +5013,67 @@
       "Es interesante porque… comprobar solo el último fotograma puede dar por buena una edición que nunca ocurrió. Separar el estado inicial, la primera acción y la comprobación final permite localizar el fallo.",
       "La revisión humana fue pequeña y el evaluador automático es imperfecto. El modelo cerrado evaluado sobre 72 casos no se incluyó en la validación humana. Los autores enlazan código y datos desde la página del proyecto. Falta validar la evaluación en flujos más largos y variados."
     ]
+  },
+  {
+    "id": "arxiv-2612-45376",
+    "canonicalId": "arXiv:2612.45376",
+    "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+    "category": "Interpretabilidad y auditoría",
+    "date": "2026-12-28",
+    "status": "Preprint",
+    "score": 8.2,
+    "scoreBreakdown": {
+      "novelty": 2.6,
+      "solidity": 1.6,
+      "evidence": 1.5,
+      "importance": 1.7,
+      "reproducibility": 0.8
+    },
+    "summary": "Es un método para auditar el entrenamiento por refuerzo, donde un modelo aprende a partir de premios o penalizaciones asignados a sus respuestas. Compara dos copias de los parámetros del modelo, guardadas antes y después de entrenar, para revisar si los cambios concuerdan con lo que declara el registro.",
+    "mechanism": "Compara cómo cambia la preferencia del modelo entre dos respuestas y comprueba si ese cambio concuerda con el registro de recompensas.",
+    "results": "Sirve para contrastar el registro con una segunda fuente de evidencia. La prueba mide cómo cambió la preferencia del modelo por unas respuestas frente a otras. El autor informa que acertó las 48 comprobaciones en cuatro entrenamientos controlados de modelos de 30.000 millones de parámetros. En una prueba reservada de 120.000 millones, con la pista de dónde buscar, detectó 194 de 200 registros alterados y emitió 10 falsas alarmas en 3.324 consultas sobre el registro auténtico.",
+    "use": "Un caso hipotético sería que un equipo de auditoría revise si, como dice el registro, se penalizó saltarse una aclaración solicitada por el usuario. Podría comparar respuestas que sí piden esa aclaración con respuestas que la omiten y usar una discrepancia como motivo para revisar el entrenamiento. El artículo demostró el método con penalizaciones controladas, y ese uso concreto requeriría su propia validación.",
+    "useCaseType": "Hipotético",
+    "limits": "La prueba reservada partía de discrepancias introducidas deliberadamente. Encontrar una anomalía sin pista es más difícil. El método perdió fiabilidad con Pure Muon, una regla de actualización que en esa prueba modificó directamente los parámetros que producen la salida. La auditoría necesita conocer detalles del entrenamiento y sus hallazgos requieren corroboración.",
+    "paper": "https://arxiv.org/abs/2612.45376",
+    "code": "https://github.com/ely2ba/rl-can-be-unscrambled",
+    "paragraphs": [
+      "Es un método para auditar el entrenamiento por refuerzo, donde un modelo aprende a partir de premios o penalizaciones asignados a sus respuestas. Compara dos copias de los parámetros del modelo, guardadas antes y después de entrenar, para revisar si los cambios concuerdan con lo que declara el registro.",
+      "Sirve para contrastar el registro con una segunda fuente de evidencia. La prueba mide cómo cambió la preferencia del modelo por unas respuestas frente a otras. El autor informa que acertó las 48 comprobaciones en cuatro entrenamientos controlados de modelos de 30.000 millones de parámetros. En una prueba reservada de 120.000 millones, con la pista de dónde buscar, detectó 194 de 200 registros alterados y emitió 10 falsas alarmas en 3.324 consultas sobre el registro auténtico.",
+      "Un caso hipotético sería que un equipo de auditoría revise si, como dice el registro, se penalizó saltarse una aclaración solicitada por el usuario. Podría comparar respuestas que sí piden esa aclaración con respuestas que la omiten y usar una discrepancia como motivo para revisar el entrenamiento. El artículo demostró el método con penalizaciones controladas, y ese uso concreto requeriría su propia validación.",
+      "Es interesante porque… dos entrenamientos pueden presentar registros idénticos y aplicar recompensas distintas. Cuando se cumplen los supuestos de la prueba, las copias del modelo aportan evidencia que se puede contrastar con el registro.",
+      "La prueba reservada partía de discrepancias introducidas deliberadamente. Encontrar una anomalía sin pista es más difícil. El método perdió fiabilidad con Pure Muon, una regla de actualización que en esa prueba modificó directamente los parámetros que producen la salida. La auditoría necesita conocer detalles del entrenamiento y sus hallazgos requieren corroboración."
+    ]
+  },
+  {
+    "id": "arxiv-2612-45354",
+    "canonicalId": "arXiv:2612.45354",
+    "title": "DSparse: Long-Context KV Retrieval for Parallel Speculative Decoding",
+    "category": "Eficiencia y contexto largo",
+    "date": "2026-12-28",
+    "status": "Preprint",
+    "score": 7.4,
+    "scoreBreakdown": {
+      "novelty": 2.3,
+      "solidity": 1.6,
+      "evidence": 1.6,
+      "importance": 1.7,
+      "reproducibility": 0.2
+    },
+    "summary": "DSparse es una forma de acelerar la escritura de un modelo cuando la conversación o el documento son largos. Usa un asistente pequeño que propone varios fragmentos de texto de una vez. Si el asistente solo puede consultar el texto reciente, puede pasar por alto una definición o un nombre mencionado mucho antes.",
+    "mechanism": "Cuatro componentes de atención seleccionan fragmentos distantes de la memoria del modelo principal. El asistente los usa para proponer texto y el modelo principal verifica cada propuesta.",
+    "results": "El asistente reutiliza información que el modelo principal ya guardó al leer el texto. Cuatro componentes de atención, que enlazan la posición actual con lugares anteriores, localizan los fragmentos. El modelo principal sigue comprobando las propuestas. Frente a DFlash 2, los autores informan que, en tres modelos y seis conjuntos de pruebas, se aceptó entre un 14,9 % y un 21,2 % más de unidades de texto por ronda y aumentó entre un 11,5 % y un 19,2 % el factor de aceleración de generación por petición.",
+    "use": "Un caso hipotético sería un asistente de programación que leyó al principio de la sesión cómo llamar a una función. Mucho después, cuando redacta otra parte del código, recuperar ese fragmento podría ayudar al asistente pequeño a anticipar un nombre o argumento que el modelo principal iba a escribir de todos modos.",
+    "useCaseType": "Hipotético",
+    "limits": "El porcentaje de aceleración corresponde a la generación por petición bajo la configuración ensayada. Buscar en el texto anterior tiene un coste que puede superar la ganancia con entradas cortas. Falta saber si la selección de los cuatro componentes funciona igual al cambiar de dominio. No localicé código público específico de DSparse.",
+    "paper": "https://arxiv.org/abs/2612.45354",
+    "code": null,
+    "paragraphs": [
+      "DSparse es una forma de acelerar la escritura de un modelo cuando la conversación o el documento son largos. Usa un asistente pequeño que propone varios fragmentos de texto de una vez. Si el asistente solo puede consultar el texto reciente, puede pasar por alto una definición o un nombre mencionado mucho antes.",
+      "El asistente reutiliza información que el modelo principal ya guardó al leer el texto. Cuatro componentes de atención, que enlazan la posición actual con lugares anteriores, localizan los fragmentos. El modelo principal sigue comprobando las propuestas. Frente a DFlash 2, los autores informan que, en tres modelos y seis conjuntos de pruebas, se aceptó entre un 14,9 % y un 21,2 % más de unidades de texto por ronda y aumentó entre un 11,5 % y un 19,2 % el factor de aceleración de generación por petición.",
+      "Un caso hipotético sería un asistente de programación que leyó al principio de la sesión cómo llamar a una función. Mucho después, cuando redacta otra parte del código, recuperar ese fragmento podría ayudar al asistente pequeño a anticipar un nombre o argumento que el modelo principal iba a escribir de todos modos.",
+      "Es interesante porque… la memoria ya guardada por el modelo principal puede ayudar a preparar el siguiente fragmento. El diseño mantiene la verificación en el modelo principal y concentra la búsqueda en las pistas que pueden mejorar la propuesta.",
+      "El porcentaje de aceleración corresponde a la generación por petición bajo la configuración ensayada. Buscar en el texto anterior tiene un coste que puede superar la ganancia con entradas cortas. Falta saber si la selección de los cuatro componentes funciona igual al cambiar de dominio. No localicé código público específico de DSparse."
+    ]
   }
 ]
