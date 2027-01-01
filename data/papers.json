@@ -5075,5 +5075,36 @@
       "Es interesante porque… la memoria ya guardada por el modelo principal puede ayudar a preparar el siguiente fragmento. El diseño mantiene la verificación en el modelo principal y concentra la búsqueda en las pistas que pueden mejorar la propuesta.",
       "El porcentaje de aceleración corresponde a la generación por petición bajo la configuración ensayada. Buscar en el texto anterior tiene un coste que puede superar la ganancia con entradas cortas. Falta saber si la selección de los cuatro componentes funciona igual al cambiar de dominio. No localicé código público específico de DSparse."
     ]
+  },
+  {
+    "id": "arxiv-2612-49212",
+    "canonicalId": "arXiv:2612.49212",
+    "title": "The Value of Feedback in Measuring Model Regressions",
+    "category": "Evaluación de modelos",
+    "date": "2026-12-30",
+    "status": "Preprint",
+    "score": 7.8,
+    "scoreBreakdown": {
+      "novelty": 2.4,
+      "solidity": 1.9,
+      "evidence": 1.5,
+      "importance": 1.8,
+      "reproducibility": 0.2
+    },
+    "summary": "Este trabajo pregunta cómo saber si una nueva versión de un modelo empeora en algunas preguntas aunque mejore en promedio. Una respuesta correcta antes y una incorrecta después pueden deberse al azar, porque el mismo modelo puede contestar de manera distinta al repetir la pregunta. Los autores proponen medir cuánto baja la probabilidad de acertar en cada pregunta, sin compensar esas pérdidas con mejoras en otras.",
+    "mechanism": "Un primer lote de respuestas orienta cuántas repeticiones se asignan a cada pregunta. La estimación agrega las caídas de probabilidad de acierto.",
+    "results": "El método reparte las consultas en dos tandas. Usa la primera para decidir en qué preguntas conviene repetir la prueba y cuánto insistir en cada una. En simulaciones basadas en probabilidades de respuesta recopiladas de cuatro modelos sobre tres bancos de preguntas, los autores informan de que el error medio de estimación, medido con la raíz del error cuadrático medio, fue un 17,2 % menor que al repartir las consultas por igual. Esta medida da más peso a los errores grandes.",
+    "use": "Un uso hipotético sería probar una actualización de un agente que clasifica correos de facturación. Aunque la precisión global suba, el equipo de QA podría repetir los casos dudosos de facturas reenviadas para estimar si la actualización empeoró ahí. El artículo evaluó el método en bancos de preguntas y también con respuestas abiertas. La aplicación a ese agente requeriría su propio conjunto de pruebas.",
+    "useCaseType": "Hipotético",
+    "limits": "El 17,2 % corresponde a simulaciones en las que los cambios de acierto a fallo eran relativamente frecuentes. En las pruebas de respuestas abiertas, la referencia se aproximó con 192 respuestas por pregunta y modelo. Parar pronto puede pasar por alto casi toda la pérdida cuando los cambios son raros. Para aplicar el método en producción hace falta validar el criterio de acierto y el presupuesto de repeticiones. No localicé código público del estudio.",
+    "paper": "https://arxiv.org/abs/2612.49212",
+    "code": null,
+    "paragraphs": [
+      "Este trabajo pregunta cómo saber si una nueva versión de un modelo empeora en algunas preguntas aunque mejore en promedio. Una respuesta correcta antes y una incorrecta después pueden deberse al azar, porque el mismo modelo puede contestar de manera distinta al repetir la pregunta. Los autores proponen medir cuánto baja la probabilidad de acertar en cada pregunta, sin compensar esas pérdidas con mejoras en otras.",
+      "El método reparte las consultas en dos tandas. Usa la primera para decidir en qué preguntas conviene repetir la prueba y cuánto insistir en cada una. En simulaciones basadas en probabilidades de respuesta recopiladas de cuatro modelos sobre tres bancos de preguntas, los autores informan de que el error medio de estimación, medido con la raíz del error cuadrático medio, fue un 17,2 % menor que al repartir las consultas por igual. Esta medida da más peso a los errores grandes.",
+      "Un uso hipotético sería probar una actualización de un agente que clasifica correos de facturación. Aunque la precisión global suba, el equipo de QA podría repetir los casos dudosos de facturas reenviadas para estimar si la actualización empeoró ahí. El artículo evaluó el método en bancos de preguntas y también con respuestas abiertas. La aplicación a ese agente requeriría su propio conjunto de pruebas.",
+      "Es interesante porque… una media global puede ocultar un retroceso que importa a los usuarios. El estudio muestra, bajo sus supuestos, que decidir parte de las repeticiones después de observar las primeras respuestas puede ahorrar consultas para estimar ese retroceso.",
+      "El 17,2 % corresponde a simulaciones en las que los cambios de acierto a fallo eran relativamente frecuentes. En las pruebas de respuestas abiertas, la referencia se aproximó con 192 respuestas por pregunta y modelo. Parar pronto puede pasar por alto casi toda la pérdida cuando los cambios son raros. Para aplicar el método en producción hace falta validar el criterio de acierto y el presupuesto de repeticiones. No localicé código público del estudio."
+    ]
   }
 ]
