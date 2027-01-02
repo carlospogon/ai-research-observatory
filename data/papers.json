@@ -5106,5 +5106,36 @@
       "Es interesante porque… una media global puede ocultar un retroceso que importa a los usuarios. El estudio muestra, bajo sus supuestos, que decidir parte de las repeticiones después de observar las primeras respuestas puede ahorrar consultas para estimar ese retroceso.",
       "El 17,2 % corresponde a simulaciones en las que los cambios de acierto a fallo eran relativamente frecuentes. En las pruebas de respuestas abiertas, la referencia se aproximó con 192 respuestas por pregunta y modelo. Parar pronto puede pasar por alto casi toda la pérdida cuando los cambios son raros. Para aplicar el método en producción hace falta validar el criterio de acierto y el presupuesto de repeticiones. No localicé código público del estudio."
     ]
+  },
+  {
+    "id": "arxiv-2612-49175",
+    "canonicalId": "arXiv:2612.49175",
+    "title": "A Tale of Two Centers: Understanding and Improving Reward Fine-Tuning of Flow Models",
+    "category": "Modelos generativos",
+    "date": "2026-12-30",
+    "status": "Preprint",
+    "score": 7.9,
+    "scoreBreakdown": {
+      "novelty": 2.5,
+      "solidity": 1.8,
+      "evidence": 1.6,
+      "importance": 1.8,
+      "reproducibility": 0.2
+    },
+    "summary": "Este trabajo estudia cómo mejorar un generador de imágenes o vídeo usando recompensas, es decir, puntuaciones que indican qué salidas cumplen mejor una instrucción. Los modelos de flujo generan contenidos transformando ruido poco a poco. Cuando el entrenamiento reutiliza ejemplos de una versión anterior, una actualización puede arrastrar al modelo en una dirección que las puntuaciones por sí solas no justifican.",
+    "mechanism": "Centra las actualizaciones en una referencia estimada de las muestras o en los resultados de muestras vecinas para que la recompensa represente una diferencia efectiva.",
+    "results": "Los autores proponen dos maneras de elegir una referencia antes de ajustar el modelo. FlowSFC la estima con un modelo auxiliar. FlowSEC usa las salidas y puntuaciones de ejemplos vecinos. Con FlowSEC y cuatro pasadas sobre el mismo conjunto de ejemplos por tanda, los autores informan que la exactitud de lectura automática de texto en imágenes pasó del 50,0 % del modelo base al 94,7 %. En esa prueba, el indicador de diversidad visual que usaron se mantuvo cerca del valor inicial.",
+    "use": "Un uso hipotético sería generar carteles para un catálogo. Un equipo podría premiar las imágenes en las que un lector automático reconoce correctamente «Entrada gratuita» y comprobar después que el modelo sigue produciendo composiciones variadas. El preprint demostró mejoras en una prueba de texto dentro de imágenes. La aplicación a un catálogo real requeriría evaluar sus propios diseños e idiomas.",
+    "useCaseType": "Hipotético",
+    "limits": "El 94,7 % corresponde a una tarea concreta de lectura de texto en imágenes. Las cuatro pasadas mantuvieron fijo el número total de muestras generadas frente a las otras variantes, pero aumentaron las actualizaciones de entrenamiento. Falta comparar el coste total y comprobar la calidad con personas en otros dominios. FlowSFC también mostró un colapso en una configuración donde su modelo auxiliar seguía mal las muestras. No pude verificar un repositorio público con la implementación.",
+    "paper": "https://arxiv.org/abs/2612.49175",
+    "code": null,
+    "paragraphs": [
+      "Este trabajo estudia cómo mejorar un generador de imágenes o vídeo usando recompensas, es decir, puntuaciones que indican qué salidas cumplen mejor una instrucción. Los modelos de flujo generan contenidos transformando ruido poco a poco. Cuando el entrenamiento reutiliza ejemplos de una versión anterior, una actualización puede arrastrar al modelo en una dirección que las puntuaciones por sí solas no justifican.",
+      "Los autores proponen dos maneras de elegir una referencia antes de ajustar el modelo. FlowSFC la estima con un modelo auxiliar. FlowSEC usa las salidas y puntuaciones de ejemplos vecinos. Con FlowSEC y cuatro pasadas sobre el mismo conjunto de ejemplos por tanda, los autores informan que la exactitud de lectura automática de texto en imágenes pasó del 50,0 % del modelo base al 94,7 %. En esa prueba, el indicador de diversidad visual que usaron se mantuvo cerca del valor inicial.",
+      "Un uso hipotético sería generar carteles para un catálogo. Un equipo podría premiar las imágenes en las que un lector automático reconoce correctamente «Entrada gratuita» y comprobar después que el modelo sigue produciendo composiciones variadas. El preprint demostró mejoras en una prueba de texto dentro de imágenes. La aplicación a un catálogo real requeriría evaluar sus propios diseños e idiomas.",
+      "Es interesante porque… en un generador conviene separar el efecto de la recompensa del efecto de cómo se obtuvieron las muestras. Si todas las salidas de una comparación reciben la misma puntuación, la recompensa no señala una preferencia. Esa propiedad permite explicar por qué algunos ajustes resultan inestables al reutilizar muestras.",
+      "El 94,7 % corresponde a una tarea concreta de lectura de texto en imágenes. Las cuatro pasadas mantuvieron fijo el número total de muestras generadas frente a las otras variantes, pero aumentaron las actualizaciones de entrenamiento. Falta comparar el coste total y comprobar la calidad con personas en otros dominios. FlowSFC también mostró un colapso en una configuración donde su modelo auxiliar seguía mal las muestras. No pude verificar un repositorio público con la implementación."
+    ]
   }
 ]
